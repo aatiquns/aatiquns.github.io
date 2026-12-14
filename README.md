@@ -6,7 +6,7 @@ Website portofolio statis untuk menampilkan profil Sistem Informasi dengan fokus
 
 ```text
 .
-├── .github/workflows/deploy.yml   # Build & deploy otomatis ke GitHub Pages
+├── .github/workflows/deploy.yaml  # Build & deploy otomatis ke GitHub Pages
 ├── config.toml                    # Pengaturan domain, profil, dan tautan kontak
 ├── content/
 │   ├── _index.md                  # Halaman utama
