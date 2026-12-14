@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="{{ config.default_language | default(value='id') }}" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
+  <meta property="og:type" content="website">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'solar-amber': '#D98A2B',
+            'sun-yellow': '#F2B705',
+            'sun-glow': '#FFEFD4',
+            'sun-ink': '#5B4300',
+            'wood-brown': '#7A4E2D',
+            'wood-bark': '#4B2709',
+            'leaf-sprout': '#6C9B78',
+            'ocean-blue': '#1B6585',
+            'sky-blue': '#73B3D7',
+            'sky-mist': '#E3F3FF',
+            'light-primary': '#144226',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#2D5A3C',
+            'light-on-primary-container': '#9ED0AA',
+            'light-secondary': '#1B6585',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#C3E8FF',
+            'light-on-secondary-container': '#003549',
+            'light-tertiary': '#004A78',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#CFE5FF',
+            'light-on-tertiary-container': '#001D34',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F9FAF5',
+            'light-on-background': '#1A1C1A',
+            'light-surface': '#F9FAF5',
+            'light-surface-dim': '#D9DAD6',
+            'light-surface-bright': '#F9FAF5',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F3F4EF',
+            'light-surface-container': '#EDEEE9',
+            'light-surface-container-high': '#E7E9E4',
+            'light-surface-container-highest': '#E2E3DE',
+            'light-on-surface': '#1A1C1A',
+            'light-surface-variant': '#DDE5DB',
+            'light-on-surface-variant': '#414942',
+            'light-outline': '#717971',
+            'light-outline-variant': '#C1C9BF',
+            'light-inverse-surface': '#2E312E',
+            'light-inverse-on-surface': '#F0F1EC',
+            'light-inverse-primary': '#A1D2AC'
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '80px',
+            'page-margin': '48px'
+          },
+          fontFamily: {
+            'display': ['"Ubuntu"', 'sans-serif'],
+            'headline': ['"Ubuntu"', 'sans-serif'],
+            'title': ['"Ubuntu"', 'sans-serif'],
+            'body': ['"Ubuntu"', 'sans-serif'],
+            'label': ['"Ubuntu"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }]
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '280ms',
+            'surface-exit': '150ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
+  <link rel="icon" type="image/png" href="{{ get_url(path='images/logo-a.png') }}">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+  <div class="min-h-screen flex flex-col">
+    {% set path_now = current_path | default(value="/") %}
+
+    <!-- Sticky Minimal Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="{{ get_url(path='/') }}#beranda" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <img src="{{ get_url(path='images/logo-a.png') }}" alt="Logo {{ config.extra.author_name }}" width="40" height="40" class="w-10 h-10 rounded-md object-cover border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface leading-none">{{ config.extra.author_name }}</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ config.extra.author_role }}</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="{{ get_url(path='/') }}" {% if path_now == "/" %}aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"{% endif %}>Ringkasan</a>
+          <a href="{{ get_url(path='@/projects/_index.md') }}" {% if path_now is containing(pat="/projects") %}aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"{% endif %}>Studi Kasus</a>
+          <a href="{{ get_url(path='@/profile.md') }}" {% if path_now is containing(pat="/profile") %}aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"{% endif %}>Profil &amp; Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="{{ get_url(path='@/profile.md') }}#kirim-pesan" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span>Hubungi Saya</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact Mobile Sub-Nav -->
+      <nav aria-label="Navigasi seluler" class="md:hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-2 flex items-center justify-around gap-gutter-sm">
+        <a href="{{ get_url(path='/') }}" class="font-label text-label-sm {% if path_now == '/' %}text-light-primary font-bold{% else %}text-light-on-surface-variant{% endif %}">Ringkasan</a>
+        <a href="{{ get_url(path='@/projects/_index.md') }}" class="font-label text-label-sm {% if path_now is containing(pat='/projects') %}text-light-primary font-bold{% else %}text-light-on-surface-variant{% endif %}">Studi Kasus</a>
+        <a href="{{ get_url(path='@/profile.md') }}" class="font-label text-label-sm {% if path_now is containing(pat='/profile') %}text-light-primary font-bold{% else %}text-light-on-surface-variant{% endif %}">Profil &amp; Kontak</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-1">
+      {% block content %}{% endblock content %}
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="{{ get_url(path='images/logo-a.png') }}" alt="" width="28" height="28" class="w-7 h-7 rounded-sm object-cover border border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface-variant">
+            &copy; {{ config.extra.copyright_year }} {{ config.extra.author_name }} · Sistem Informasi
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant">
+          <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary">GitHub</a>
+          <a href="{{ config.extra.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary">LinkedIn</a>
+          <a href="mailto:{{ config.extra.email }}" class="hover:text-light-primary">Email</a>
+          <span>Solarpunk Portfolio · Zola</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  {% block scripts %}{% endblock scripts %}
+</body>
+</html>

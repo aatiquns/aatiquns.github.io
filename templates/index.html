@@ -1,0 +1,514 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set projects_section = get_section(path="projects/_index.md") %}
+{% set cv_href = config.extra.cv_url %}
+
+<!-- Hero Section -->
+<section id="beranda" class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
+  <img src="{{ get_url(path='images/solarpunk-hero-bg.jpg') }}" alt="" aria-hidden="true" width="1344" height="768" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/80 to-light-surface/50 pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl pt-section pb-section">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <!-- Left Column: Value Proposition -->
+      <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-wood-brown" aria-hidden="true">wb_sunny</span>
+          <span>{{ config.extra.hero_chip }}</span>
+        </span>
+
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
+          Merancang Sistem Informasi yang Tertata, Terukur, dan Berkelanjutan.
+        </h1>
+
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+          Saya {{ config.extra.author_name }}, lulusan Sistem Informasi yang berfokus pada <strong class="font-medium text-light-on-surface">IT Governance</strong>, <strong class="font-medium text-light-on-surface">Enterprise Architecture (TOGAF)</strong>, dan <strong class="font-medium text-light-on-surface">System Analysis</strong>, menyelaraskan proses bisnis, kepatuhan tata kelola, dan teknologi agar operasional berjalan efisien.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+          <a href="{{ get_url(path='@/projects/togaf-thesis.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span>Baca Studi Kasus TOGAF</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="{{ cv_href }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">description</span>
+            <span>Ringkasan CV</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Floating Bento Visual & Quick Recruiter Metrics -->
+      <div class="lg:col-span-5">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="w-full h-64 rounded-md overflow-hidden bg-sky-mist">
+            <img src="{{ get_url(path='images/solarpunk-workspace.jpg') }}" alt="Ruang kerja minimalis bernuansa solarpunk dengan cahaya matahari pagi dan tanaman hijau" width="1344" height="768" fetchpriority="high" class="w-full h-full object-cover">
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-primary tabular-nums">{{ config.extra.gpa }}</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">IPK Kumulatif</span>
+            </div>
+            <div class="bg-sky-mist rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-secondary tabular-nums">{{ projects_section.pages | length }}</span>
+              <span class="font-label text-label-sm text-light-on-secondary-container">Studi Kasus</span>
+            </div>
+            <div class="bg-sun-glow rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-wood-brown">TOGAF</span>
+              <span class="font-label text-label-sm text-wood-bark">&amp; COBIT 2019</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Most Relevant Case Studies (Interactive Explorer) -->
+<section id="proyek" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+    <div class="flex flex-col gap-gutter-sm max-w-prose">
+      <span class="font-mono text-mono-sm text-light-secondary uppercase">Studi Kasus Pilihan</span>
+      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Proyek &amp; Studi Kasus Utama</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        Pilih proyek di sisi kiri untuk meninjau ringkasan pendekatan dan artefaknya secara cepat, atau buka halaman detail untuk membaca studi kasus lengkap.
+      </p>
+    </div>
+
+    <a href="{{ get_url(path='@/projects/_index.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary shrink-0">
+      <span>Lihat Semua Proyek ({{ projects_section.pages | length }})</span>
+      <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+
+  <!-- Interactive Master-Detail Bento -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+    <!-- Left Selector List -->
+    <div class="lg:col-span-4 flex flex-col gap-gutter-sm" role="tablist" aria-label="Pilih studi kasus">
+      {% for page in projects_section.pages %}
+      {% set is_first = loop.first %}
+      <button
+        type="button"
+        role="tab"
+        id="tab-{{ page.slug }}"
+        aria-controls="case-panel-{{ page.slug }}"
+        aria-selected="{% if is_first %}true{% else %}false{% endif %}"
+        data-case-id="{{ page.slug }}"
+        class="case-tab text-left rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary {% if is_first %}bg-sky-mist border-2 border-light-secondary{% else %}bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low{% endif %}"
+      >
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm {% if is_first %}text-light-secondary{% else %}text-light-on-surface-variant{% endif %}" data-role="eyebrow">
+            {{ page.extra.short_code | default(value="0" ~ loop.index ~ " · PROYEK") }}
+          </span>
+          <span class="material-symbols-outlined text-title-md {% if is_first %}text-light-secondary{% else %}text-light-on-surface-variant{% endif %}" aria-hidden="true">
+            {% if is_first %}arrow_right_alt{% else %}chevron_right{% endif %}
+          </span>
+        </div>
+        <h3 class="font-title text-title-md text-light-on-surface">{{ page.extra.short_title | default(value=page.title) }}</h3>
+        <p class="font-label text-label-sm {% if is_first %}text-light-on-secondary-container{% else %}text-light-on-surface-variant{% endif %}" data-role="sub">
+          {{ page.extra.category | default(value="Sistem Informasi") }} · {{ page.extra.framework | default(value="Studi Kasus") }}
+        </p>
+      </button>
+      {% endfor %}
+
+      <!-- Compact Archive Link Card -->
+      <a href="{{ get_url(path='@/projects/_index.md') }}" class="mt-auto bg-light-surface-container-low border border-dashed border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-sun-glow hover:border-sun-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-on-surface">Jelajahi Arsip Proyek</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Filter &amp; cari seluruh dokumentasi proyek</span>
+        </div>
+        <span class="material-symbols-outlined text-light-primary" aria-hidden="true">open_in_new</span>
+      </a>
+    </div>
+
+    <!-- Right Active Spotlight Panel -->
+    <div class="lg:col-span-8">
+      {% for page in projects_section.pages %}
+      {% set is_first = loop.first %}
+      <article
+        id="case-panel-{{ page.slug }}"
+        role="tabpanel"
+        aria-labelledby="tab-{{ page.slug }}"
+        {% if not is_first %}hidden{% endif %}
+        class="case-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full"
+      >
+        {% set visual_path = page.extra.preview_image | default(value=page.extra.diagram | default(value="")) %}
+        {% if visual_path != "" %}
+        <div class="w-full h-64 rounded-md overflow-hidden bg-[#F6F7F2] border border-light-outline-variant p-2 flex items-center justify-center">
+          <img src="{{ get_url(path=visual_path) }}" alt="{{ page.extra.diagram_alt | default(value=page.title) }}" class="w-full h-full object-contain">
+        </div>
+        {% endif %}
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center px-gutter-md py-1 rounded-full {% if page.extra.featured %}bg-light-secondary-container text-light-on-secondary-container{% else %}bg-sun-glow text-sun-ink{% endif %} font-label text-label-sm">
+              {{ page.extra.category | default(value="Studi Kasus") }}
+            </span>
+            <span class="font-mono text-mono-sm text-light-secondary">{{ page.extra.framework | default(value="TOGAF / COBIT") }}</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ page.extra.year | default(value="2026") }}</span>
+        </div>
+
+        <h3 class="font-headline text-headline-md text-light-on-surface">{{ page.title }}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ page.description }}</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-wood-brown">Pendekatan &amp; Cakupan</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">{{ page.extra.summary_approach | default(value=page.extra.phases) }}</p>
+          </div>
+          <div class="bg-sky-mist rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-secondary">Hasil &amp; Dampak</span>
+            <p class="font-body text-body-md text-light-on-secondary-container">{{ page.extra.summary_impact | default(value=page.extra.artifacts) }}</p>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-sm mt-auto border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Artefak: {{ page.extra.artifacts }}</span>
+          <a href="{{ page.permalink }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline shrink-0">
+            <span>Buka Detail Studi Kasus</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+          </a>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- Methodology & Governance Competencies -->
+<section id="tata-kelola" class="bg-sky-mist border-y border-sky-blue py-section">
+  <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl">
+    <div class="flex flex-col gap-gutter-sm max-w-prose mb-gutter-xl">
+      <span class="font-mono text-mono-sm text-light-secondary uppercase">Kerangka Kerja &amp; Kompetensi</span>
+      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Cara Saya Membangun Kejelasan Sistem</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        Menggabungkan ketelitian tata kelola dan arsitektur enterprise dengan pemodelan proses yang rapi, agar teknologi tumbuh selaras bersama tim yang menggunakannya.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">account_tree</span>
+        <h3 class="font-title text-title-lg text-light-on-surface">Analisis &amp; Pemodelan</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Mengurai kebutuhan pemangku kepentingan menjadi dokumen BRD/SRS, diagram BPMN 2.0, UML, serta perancangan skema relasional (ERD).
+        </p>
+        <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">BPMN 2.0</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">UML</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">SQL</span>
+        </div>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">verified_user</span>
+        <h3 class="font-title text-title-lg text-light-on-surface">Tata Kelola &amp; Arsitektur</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Menyelaraskan layanan TI dengan sasaran organisasi melalui kerangka kerja TOGAF ADM, COBIT 2019, audit kepatuhan, dan matriks RACI.
+        </p>
+        <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">TOGAF ADM</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">COBIT 2019</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">IT Risk</span>
+        </div>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">hub</span>
+        <h3 class="font-title text-title-lg text-light-on-surface">Kolaborasi &amp; Perangkat</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Menjembatani komunikasi antara tim bisnis, pengembang, dan penguji kualitas agar setiap rilis sistem terdokumentasi dan tepat sasaran.
+        </p>
+        <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">ArchiMate</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Draw.io</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Tableau</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Software & Tools Stack with Logos -->
+    <div class="mt-gutter-xl pt-gutter-xl border-t border-sky-blue flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase">Alat Bantu &amp; Perangkat Lunak</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface">Perangkat yang Sering Saya Gunakan</h3>
+        </div>
+        <span class="font-label text-label-sm text-light-on-secondary-container tabular-nums">9 Perangkat Utama</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- 1. Figma -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8.5 2H12v6.667H8.5A3.333 3.333 0 0 1 8.5 2Z" fill="#F24E1E"></path>
+              <path d="M12 2h3.5a3.333 3.333 0 0 1 0 6.667H12V2Z" fill="#FF7262"></path>
+              <path d="M18.833 12a3.333 3.333 0 1 1-6.666 0 3.333 3.333 0 0 1 6.666 0Z" fill="#1ABCFE"></path>
+              <path d="M8.5 8.667H12v6.666H8.5a3.333 3.333 0 0 1 0-6.666Z" fill="#A259FF"></path>
+              <path d="M8.5 15.333H12v3.334a3.333 3.333 0 1 1-3.5-3.334Z" fill="#0ACF83"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">Figma</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">UI/UX &amp; Wireframing</span>
+          </div>
+        </div>
+
+        <!-- 2. Draw.io -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="4" fill="#F08705"></rect>
+              <path d="M12 8.5L7.5 15.5M12 8.5L16.5 15.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+              <rect x="9.5" y="5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
+              <rect x="4.5" y="14.5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
+              <rect x="14.5" y="14.5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">Draw.io</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Diagram BPMN &amp; UML</span>
+          </div>
+        </div>
+
+        <!-- 3. Oracle Data Modeler -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="10" rx="5" stroke="#C74634" stroke-width="2.6"></rect>
+              <circle cx="8" cy="12" r="1.5" fill="#C74634"></circle>
+              <circle cx="16" cy="12" r="1.5" fill="#C74634"></circle>
+              <path d="M9.5 12h5" stroke="#C74634" stroke-width="1.6"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">Oracle Data Modeler</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Pemodelan Basis Data</span>
+          </div>
+        </div>
+
+        <!-- 4. PowerDesigner -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 5h18l-6 14H3V5Z" fill="#0FAAFF"></path>
+              <path d="M7 9h5.5a2 2 0 0 1 0 4H7V9Z" fill="#FFFFFF"></path>
+              <rect x="7" y="9" width="2" height="7" fill="#FFFFFF"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">PowerDesigner</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">CDM, PDM &amp; BPM</span>
+          </div>
+        </div>
+
+        <!-- 5. ArchiMate -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4 8l8 5 8-5-8-5Z" fill="#F2B705"></path>
+              <path d="M4 12l8 5 8-5" stroke="#1B6585" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M4 16l8 5 8-5" stroke="#2D5A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">ArchiMate</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Enterprise Architecture</span>
+          </div>
+        </div>
+
+        <!-- 6. Visual Studio Code -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M17.5 2.5L21 4.2v15.6l-3.5 1.7-9.2-8.4L4.4 16l-1.9-1V9l1.9-1 3.9 2.9 9.2-8.4Z" fill="#007ACC"></path>
+              <path d="M17.5 6.8L11.6 12l5.9 5.2V6.8Z" fill="#FFFFFF"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">Visual Studio Code</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Code &amp; SQL Editor</span>
+          </div>
+        </div>
+
+        <!-- 7. Antigravity -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4.5 20h3.6l1.7-4h4.4l1.7 4h3.6L12 3Z" fill="#4285F4"></path>
+              <path d="M10.8 13L12 9.8 13.2 13h-2.4Z" fill="#FFFFFF"></path>
+              <circle cx="18.5" cy="6" r="2.2" fill="#34A853"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">Antigravity</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Agentic Development IDE</span>
+          </div>
+        </div>
+
+        <!-- 8. Cyberduck -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#E3F3FF"></circle>
+              <path d="M13.5 6.5a3 3 0 0 0-3 3c0 .6.2 1.2.5 1.7-.9.4-3.5 1.3-3.5 4.1 0 2.1 1.9 3.2 4.8 3.2 3.1 0 5.2-1.5 5.2-3.8 0-1.5-.9-2.5-1.8-3.2.5-.5.8-1.2.8-2a3 3 0 0 0-3-3Z" fill="#F2B705"></path>
+              <path d="M16.4 9.5l2.1.6-1.8 1.2" fill="#F08705"></path>
+              <circle cx="14.2" cy="8.8" r="0.8" fill="#1A1C1A"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">Cyberduck</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">SFTP &amp; Cloud Storage</span>
+          </div>
+        </div>
+
+        <!-- 9. Tableau Public -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v5M9.5 5.5h5" stroke="#E97627" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M12 16v5M9.5 18.5h5" stroke="#1F77B4" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M5.5 9.5v5M3 12h5" stroke="#5B8FA8" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M18.5 9.5v5M16 12h5" stroke="#C74634" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M12 9v6M9 12h6" stroke="#1B6585" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface">Tableau Public</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Visualisasi Data &amp; BI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About & Recruiter Contact -->
+<section id="kontak" class="relative overflow-hidden bg-light-surface">
+  <img src="{{ get_url(path='images/solarpunk-hero-bg.jpg') }}" alt="" aria-hidden="true" width="1344" height="768" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-light-surface/80 via-light-surface/55 to-light-surface/85 pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
+    <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <div class="lg:col-span-4 flex justify-center lg:justify-start">
+        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border-2 border-wood-brown bg-sky-mist">
+          <img src="{{ get_url(path='images/profile-atiq.png') }}" alt="Potret {{ config.extra.author_name }}" width="432" height="432" loading="lazy" class="w-full h-full object-cover object-top">
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">Untuk Perekruter &amp; Tim Rekrutmen</span>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+          Mari Diskusikan Bagaimana Saya Dapat Membantu Tim Anda.
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+          Terbuka untuk peluang <strong class="font-medium text-light-on-surface">IT Governance Analyst</strong>, <strong class="font-medium text-light-on-surface">System Analyst</strong>, <strong class="font-medium text-light-on-surface">Enterprise Architecture Junior</strong>, atau <strong class="font-medium text-light-on-surface">Management Trainee Sistem Informasi</strong>. Saya siap mempresentasikan detail studi kasus skripsi TOGAF ADM dalam sesi wawancara.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+          <a href="mailto:{{ config.extra.email }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span>Hubungi via Email</span>
+          </a>
+
+          <a href="{{ get_url(path='@/profile.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
+            <span>Profil &amp; Formulir Kontak</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const tabs = document.querySelectorAll('.case-tab');
+    const panels = document.querySelectorAll('.case-panel');
+    if (!tabs.length || !panels.length) return;
+
+    function activateTab(tab) {
+      const targetId = tab.getAttribute('data-case-id');
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        const icon = t.querySelector('.material-symbols-outlined');
+        const eyebrow = t.querySelector('[data-role="eyebrow"]');
+        const sub = t.querySelector('[data-role="sub"]');
+
+        if (active) {
+          t.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+          t.classList.add('bg-sky-mist', 'border-2', 'border-light-secondary');
+          if (icon) {
+            icon.textContent = 'arrow_right_alt';
+            icon.classList.remove('text-light-on-surface-variant');
+            icon.classList.add('text-light-secondary');
+          }
+          if (eyebrow) {
+            eyebrow.classList.remove('text-light-on-surface-variant');
+            eyebrow.classList.add('text-light-secondary');
+          }
+          if (sub) {
+            sub.classList.remove('text-light-on-surface-variant');
+            sub.classList.add('text-light-on-secondary-container');
+          }
+        } else {
+          t.classList.remove('bg-sky-mist', 'border-2', 'border-light-secondary');
+          t.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+          if (icon) {
+            icon.textContent = 'chevron_right';
+            icon.classList.remove('text-light-secondary');
+            icon.classList.add('text-light-on-surface-variant');
+          }
+          if (eyebrow) {
+            eyebrow.classList.remove('text-light-secondary');
+            eyebrow.classList.add('text-light-on-surface-variant');
+          }
+          if (sub) {
+            sub.classList.remove('text-light-on-secondary-container');
+            sub.classList.add('text-light-on-surface-variant');
+          }
+        }
+      });
+
+      panels.forEach((panel) => {
+        if (panel.id === 'case-panel-' + targetId) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+  })();
+</script>
+{% endblock scripts %}

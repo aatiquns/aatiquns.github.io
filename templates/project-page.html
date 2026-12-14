@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.extra.author_name }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block og_title %}{{ page.title }} | {{ config.extra.author_name }}{% endblock og_title %}
+{% block og_description %}{{ page.description | default(value=config.description) }}{% endblock og_description %}
+
+{% block content %}
+<article class="bg-light-surface">
+  <!-- Header Studi Kasus -->
+  <header class="bg-sky-mist border-b border-sky-blue">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <nav aria-label="Jalur halaman" class="font-mono text-mono-sm text-light-on-surface-variant">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="{{ get_url(path='/') }}" class="text-light-secondary hover:underline">Beranda</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="{{ get_url(path='@/projects/_index.md') }}" class="text-light-secondary hover:underline">Studi Kasus</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-light-on-surface">{{ page.extra.short_title | default(value=page.title) }}</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="px-gutter-md py-1 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm">
+          {{ page.extra.category | default(value="Studi Kasus") }}
+        </span>
+        {% if page.extra.framework %}
+          <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-secondary">
+            {{ page.extra.framework }}
+          </span>
+        {% endif %}
+        {% if page.extra.year %}
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ page.extra.year }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="font-display text-display-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+        {{ page.title }}
+      </h1>
+
+      {% if page.description %}
+      <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+        {{ page.description }}
+      </p>
+      {% endif %}
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md pt-gutter-sm">
+        {% if page.extra.role %}
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <dt class="font-label text-label-sm text-wood-brown mb-1">Peran</dt>
+          <dd class="font-body text-body-md text-light-on-surface font-medium">{{ page.extra.role }}</dd>
+        </div>
+        {% endif %}
+        {% if page.extra.object %}
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <dt class="font-label text-label-sm text-light-secondary mb-1">Objek / Domain</dt>
+          <dd class="font-body text-body-md text-light-on-surface font-medium">{{ page.extra.object }}</dd>
+        </div>
+        {% endif %}
+        {% if page.extra.phases %}
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <dt class="font-label text-label-sm text-light-primary mb-1">Cakupan Metode</dt>
+          <dd class="font-body text-body-md text-light-on-surface">{{ page.extra.phases }}</dd>
+        </div>
+        {% endif %}
+        {% if page.extra.artifacts %}
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <dt class="font-label text-label-sm text-light-secondary mb-1">Artefak Utama</dt>
+          <dd class="font-body text-body-md text-light-on-surface">{{ page.extra.artifacts }}</dd>
+        </div>
+        {% endif %}
+      </dl>
+    </div>
+  </header>
+
+  <!-- Isi Studi Kasus -->
+  <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+    {% if page.extra.diagram %}
+    <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+      <div class="rounded-md overflow-hidden bg-[#F6F7F2] border border-light-outline-variant p-2">
+        <img
+          src="{{ get_url(path=page.extra.diagram) }}"
+          alt="{{ page.extra.diagram_alt | default(value=page.title) }}"
+          width="880"
+          height="460"
+          fetchpriority="high"
+          class="w-full h-auto"
+        >
+      </div>
+      {% if page.extra.diagram_caption %}
+      <figcaption class="mt-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">
+        {{ page.extra.diagram_caption }}
+      </figcaption>
+      {% endif %}
+    </figure>
+    {% endif %}
+
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm prose">
+      {{ page.content | safe }}
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+      <a href="{{ get_url(path='/') }}#proyek" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist">
+        <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Beranda</span>
+      </a>
+      <a href="{{ get_url(path='@/projects/_index.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+        <span>Lihat Semua Studi Kasus</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </div>
+</article>
+{% endblock content %}

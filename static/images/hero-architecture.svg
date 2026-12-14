@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="520" height="360">
+  <rect width="520" height="360" fill="#F6F7F2"/>
+  <!-- Grid dots -->
+  <g fill="#D4D4D8">
+    <rect x="20" y="20" width="2" height="2"/>
+    <rect x="60" y="20" width="2" height="2"/>
+    <rect x="100" y="20" width="2" height="2"/>
+    <rect x="420" y="20" width="2" height="2"/>
+    <rect x="460" y="20" width="2" height="2"/>
+    <rect x="500" y="20" width="2" height="2"/>
+    <rect x="20" y="340" width="2" height="2"/>
+    <rect x="500" y="340" width="2" height="2"/>
+  </g>
+
+  <!-- Left Sidebar: Governance Pillar -->
+  <rect x="24" y="24" width="112" height="312" fill="#18181B"/>
+  <rect x="20" y="20" width="112" height="312" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <rect x="20" y="20" width="112" height="34" fill="#18181B"/>
+  <text x="76" y="42" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#22C55E">GOVERNANCE</text>
+
+  <rect x="32" y="70" width="88" height="44" fill="#DCFCE7" stroke="#18181B" stroke-width="2"/>
+  <text x="76" y="90" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#18181B">STRATEGY</text>
+  <text x="76" y="104" text-anchor="middle" font-family="monospace" font-size="9" fill="#3F3F46">ALIGNMENT</text>
+
+  <rect x="32" y="130" width="88" height="44" fill="#DBEAFE" stroke="#18181B" stroke-width="2"/>
+  <text x="76" y="150" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#18181B">IT RISK</text>
+  <text x="76" y="164" text-anchor="middle" font-family="monospace" font-size="9" fill="#3F3F46">CONTROL</text>
+
+  <rect x="32" y="190" width="88" height="44" fill="#F4F4F5" stroke="#18181B" stroke-width="2"/>
+  <text x="76" y="210" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#18181B">RACI &amp;</text>
+  <text x="76" y="224" text-anchor="middle" font-family="monospace" font-size="9" fill="#3F3F46">POLICY</text>
+
+  <rect x="32" y="254" width="88" height="60" fill="#18181B"/>
+  <rect x="38" y="264" width="8" height="8" fill="#22C55E"/>
+  <text x="52" y="272" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">TOGAF ADM</text>
+  <text x="38" y="290" font-family="monospace" font-size="9" fill="#D4D4D8">COBIT 2019</text>
+  <text x="38" y="304" font-family="monospace" font-size="9" fill="#D4D4D8">BPMN 2.0</text>
+
+  <!-- Connectors -->
+  <path d="M132 92H164M132 152H164M132 212H164" stroke="#18181B" stroke-width="2"/>
+  <rect x="148" y="88" width="8" height="8" fill="#16A34A" stroke="#18181B" stroke-width="1.5"/>
+  <rect x="148" y="148" width="8" height="8" fill="#2563EB" stroke="#18181B" stroke-width="1.5"/>
+  <rect x="148" y="208" width="8" height="8" fill="#18181B"/>
+
+  <!-- 4 Architecture Layers -->
+  <!-- Layer 1: Business -->
+  <rect x="168" y="24" width="332" height="60" fill="#18181B"/>
+  <rect x="164" y="20" width="332" height="60" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <rect x="176" y="32" width="12" height="36" fill="#16A34A" stroke="#18181B" stroke-width="1.5"/>
+  <text x="200" y="45" font-family="monospace" font-size="12" font-weight="700" fill="#18181B">01. BUSINESS ARCHITECTURE</text>
+  <text x="200" y="64" font-family="monospace" font-size="10" fill="#52525B">Value Chain, Layanan Utama, SOP &amp; BPMN</text>
+
+  <!-- Arrow down -->
+  <path d="M330 80V98" stroke="#18181B" stroke-width="2"/>
+  <polygon points="325,94 335,94 330,101" fill="#18181B"/>
+
+  <!-- Layer 2: Data -->
+  <rect x="168" y="106" width="332" height="60" fill="#18181B"/>
+  <rect x="164" y="102" width="332" height="60" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <rect x="176" y="114" width="12" height="36" fill="#2563EB" stroke="#18181B" stroke-width="1.5"/>
+  <text x="200" y="127" font-family="monospace" font-size="12" font-weight="700" fill="#18181B">02. DATA ARCHITECTURE</text>
+  <text x="200" y="146" font-family="monospace" font-size="10" fill="#52525B">Entitas Data, Matriks CRUD, Integritas Data</text>
+
+  <!-- Arrow down -->
+  <path d="M330 162V180" stroke="#18181B" stroke-width="2"/>
+  <polygon points="325,176 335,176 330,183" fill="#18181B"/>
+
+  <!-- Layer 3: Application -->
+  <rect x="168" y="188" width="332" height="60" fill="#18181B"/>
+  <rect x="164" y="184" width="332" height="60" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <rect x="176" y="196" width="12" height="36" fill="#16A34A" stroke="#18181B" stroke-width="1.5"/>
+  <text x="200" y="209" font-family="monospace" font-size="12" font-weight="700" fill="#18181B">03. APPLICATION ARCHITECTURE</text>
+  <text x="200" y="228" font-family="monospace" font-size="10" fill="#52525B">Portofolio Aplikasi, Integrasi API, Layanan</text>
+
+  <!-- Arrow down -->
+  <path d="M330 244V262" stroke="#18181B" stroke-width="2"/>
+  <polygon points="325,258 335,258 330,265" fill="#18181B"/>
+
+  <!-- Layer 4: Technology -->
+  <rect x="168" y="270" width="332" height="62" fill="#18181B"/>
+  <rect x="164" y="266" width="332" height="62" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+  <rect x="176" y="278" width="12" height="38" fill="#2563EB" stroke="#18181B" stroke-width="1.5"/>
+  <text x="200" y="291" font-family="monospace" font-size="12" font-weight="700" fill="#18181B">04. TECHNOLOGY ARCHITECTURE</text>
+  <text x="200" y="310" font-family="monospace" font-size="10" fill="#52525B">Infrastruktur, Jaringan, Keamanan &amp; Cloud</text>
+</svg>

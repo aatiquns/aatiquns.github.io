@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.extra.author_name }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<!-- Bio & Profile Hero -->
+<section class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
+  <img src="{{ get_url(path='images/solarpunk-hero-bg.jpg') }}" alt="" aria-hidden="true" width="1344" height="768" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/85 to-light-surface/65 pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
+    <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <div class="lg:col-span-4 flex flex-col items-center lg:items-start gap-gutter-md">
+        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border-2 border-wood-brown bg-sky-mist">
+          <img src="{{ get_url(path='images/profile-atiq.png') }}" alt="Potret {{ config.extra.author_name }}" width="432" height="432" fetchpriority="high" class="w-full h-full object-cover object-top">
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-wood-brown" aria-hidden="true">wb_sunny</span>
+          <span>{{ config.extra.hero_status }}</span>
+        </span>
+      </div>
+
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">Biografi Singkat</span>
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">{{ config.extra.author_name }}</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+          Lulusan <strong class="font-medium text-light-on-surface">S1 Sistem Informasi</strong> dengan ketertarikan mendalam pada <strong class="font-medium text-light-on-surface">Tata Kelola TI (IT Governance)</strong>, <strong class="font-medium text-light-on-surface">Enterprise Architecture</strong>, dan <strong class="font-medium text-light-on-surface">Analisis Sistem</strong>. Saya percaya sistem informasi yang baik adalah jembatan antara efisiensi teknologi, kepatuhan prosedur, dan kenyamanan manusia yang menggunakannya.
+        </p>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+          Selama masa studi, saya menyusun cetak biru arsitektur enterprise menggunakan <strong class="font-medium text-light-on-surface">TOGAF ADM</strong>, memodelkan proses bisnis dengan BPMN 2.0 &amp; ArchiMate, serta melakukan evaluasi tata kelola layanan TI berbasis COBIT 2019 dan pemodelan spesifikasi kebutuhan sistem (BRD/SRS).
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-wood-brown">Pendidikan</span>
+            <span class="font-title text-title-md text-light-on-surface">S1 Sistem Informasi</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">IPK {{ config.extra.gpa }} / {{ config.extra.gpa_scale }}</span>
+          </div>
+          <div class="bg-sky-mist rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-secondary">Fokus Karir</span>
+            <span class="font-title text-title-md text-light-on-surface">IT Governance &amp; EA</span>
+            <span class="font-label text-label-sm text-light-on-secondary-container">TOGAF · COBIT · BPMN</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary">Ketersediaan</span>
+            <span class="font-title text-title-md text-light-on-surface">Full-time / MT</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">WFO · Hybrid · Remote</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact Details & Direct Recruiter Form -->
+<section id="kirim-pesan" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+    <!-- Left Column: Direct Contact Information -->
+    <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">Informasi Kontak</span>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Saluran Komunikasi Langsung</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Untuk undangan wawancara, permintaan dokumen studi kasus, atau kolaborasi proyek, silakan hubungi melalui saluran berikut.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <a href="mailto:{{ config.extra.email }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Email Resmi</span>
+            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.email }}</span>
+          </div>
+        </a>
+
+        <a href="{{ config.extra.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant">LinkedIn</span>
+            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.linkedin_handle }}</span>
+          </div>
+        </a>
+
+        <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <div class="w-11 h-11 rounded-md bg-sun-glow text-wood-brown flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Repositori &amp; Dokumentasi</span>
+            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.github_handle }}</span>
+          </div>
+        </a>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Domisili</span>
+            <span class="font-title text-title-md text-light-on-surface">{{ config.extra.hero_location }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Recruiter Message Form -->
+    <div class="lg:col-span-7">
+      <div class="bg-sky-mist border border-sky-blue rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg h-full">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase">Formulir Perekruter</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Kirim Pesan atau Jadwalkan Wawancara</h2>
+          <p class="font-body text-body-md text-light-on-secondary-container">
+            Isi detail posisi atau pertanyaan Anda, tombol kirim akan membuka draf email siap kirim langsung ke alamat email saya.
+          </p>
+        </div>
+
+        <form id="contact-form" data-email="{{ config.extra.email }}" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label for="sender-name" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Nama &amp; Perusahaan</span>
+              <input id="sender-name" type="text" required autocomplete="name" placeholder="Mis. Rina, PT Solusi Nusantara" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
+            </label>
+            <label for="sender-email" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface">Email Perekruter</span>
+              <input id="sender-email" type="email" required autocomplete="email" placeholder="nama@perusahaan.co.id" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
+            </label>
+          </div>
+
+          <label for="sender-topic" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Topik / Posisi yang Ditawarkan</span>
+            <input id="sender-topic" type="text" required placeholder="IT Governance Analyst / System Analyst" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
+          </label>
+
+          <label for="sender-message" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Pesan Singkat</span>
+            <textarea id="sender-message" rows="4" required placeholder="Tuliskan jadwal wawancara atau detail studi kasus yang ingin dibahas..." class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary"></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span>Buka Draf Email</span>
+            </button>
+
+            <span id="form-status" hidden role="status" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+              <span>Aplikasi email dibuka dengan isi pesan Anda.</span>
+            </span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    if (!form || !status) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const targetEmail = form.getAttribute('data-email') || '';
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const topic = document.getElementById('sender-topic').value.trim();
+      const msg = document.getElementById('sender-message').value.trim();
+
+      const subject = encodeURIComponent('[Portofolio] ' + topic + ' - ' + name);
+      const body = encodeURIComponent('Dari: ' + name + ' (' + email + ')\n\n' + msg);
+      window.location.href = 'mailto:' + targetEmail + '?subject=' + subject + '&body=' + body;
+
+      status.removeAttribute('hidden');
+      form.reset();
+    });
+  })();
+</script>
+{% endblock scripts %}

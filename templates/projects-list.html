@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.extra.author_name }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<!-- Archive Header & Controls -->
+<section class="bg-sky-mist border-b border-sky-blue">
+  <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="{{ get_url(path='/') }}#proyek" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Beranda</span>
+      </a>
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-lg text-wood-brown" aria-hidden="true">folder_open</span>
+        <span>{{ section.pages | length }} Studi Kasus Terdokumentasi</span>
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm max-w-prose">
+      <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">{{ section.title }}</h1>
+      {% if section.description %}
+      <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">{{ section.description }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pt-gutter-xs">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter kategori proyek">
+        <button type="button" data-filter="all" aria-pressed="true" class="archive-filter inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span>Semua ({{ section.pages | length }})</span>
+        </button>
+        <button type="button" data-filter="enterprise-architecture" aria-pressed="false" class="archive-filter inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span>Enterprise Architecture</span>
+        </button>
+        <button type="button" data-filter="it-governance" aria-pressed="false" class="archive-filter inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span>IT Governance</span>
+        </button>
+        <button type="button" data-filter="system-analysis" aria-pressed="false" class="archive-filter inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span>System Analysis</span>
+        </button>
+      </div>
+
+      <div class="relative w-full md:w-72">
+        <label for="archive-search" class="visually-hidden">Cari judul atau metode studi kasus</label>
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="archive-search" type="search" placeholder="Cari judul atau metode (mis. TOGAF)..." class="w-full pl-10 pr-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-light-secondary">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full Archive List with Decorative Solarpunk SVGs -->
+<section class="relative overflow-hidden bg-light-surface">
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden opacity-50">
+    <!-- Solar-Panel Leaf -->
+    <svg class="absolute top-[2%] left-[1.5%] w-24 h-24 -rotate-12" viewBox="0 0 100 100" fill="none">
+      <path d="M18 82C22 44 48 20 84 16C80 54 56 78 18 82Z" fill="#E3F3FF" stroke="#144226" stroke-width="2.5" stroke-linejoin="round"></path>
+      <path d="M14 86L80 20" stroke="#144226" stroke-width="2.5" stroke-linecap="round"></path>
+      <path d="M36 64L30 48M52 48L44 32M68 32L60 22M36 64L56 68M52 48L70 52" stroke="#1B6585" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+
+    <!-- Sprouting Microchip -->
+    <svg class="absolute top-[4%] right-[2%] w-28 h-28 rotate-12" viewBox="0 0 100 100" fill="none">
+      <rect x="30" y="32" width="40" height="40" rx="8" fill="#E3F3FF" stroke="#144226" stroke-width="2.5"></rect>
+      <rect x="40" y="42" width="20" height="20" rx="4" fill="#1B6585" fill-opacity="0.25" stroke="#1B6585" stroke-width="2"></rect>
+      <path d="M38 32V22M50 32V18M62 32V22M38 72V82M50 72V86M62 72V82M30 42H20M30 52H16M30 62H20M70 42H80M70 52H84M70 62H80" stroke="#144226" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M50 18C50 10 58 6 64 10C62 16 56 20 50 18Z" fill="#F2B705" fill-opacity="0.45" stroke="#144226" stroke-width="2"></path>
+      <path d="M50 18C48 10 40 8 36 12C38 18 44 20 50 18Z" fill="#73B3D7" fill-opacity="0.45" stroke="#144226" stroke-width="2"></path>
+    </svg>
+
+    <!-- Sun-Ray Gear -->
+    <svg class="absolute bottom-[8%] left-[2%] w-24 h-24 rotate-6" viewBox="0 0 100 100" fill="none">
+      <circle cx="48" cy="50" r="16" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.5"></circle>
+      <path d="M48 22V14M48 86V78M20 50H12M84 50H76M28 30L22 24M74 76L68 70M68 30L74 24M22 76L28 70" stroke="#F2B705" stroke-width="2.8" stroke-linecap="round"></path>
+      <circle cx="48" cy="50" r="8" fill="#F2B705" fill-opacity="0.5" stroke="#144226" stroke-width="2"></circle>
+    </svg>
+
+    <!-- System Flowchart Nodes -->
+    <svg class="absolute bottom-[6%] right-[2%] w-28 h-28 -rotate-6" viewBox="0 0 100 100" fill="none">
+      <circle cx="24" cy="28" r="9" fill="#E3F3FF" stroke="#1B6585" stroke-width="2.2"></circle>
+      <circle cx="74" cy="34" r="9" fill="#FFEFD4" stroke="#F2B705" stroke-width="2.2"></circle>
+      <circle cx="48" cy="74" r="10" fill="#144226" fill-opacity="0.15" stroke="#144226" stroke-width="2.2"></circle>
+      <path d="M33 30L64 33M70 42L54 64M28 37L42 64" stroke="#144226" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"></path>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
+    <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      {% for page in section.pages %}
+      {% set is_featured = page.extra.featured | default(value=false) %}
+      {% set cat_slug = page.extra.filter_category | default(value="system-analysis") %}
+      {% set kw_list = page.extra.tags | default(value=[]) | join(sep=" ") %}
+      {% set visual_path = page.extra.preview_image | default(value=page.extra.diagram | default(value="")) %}
+
+      <article
+        id="{{ page.slug }}"
+        data-category="{{ cat_slug }}"
+        data-keywords="{{ page.title }} {{ page.description }} {{ page.extra.framework | default(value='') }} {{ kw_list }}"
+        class="archive-card {% if is_featured %}md:col-span-2{% endif %} bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+      >
+        {% if is_featured %}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          {% if visual_path != "" %}
+          <div class="lg:col-span-5 h-60 rounded-md overflow-hidden bg-[#F6F7F2] border border-light-outline-variant p-2 flex items-center justify-center">
+            <img src="{{ get_url(path=visual_path) }}" alt="{{ page.extra.diagram_alt | default(value=page.title) }}" class="w-full h-full object-contain">
+          </div>
+          {% endif %}
+          <div class="{% if visual_path != '' %}lg:col-span-7{% else %}lg:col-span-12{% endif %} flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Proyek Utama · Skripsi</span>
+                <span class="font-mono text-mono-sm text-light-secondary">{{ page.extra.framework | default(value="TOGAF ADM") }}</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ page.extra.year | default(value="2026") }}</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">
+              <a href="{{ page.permalink }}" class="hover:text-light-primary hover:underline">{{ page.title }}</a>
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ page.description }}</p>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+              <a href="{{ page.permalink }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+                <span>Baca Studi Kasus Lengkap</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+              </a>
+              <button type="button" data-toggle-detail="detail-{{ page.slug }}" aria-expanded="true" class="detail-toggle inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline">
+                <span data-toggle-label>Sembunyikan Rincian</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">expand_less</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="detail-{{ page.slug }}" class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-wood-brown">1. Masalah Awal</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">{{ page.extra.problem }}</p>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary">2. Fase &amp; Cakupan</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">{{ page.extra.phases }}</p>
+          </div>
+          <div class="bg-sky-mist rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-secondary">3. Artefak Dihasilkan</span>
+            <p class="font-body text-body-md text-light-on-secondary-container">{{ page.extra.artifacts }}</p>
+          </div>
+        </div>
+        {% else %}
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-gutter-md py-1 rounded-full bg-sun-glow text-sun-ink font-label text-label-sm">{{ page.extra.category | default(value="Studi Kasus") }}</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ page.extra.year | default(value="2025") }}</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-secondary">{{ page.extra.framework | default(value="Sistem Informasi") }}</span>
+          <h2 class="font-title text-title-lg text-light-on-surface">
+            <a href="{{ page.permalink }}" class="hover:text-light-primary hover:underline">{{ page.title }}</a>
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ page.description }}</p>
+
+          <div id="detail-{{ page.slug }}" hidden class="mt-gutter-sm bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-wood-brown">Artefak &amp; Ringkasan</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">{{ page.extra.summary_impact | default(value=page.extra.artifacts) }}</p>
+            <a href="{{ page.permalink }}" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline pt-1">
+              <span>Buka halaman studi kasus lengkap</span>
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="{{ page.permalink }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+            <span>Baca Detail</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
+          </a>
+          <button type="button" data-toggle-detail="detail-{{ page.slug }}" aria-expanded="false" class="detail-toggle inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:underline">
+            <span data-toggle-label>Ringkasan Cepat</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">expand_more</span>
+          </button>
+        </footer>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Empty State -->
+    <div id="archive-empty" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-sm mt-gutter-lg">
+      <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">search_off</span>
+      <p class="font-title text-title-md text-light-on-surface">Belum ada studi kasus yang cocok dengan kata kunci tersebut.</p>
+      <button id="reset-filter" type="button" class="font-label text-label-lg text-light-primary hover:underline">Tampilkan semua proyek</button>
+    </div>
+  </div>
+</section>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const filterBtns = document.querySelectorAll('.archive-filter');
+    const cards = document.querySelectorAll('.archive-card');
+    const searchInput = document.getElementById('archive-search');
+    const emptyBox = document.getElementById('archive-empty');
+    const resetBtn = document.getElementById('reset-filter');
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+        const matchesCat = currentFilter === 'all' || cat === currentFilter;
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesCat && matchesQuery) {
+          card.removeAttribute('hidden');
+          visibleCount++;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyBox.removeAttribute('hidden');
+      } else {
+        emptyBox.setAttribute('hidden', '');
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            b.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+            b.classList.add('bg-light-primary', 'text-light-on-primary');
+          } else {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          }
+        });
+        applyFilters();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener('input', applyFilters);
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterBtns[0].click();
+      });
+    }
+
+    document.querySelectorAll('.detail-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-toggle-detail');
+        const detail = document.getElementById(targetId);
+        if (!detail) return;
+        const isOpen = !detail.hasAttribute('hidden');
+        const label = btn.querySelector('[data-toggle-label]');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (isOpen) {
+          detail.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+          if (label) label.textContent = 'Lihat Rincian';
+          if (icon) icon.textContent = 'expand_more';
+        } else {
+          detail.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          if (label) label.textContent = 'Sembunyikan Rincian';
+          if (icon) icon.textContent = 'expand_less';
+        }
+      });
+    });
+  })();
+</script>
+{% endblock scripts %}
