@@ -35,10 +35,10 @@
           <span>Enterprise Architecture</span>
         </button>
         <button type="button" data-filter="it-governance" aria-pressed="false" class="archive-filter inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <span>IT Governance</span>
+          <span>IT Governance &amp; QA</span>
         </button>
         <button type="button" data-filter="system-analysis" aria-pressed="false" class="archive-filter inline-flex items-center px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          <span>System Analysis</span>
+          <span>System &amp; Web Dev</span>
         </button>
       </div>
 
@@ -87,7 +87,7 @@
   </div>
 
   <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
-    <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+    <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
       {% for page in section.pages %}
       {% set is_featured = page.extra.featured | default(value=false) %}
       {% set cat_slug = page.extra.filter_category | default(value="system-analysis") %}
@@ -98,7 +98,7 @@
         id="{{ page.slug }}"
         data-category="{{ cat_slug }}"
         data-keywords="{{ page.title }} {{ page.description }} {{ page.extra.framework | default(value='') }} {{ kw_list }}"
-        class="archive-card {% if is_featured %}md:col-span-2{% endif %} bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+        class="archive-card {% if is_featured %}md:col-span-2 lg:col-span-3{% endif %} bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
       >
         {% if is_featured %}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">

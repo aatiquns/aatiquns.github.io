@@ -23,34 +23,200 @@
       </div>
 
       <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-        <span class="font-mono text-mono-sm text-light-secondary uppercase">Biografi Singkat</span>
+        <span class="font-mono text-mono-sm text-light-secondary uppercase">Ringkasan Profesional</span>
         <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">{{ config.extra.author_name }}</h1>
         <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-          Lulusan <strong class="font-medium text-light-on-surface">S1 Sistem Informasi</strong> dengan ketertarikan mendalam pada <strong class="font-medium text-light-on-surface">Tata Kelola TI (IT Governance)</strong>, <strong class="font-medium text-light-on-surface">Enterprise Architecture</strong>, dan <strong class="font-medium text-light-on-surface">Analisis Sistem</strong>. Saya percaya sistem informasi yang baik adalah jembatan antara efisiensi teknologi, kepatuhan prosedur, dan kenyamanan manusia yang menggunakannya.
+          Lulusan S1 Sistem Informasi <strong class="font-medium text-light-on-surface">{{ config.extra.university }}</strong> dengan IPK <strong class="font-medium text-light-on-surface">{{ config.extra.gpa }}/{{ config.extra.gpa_scale }}</strong> yang memiliki kompetensi pada perancangan arsitektur korporasi (<strong class="font-medium text-light-on-surface">TOGAF 10 ADM</strong>), analisis sistem, pengujian kualitas perangkat lunak (<strong class="font-medium text-light-on-surface">STLC</strong>), serta pengembangan aplikasi web berbasis Laravel, Vue.js, MySQL, dan Python.
         </p>
         <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-          Selama masa studi, saya menyusun cetak biru arsitektur enterprise menggunakan <strong class="font-medium text-light-on-surface">TOGAF ADM</strong>, memodelkan proses bisnis dengan BPMN 2.0 &amp; ArchiMate, serta melakukan evaluasi tata kelola layanan TI berbasis COBIT 2019 dan pemodelan spesifikasi kebutuhan sistem (BRD/SRS).
+          Berpengalaman melaksanakan magang industri di bidang pengembangan perangkat lunak maupun perancangan arsitektur sistem perusahaan pada PT. Putera Teknik Solusi dan PT. Inosoft Trans Sistem, serta tersertifikasi kompetensi <strong class="font-medium text-light-on-surface">Network Administrator Muda oleh BNSP</strong> dan pelatihan <strong class="font-medium text-light-on-surface">Digital Talent Scholarship Komdigi</strong>.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
           <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-wood-brown">Pendidikan</span>
-            <span class="font-title text-title-md text-light-on-surface">S1 Sistem Informasi</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">IPK {{ config.extra.gpa }} / {{ config.extra.gpa_scale }}</span>
+            <span class="font-label text-label-sm text-wood-brown">Pendidikan (2026)</span>
+            <span class="font-title text-title-md text-light-on-surface">S.Kom. Sistem Informasi</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">ITATS · IPK {{ config.extra.gpa }} / {{ config.extra.gpa_scale }}</span>
           </div>
           <div class="bg-sky-mist rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-secondary">Fokus Karir</span>
-            <span class="font-title text-title-md text-light-on-surface">IT Governance &amp; EA</span>
-            <span class="font-label text-label-sm text-light-on-secondary-container">TOGAF · COBIT · BPMN</span>
+            <span class="font-label text-label-sm text-light-secondary">Fokus Utama</span>
+            <span class="font-title text-title-md text-light-on-surface">TOGAF 10, QA &amp; Web</span>
+            <span class="font-label text-label-sm text-light-on-secondary-container">Laravel · Vue.js · MySQL</span>
           </div>
           <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-primary">Ketersediaan</span>
-            <span class="font-title text-title-md text-light-on-surface">Full-time / MT</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">WFO · Hybrid · Remote</span>
+            <span class="font-label text-label-sm text-light-primary">Sertifikasi Utama</span>
+            <span class="font-title text-title-md text-light-on-surface">BNSP &amp; Komdigi DTS</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">{{ config.extra.hero_location }}</span>
           </div>
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- Riwayat Pendidikan, Pengalaman Industri & Organisasi -->
+<section id="riwayat" class="bg-sky-mist border-b border-sky-blue py-section">
+  <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xs max-w-prose">
+      <span class="font-mono text-mono-sm text-light-secondary uppercase">Rekam Jejak CV</span>
+      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Pengalaman Industri, Proyek, &amp; Organisasi</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+      <!-- Pengalaman Magang & Proyek -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Magang Industri &amp; Proyek Akademik</h3>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-title text-title-md text-light-on-surface">PT. Putera Teknik Solusi (PTS)</span>
+            <span class="font-mono text-mono-sm text-light-secondary">2026</span>
+          </div>
+          <span class="font-label text-label-sm text-wood-brown">Magang &amp; Peneliti Arsitektur Korporasi (Tugas Akhir)</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Menganalisis proses bisnis dan ketergantungan sistem menggunakan TOGAF 10 ADM (bisnis, data, aplikasi, teknologi) dengan luaran portal web Laravel + MySQL berfitur RBAC.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-title text-title-md text-light-on-surface">PT. Inosoft Trans Sistem</span>
+            <span class="font-mono text-mono-sm text-light-secondary">2025</span>
+          </div>
+          <span class="font-label text-label-sm text-wood-brown">Kerja Praktik, Frontend Web Developer</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Merancang dan mengimplementasikan antarmuka custom menu interaktif pada platform website bootcamp perusahaan menggunakan Vue.js dan GitHub.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-title text-title-md text-light-on-surface">Pengembangan Sistem Informasi RT Berbasis Web</span>
+            <span class="font-mono text-mono-sm text-light-secondary">2026</span>
+          </div>
+          <span class="font-label text-label-sm text-wood-brown">Fullstack Web Developer (Proyek Mandiri)</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Membangun aplikasi manajemen administrasi warga, laporan kas, pengumuman, dan RBAC menggunakan Laravel, Laravel Breeze, Vite, dan MySQL.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-title text-title-md text-light-on-surface">Program Studi Sistem Informasi, ITATS</span>
+            <span class="font-mono text-mono-sm text-light-secondary">2026</span>
+          </div>
+          <span class="font-label text-label-sm text-wood-brown">Asisten Jaminan Mutu (Audit Mutu Internal / LED)</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Membantu penyusunan, verifikasi kelengkapan, dan pengelolaan dokumentasi Audit Mutu Internal (AMI) serta Laporan Evaluasi Diri (LED) program studi dan fakultas.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pendidikan & Organisasi -->
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Pendidikan</h3>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-title text-title-md text-light-on-surface">Institut Teknologi Adhi Tama Surabaya (ITATS)</span>
+            <span class="font-mono text-mono-sm text-light-secondary">Lulus 2026</span>
+          </div>
+          <span class="font-label text-label-sm text-light-primary">Sarjana Komputer (S.Kom.), Program Studi Sistem Informasi | IPK: 3.52 / 4.00</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            <strong>Skripsi:</strong> Penerapan TOGAF dalam Perancangan Arsitektur Korporasi Perusahaan pada PT. Putera Teknik Solusi.
+          </p>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md flex-1">
+          <h3 class="font-title text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Pengalaman Organisasi &amp; Kepanitiaan</h3>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-title text-title-md text-light-on-surface">KKN &amp; Pengabdian kepada Masyarakat (PkM), ITATS</span>
+              <span class="font-mono text-mono-sm text-light-secondary">2025 sampai 2026</span>
+            </div>
+            <span class="font-label text-label-sm text-wood-brown">Sekretaris Utama</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Mengelola seluruh administrasi kegiatan, persuratan, notulensi, koordinasi dokumentasi antara tim mahasiswa, dosen pembimbing, dan mitra masyarakat, serta penyusunan laporan akhir sesuai standar institusi.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-title text-title-md text-light-on-surface">Ma-tech ITATS</span>
+              <span class="font-mono text-mono-sm text-light-secondary">2022 sampai 2023</span>
+            </div>
+            <span class="font-label text-label-sm text-wood-brown">Co-Leader</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Mengoordinasikan program kerja komunitas, pelatihan teknis mahasiswa, serta kegiatan kolaborasi pengembangan minat dan bakat di bidang teknologi informasi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sertifikasi Kompetensi & Pelatihan -->
+    <div id="sertifikasi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-gutter-sm">
+        <h3 class="font-title text-title-lg text-light-on-surface">Sertifikasi Kompetensi &amp; Pelatihan</h3>
+        <span class="font-mono text-mono-sm text-light-secondary">9 Sertifikat &amp; Pelatihan</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <div class="bg-sun-glow/60 border border-sun-yellow rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-wood-bark">2025 · BNSP</span>
+          <span class="font-title text-title-md text-light-on-surface">Network Administrator Muda</span>
+          <span class="font-mono text-mono-sm text-sun-ink">No. 61200 3513 3 0151345 2025</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
+          <span class="font-title text-title-md text-light-on-surface">Intermediate Assistant Web Developer</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21211989840-2441/DTA/BLSDM.Komdigi/2026</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
+          <span class="font-title text-title-md text-light-on-surface">Fundamental of Assistant Web Developer</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21211988840-9055/DTA/BLSDM.Komdigi/2026</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
+          <span class="font-title text-title-md text-light-on-surface">Quality Assurance &amp; Pengujian STLC</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21212121840-658/DTA/BLSDM.Komdigi/2026</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
+          <span class="font-title text-title-md text-light-on-surface">Fundamental Project Management (DEX Google)</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21212820840-222/DTA/BLSDM.Komdigi/2026</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2025 · DTS Komdigi (VSGA)</span>
+          <span class="font-title text-title-md text-light-on-surface">Junior Network Administrator</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 193106971160-34/VSGA/BLSDM.Komdigi/2025</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2026 · Micro Skill DTS Komdigi</span>
+          <span class="font-title text-title-md text-light-on-surface">Implementasi Kecerdasan Artifisial &amp; Data Science</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Digital Talent Scholarship Komdigi</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2024 sampai 2025 · Dicoding Indonesia</span>
+          <span class="font-title text-title-md text-light-on-surface">Analisis Data dengan Python &amp; Dasar Data Science</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Sertifikat Kelulusan Kelas</span>
+        </div>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">2026 · ITATS</span>
+          <span class="font-title text-title-md text-light-on-surface">ITATS TEFL (Test of English as a Foreign Language)</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 074ILC/128</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -65,7 +231,7 @@
         <span class="font-mono text-mono-sm text-light-secondary uppercase">Informasi Kontak</span>
         <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Saluran Komunikasi Langsung</h2>
         <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          Untuk undangan wawancara, permintaan dokumen studi kasus, atau kolaborasi proyek, silakan hubungi melalui saluran berikut.
+          Untuk undangan wawancara, permintaan dokumen studi kasus TOGAF, atau kolaborasi proyek, silakan hubungi melalui saluran berikut.
         </p>
       </div>
 
@@ -77,6 +243,16 @@
           <div class="flex flex-col min-w-0">
             <span class="font-label text-label-sm text-light-on-surface-variant">Email Resmi</span>
             <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.email }}</span>
+          </div>
+        </a>
+
+        <a href="tel:{{ config.extra.phone_href }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Telepon / WhatsApp</span>
+            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.phone }}</span>
           </div>
         </a>
 
@@ -119,7 +295,7 @@
           <span class="font-mono text-mono-sm text-light-secondary uppercase">Formulir Perekruter</span>
           <h2 class="font-headline text-headline-md text-light-on-surface">Kirim Pesan atau Jadwalkan Wawancara</h2>
           <p class="font-body text-body-md text-light-on-secondary-container">
-            Isi detail posisi atau pertanyaan Anda, tombol kirim akan membuka draf email siap kirim langsung ke alamat email saya.
+            Isi detail posisi atau pertanyaan Anda, tombol kirim akan membuka draf email siap kirim langsung ke {{ config.extra.email }}.
           </p>
         </div>
 
@@ -137,7 +313,7 @@
 
           <label for="sender-topic" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-light-on-surface">Topik / Posisi yang Ditawarkan</span>
-            <input id="sender-topic" type="text" required placeholder="IT Governance Analyst / System Analyst" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
+            <input id="sender-topic" type="text" required placeholder="Enterprise Architecture / System Analyst / Web Developer" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
           </label>
 
           <label for="sender-message" class="flex flex-col gap-gutter-xs">
