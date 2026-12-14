@@ -1,46 +1,40 @@
 +++
-title = "Evaluasi Tata Kelola TI & Manajemen Risiko Berbasis COBIT 2019"
-description = "Asesmen tingkat kapabilitas proses tata kelola TI, pemetaan Design Factors, serta penyusunan matriks RACI dan rencana mitigasi risiko operasional."
+title = "Penjaminan Mutu Akademik: Dokumentasi Audit Mutu Internal (AMI) & LED ITATS"
+description = "Berperan sebagai Asisten Jaminan Mutu pada Program Studi Sistem Informasi ITATS dalam menyusun, memverifikasi kelengkapan, dan mengelola dokumentasi Audit Mutu Internal (AMI) serta Laporan Evaluasi Diri (LED)."
 weight = 2
 
 [extra]
 featured = false
-category = "IT Governance"
+category = "IT Governance & QA"
 filter_category = "it-governance"
-short_code = "02 · TATA KELOLA"
-short_title = "Evaluasi Tata Kelola COBIT 2019"
-year = "2025"
-framework = "COBIT 2019"
-role = "IT Governance Analyst (Studi Kasus)"
-object = "[Nama Unit / Proyek Simulasi]"
-problem = "Belum terukurnya tingkat kapabilitas pengelolaan risiko operasional serta pembagian kewenangan kontrol keamanan layanan TI."
-phases = "Design Factors Analysis, Target Capability Assessment, RACI Mapping"
-artifacts = "Capability Gap Report, RACI Matrix, Risk Register"
-summary_approach = "Pemetaan Design Factors, penilaian kapabilitas domain EDM03, APO12, APO13, dan DSS05, serta penyusunan matriks RACI."
-summary_impact = "Peta jalan perbaikan kapabilitas jangka pendek beserta daftar mitigasi risiko operasional dan audit hak akses."
-tags = ["COBIT 2019", "IT Risk", "RACI Matrix", "Capability Level"]
+short_code = "02 · AUDIT MUTU"
+short_title = "Audit Mutu Internal (AMI / LED)"
+year = "2026"
+framework = "AMI · LED · Penjaminan Mutu"
+role = "Asisten Jaminan Mutu (Program Studi Sistem Informasi)"
+object = "Program Studi Sistem Informasi, ITATS"
+problem = "Dokumentasi Audit Mutu Internal (AMI) dan Laporan Evaluasi Diri (LED) membutuhkan verifikasi kelengkapan bukti dukung yang tertib di tingkat program studi dan fakultas."
+phases = "Penyusunan Dokumen, Verifikasi Kelengkapan Bukti, Pengelolaan Arsip AMI & LED"
+artifacts = "Dokumen Audit Mutu Internal (AMI) & Laporan Evaluasi Diri (LED) terverifikasi"
+summary_approach = "Membantu penyusunan, pemeriksaan kelengkapan berkas, serta pengarsipan dokumen Audit Mutu Internal (AMI) dan Laporan Evaluasi Diri (LED)."
+summary_impact = "Mendukung kelancaran proses penjaminan mutu akademik di tingkat program studi dan fakultas dengan dokumentasi yang rapi."
+tags = ["Audit Mutu Internal", "LED", "IT Governance", "Quality Assurance", "Dokumentasi"]
 preview_image = "images/it-governance-matrix.svg"
 diagram = "images/it-governance-matrix.svg"
-diagram_alt = "Alur penyelarasan tujuan organisasi ke proses tata kelola COBIT 2019"
-diagram_caption = "Gambar 1: Penurunan sasaran pemangku kepentingan menjadi proses kontrol risiko berbasis COBIT 2019."
-repo_url = "https://github.com/aatiquns"
+diagram_alt = "Alur tata kelola, verifikasi kontrol, dan dokumentasi jaminan mutu"
+diagram_caption = "Gambar 1: Kerangka alur pemeriksaan kelengkapan dokumen dan kontrol mutu tata kelola."
 +++
 
-## Ringkasan Proyek
+## Ringkasan Kegiatan
 
-Proyek ini berfokus pada evaluasi tata kelola dan manajemen risiko TI menggunakan kerangka kerja **COBIT 2019**. Pendekatan dimulai dari pemetaan kebutuhan pemangku kepentingan (*Enterprise Goals*) lalu diturunkan menjadi *Alignment Goals* guna memilih proses yang paling relevan untuk diaudit.
+Sebagai **Asisten Jaminan Mutu** di Program Studi Sistem Informasi Institut Teknologi Adhi Tama Surabaya (ITATS) pada tahun 2026, saya terlibat langsung dalam mendukung siklus tata kelola dan penjaminan mutu akademik melalui penyusunan serta verifikasi **Audit Mutu Internal (AMI)** dan **Laporan Evaluasi Diri (LED)**.
 
-## Ruang Lingkup & Proses Prioritas
+## Tanggung Jawab Utama
 
-Berdasarkan hasil pemetaan *Design Factors*, fokus evaluasi diarahkan pada empat proses kunci berikut:
+- **Penyusunan Dokumentasi AMI & LED:** Membantu merapikan struktur dokumen evaluasi sesuai standar pelaporan penjaminan mutu program studi dan fakultas.
+- **Verifikasi Kelengkapan Bukti Dukung:** Memeriksa kecocokan antara indikator evaluasi dengan dokumen pendukung yang dikumpulkan dari unit terkait.
+- **Pengelolaan Arsip Tata Kelola:** Mengorganisasi repositori dokumen mutu agar mudah ditelusuri saat proses audit dan evaluasi berlangsung.
 
-- **EDM03 (Ensured Risk Optimization):** Memastikan selera risiko dan toleransi gangguan layanan dipahami oleh manajemen.
-- **APO12 (Managed Risk):** Mengidentifikasi kerentanan operasional, pencatatan *risk register*, dan penetapan pemilik mitigasi.
-- **APO13 (Managed Security):** Meninjau kebijakan keamanan informasi dan klasifikasi aset data.
-- **DSS05 (Managed Security Services):** Memeriksa kontrol akses pengguna, manajemen kata sandi, dan pemantauan insiden harian.
+## Nilai Relevan untuk Tata Kelola TI
 
-## Hasil Utama
-
-1. **Skor Kapabilitas (*As-Is* vs *To-Be*):** Mengidentifikasi kesenjangan kapabilitas pada dokumentasi prosedur keamanan dan pengujian pemulihan bencana (*disaster recovery testing*).
-2. **Matriks RACI:** Memperjelas pembagian tanggung jawab antara kepala unit TI, administrator sistem, dan pemilik proses bisnis.
-3. **Rencana Aksi Bertahap:** Daftar perbaikan berbiaya rendah untuk jangka pendek (penerapan autentikasi ganda, audit hak akses kuartalan, dan SOP eskalasi insiden).
+Pengalaman mendampingi penyusunan AMI dan LED memperkuat ketelitian dalam audit kepatuhan (*compliance check*), penelusuran bukti (*audit trail*), serta penyusunan dokumentasi tata kelola yang sistematis.

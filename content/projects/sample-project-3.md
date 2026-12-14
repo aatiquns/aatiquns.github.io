@@ -1,42 +1,38 @@
 +++
-title = "Pemodelan Proses Bisnis (BPMN 2.0) & Spesifikasi Kebutuhan Sistem"
-description = "Analisis alur proses operasional berjalan, identifikasi bottleneck persetujuan, dan penyusunan dokumen Business Requirements Specification (BRS) serta UML."
+title = "Pengembangan Sistem Informasi RT Berbasis Web (Laravel & RBAC)"
+description = "Proyek mandiri membangun aplikasi web manajemen administrasi warga, pencatatan laporan kas, publikasi pengumuman, serta pengelolaan hak akses pengguna menggunakan Laravel, Laravel Breeze, Vite, dan MySQL."
 weight = 3
 
 [extra]
 featured = false
-category = "System Analysis"
+category = "System Analysis & Web"
 filter_category = "system-analysis"
-short_code = "03 · ANALISIS SISTEM"
-short_title = "Pemodelan BPMN 2.0 & SRS"
-year = "2025"
-framework = "BPMN 2.0 & UML"
-role = "Business & System Analyst"
-object = "Sistem Pengajuan & Pelacakan Layanan Internal"
-problem = "Alur pengajuan layanan internal mengalami antrean persetujuan ganda dan belum memiliki spesifikasi kebutuhan teknis yang baku."
-phases = "Process Discovery, As-Is vs To-Be Modeling, Requirements Specification"
-artifacts = "Diagram BPMN 2.0, Use Case, ERD, Dokumen BRS/SRS"
-summary_approach = "Observasi proses berjalan (As-Is), pemangkasan langkah verifikasi berulang (To-Be BPMN 2.0), dan perancangan UML serta ERD."
-summary_impact = "Aturan bisnis terdokumentasi jelas sejak awal sehingga menekan revisi fitur di tengah tahap pengembangan."
-tags = ["BPMN 2.0", "UML", "System Analysis", "ERD", "BRS / SRS"]
+short_code = "03 · FULLSTACK WEB"
+short_title = "Sistem Informasi RT Berbasis Web"
+year = "2026"
+framework = "Laravel · Breeze · MySQL"
+role = "Fullstack Web Developer (Proyek Mandiri)"
+object = "Manajemen Administrasi & Kas Lingkungan RT"
+problem = "Pencatatan data warga, laporan kas, dan penyampaian pengumuman di tingkat RT masih rawan tersebar sehingga perlu sistem terpusat dengan pembatasan hak akses."
+phases = "Analisis Kebutuhan, Desain Basis Data MySQL, Implementasi Laravel + Breeze + Vite"
+artifacts = "Aplikasi Web Sistem Informasi RT, Skema MySQL, Modul RBAC"
+summary_approach = "Merancang alur administrasi warga, skema basis data MySQL, serta otorisasi Role-Based Access Control (RBAC) berbasis Laravel Breeze."
+summary_impact = "Menyatukan pengelolaan data warga, kas, pengumuman, dan hak akses pengguna dalam satu aplikasi web modern berbasis Vite dan Laravel."
+tags = ["Laravel", "Laravel Breeze", "MySQL", "Vite", "RBAC", "Fullstack"]
 preview_image = "images/process-system.png"
 diagram = "images/process-system.png"
-diagram_alt = "Diagram alur kerja proses bisnis dan kontainer data dari kiri ke kanan"
-diagram_caption = "Gambar 1: Ilustrasi alur proses bisnis dan aliran data antar komponen sistem."
+diagram_alt = "Alur sistem dan kontainer data pada aplikasi manajemen administrasi berbasis web"
+diagram_caption = "Gambar 1: Alur pemrosesan data warga, kas, dan pengumuman dengan kontrol hak akses berbasis peran."
 repo_url = "https://github.com/aatiquns"
 +++
 
 ## Ringkasan Proyek
 
-Sebelum membangun aplikasi baru, sering kali masalah utamanya terletak pada alur kerja yang belum ringkas. Proyek ini memetakan proses pengajuan layanan internal dari awal sampai selesai guna memangkas langkah persetujuan ganda dan memperjelas kebutuhan fungsional sistem.
+Proyek mandiri ini bertujuan menyediakan sistem informasi terpadu untuk pengelolaan administrasi tingkat Rukun Tetangga (RT). Aplikasi dibangun dari tahap analisis alur layanan warga sampai implementasi penuh berbasis **Laravel**, **Laravel Breeze**, **Vite**, dan **MySQL**.
 
-## Langkah Pengerjaan
+## Fitur & Implementasi Teknis
 
-1. **Observasi & Pemetaan Alur *As-Is*:** Mendokumentasikan tahapan proses eksisting menggunakan notasi **BPMN 2.0** untuk melihat di mana berkas paling sering tertahan.
-2. **Rancangan Proses *To-Be*:** Menggabungkan tahap verifikasi yang berulang dan menambahkan notifikasi status otomatis bagi pemohon.
-3. **Spesifikasi Kebutuhan & Model Data:** Menyusun daftar kebutuhan fungsional dan non-fungsional ke dalam dokumen **SRS**, dilengkapi diagram *Use Case*, *Activity Diagram*, serta rancangan basis data relasional (*ERD*).
-
-## Dampak Rancangan
-
-- Memperjelas aturan bisnis (*business rules*) untuk setiap peran pengguna sebelum tim pengembang mulai menulis kode.
-- Meminimalkan revisi fitur di tengah jalan karena alur data, validasi input, dan skenario pengecualian sudah disepakati sejak awal.
+1. **Manajemen Administrasi Warga:** Pencatatan dan pembaruan data warga secara terstruktur di basis data relasional MySQL.
+2. **Pencatatan Laporan Kas:** Pengelolaan pemasukan dan pengeluaran kas lingkungan agar pencatatan keuangan lebih transparan dan mudah direkap.
+3. **Publikasi Pengumuman:** Kanal informasi terpusat untuk menyampaikan pengumuman kegiatan warga.
+4. **Role-Based Access Control (RBAC):** Pengelolaan autentikasi dan hak akses pengguna menggunakan Laravel Breeze sehingga akses fitur terpisah jelas antara pengurus dan pengguna umum.
