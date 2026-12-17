@@ -1,25 +1,25 @@
 +++
 title = "Penjaminan Mutu Akademik: Dokumentasi Audit Mutu Internal (AMI) & LED ITATS"
 description = "Berperan sebagai Asisten Jaminan Mutu pada Program Studi Sistem Informasi ITATS dalam menyusun, memverifikasi kelengkapan, dan mengelola dokumentasi Audit Mutu Internal (AMI) serta Laporan Evaluasi Diri (LED)."
-weight = 2
+weight = 7
 
 [extra]
 featured = false
-category = "IT Governance & QA"
+category = "Jaminan Mutu"
 filter_category = "it-governance"
-short_code = "02 · AUDIT MUTU"
-short_title = "Audit Mutu Internal (AMI / LED)"
+short_code = "07 · JAMINAN MUTU"
+short_title = "Asisten Jaminan Mutu (AMI / LED)"
 year = "2026"
-framework = "AMI · LED · Penjaminan Mutu"
-role = "Asisten Jaminan Mutu (Program Studi Sistem Informasi)"
-object = "Program Studi Sistem Informasi, ITATS"
-problem = "Dokumentasi Audit Mutu Internal (AMI) dan Laporan Evaluasi Diri (LED) membutuhkan verifikasi kelengkapan bukti dukung yang tertib di tingkat program studi dan fakultas."
-phases = "Penyusunan Dokumen, Verifikasi Kelengkapan Bukti, Pengelolaan Arsip AMI & LED"
-artifacts = "Dokumen Audit Mutu Internal (AMI) & Laporan Evaluasi Diri (LED) terverifikasi"
-summary_approach = "Membantu penyusunan, pemeriksaan kelengkapan berkas, serta pengarsipan dokumen Audit Mutu Internal (AMI) dan Laporan Evaluasi Diri (LED)."
-summary_impact = "Mendukung kelancaran proses penjaminan mutu akademik di tingkat program studi dan fakultas dengan dokumentasi yang rapi."
-tags = ["Audit Mutu Internal", "LED", "IT Governance", "Quality Assurance", "Dokumentasi"]
-preview_image = "images/it-governance-matrix.svg"
+framework = "AMI · LED · Prodi SI ITATS"
+role = "Asisten Jaminan Mutu Akademik"
+object = "Program Studi Sistem Informasi ITATS"
+problem = "Memeriksa kelengkapan dokumen pendukung standar mutu akademik program studi sebelum proses audit internal berlangsung."
+phases = "Mengorganisasi arsip bukti kinerja, temuan audit, dan draf Laporan Evaluasi Diri (LED) secara sistematis."
+artifacts = "Dokumentasi AMI & LED Terverifikasi"
+summary_approach = "Verifikasi kelengkapan berkas, pengelolaan arsip bukti kinerja, dan penyusunan dokumen Audit Mutu Internal (AMI) serta LED."
+summary_impact = "Mendukung kesiapan penjaminan mutu akademik program studi dan fakultas melalui dokumentasi audit yang terstruktur."
+tags = ["Audit Mutu Internal", "LED", "Tata Kelola", "Akreditasi"]
+preview_image = "images/slide-tablet-flow.png"
 diagram = "images/it-governance-matrix.svg"
 diagram_alt = "Alur tata kelola, verifikasi kontrol, dan dokumentasi jaminan mutu"
 diagram_caption = "Gambar 1: Kerangka alur pemeriksaan kelengkapan dokumen dan kontrol mutu tata kelola."

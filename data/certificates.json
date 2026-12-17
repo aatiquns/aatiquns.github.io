@@ -1,0 +1,397 @@
+[
+  {
+    "id": "bnsp-network",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sun",
+    "badge": "BNSP",
+    "year": "2025",
+    "issued_date": "12 Agustus 2025 (Berlaku 3 tahun)",
+    "title": "Kompetensi Network Administrator Muda",
+    "issuer": "Badan Nasional Sertifikasi Profesi (BNSP) · LSP Teknologi Digital",
+    "number": "No. 61200 3513 3 0151345 2025",
+    "extra_meta": "No. Reg. TIK 1565 36034 2025",
+    "image": "images/certs/bnsp-network.jpg",
+    "image_back": "images/certs/bnsp-network-p2.jpg",
+    "outcomes": [
+      "J.611000.004.01: Merancang pengalamatan jaringan.",
+      "J.611000.010.01: Memasang jaringan nirkabel.",
+      "J.611000.012.01: Mengkonfigurasi switch pada jaringan.",
+      "J.611000.013.01 & J.611000.014.01: Mengkonfigurasi routing dalam satu dan antar Autonomous System."
+    ]
+  },
+  {
+    "id": "pts-internship",
+    "category": "kompetensi",
+    "category_label": "Magang Industri",
+    "tone": "sun",
+    "badge": "Magang Industri",
+    "year": "2026",
+    "issued_date": "4 Juli 2026 (Periode 30 Maret - 20 Juni 2026)",
+    "title": "Certificate of Completion: IT Internship & Research",
+    "issuer": "PT. Putera Teknik Solusi (GRATEC)",
+    "number": "01.MG.2026-07",
+    "extra_meta": "Reg. 015/A/10000/III/2026",
+    "image": "images/certs/pts-internship.jpg",
+    "outcomes": [
+      "Pelaksanaan magang industri dan riset tugas akhir di departemen IT PT. Putera Teknik Solusi.",
+      "Perancangan arsitektur korporasi perusahaan berbasis TOGAF 10 ADM (Bisnis, Data, Aplikasi, Teknologi).",
+      "Implementasi portal web terintegrasi berbasis Laravel & MySQL dengan kontrol akses RBAC."
+    ]
+  },
+  {
+    "id": "komdigi-web-intermediate",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi DTS",
+    "year": "2026",
+    "issued_date": "18 September 2026 (12,5 Jam Pelatihan)",
+    "title": "Intermediate Assistant Web Developer - Nasional",
+    "issuer": "Digital Talent Academy, Digital Talent Scholarship (Komdigi)",
+    "number": "21211989840-2441/DTA/BLSDM.Komdigi/2026",
+    "image": "images/certs/komdigi-web-intermediate.jpg",
+    "image_back": "images/certs/komdigi-web-intermediate-p2.jpg",
+    "outcomes": [
+      "Menulis kode dengan prinsip sesuai guidelines dan best practice (1,5 JP).",
+      "Mengimplementasikan pemrograman terstruktur (9 JP).",
+      "Menggunakan library atau komponen pre-existing secara terukur (2 JP)."
+    ]
+  },
+  {
+    "id": "komdigi-qa-stlc",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi DTS",
+    "year": "2026",
+    "issued_date": "18 September 2026 (24 Jam Pelatihan)",
+    "title": "Dasar-dasar Quality Assurance dan Pengujian dalam STLC - Nasional",
+    "issuer": "Digital Talent Academy, Digital Talent Scholarship (Komdigi)",
+    "number": "21212121840-658/DTA/BLSDM.Komdigi/2026",
+    "image": "images/certs/komdigi-qa-stlc.jpg",
+    "image_back": "images/certs/komdigi-qa-stlc-p2.jpg",
+    "outcomes": [
+      "Pengantar pemrograman web, profesi QA, serta prinsip pengujian Scrum & Agile Testing.",
+      "Konsep dasar bug, penyelesaian bug, dan penyusunan dokumen pelaporan bug.",
+      "Pendekatan pengujian terstruktur dalam siklus Software Testing Life Cycle (STLC)."
+    ]
+  },
+  {
+    "id": "komdigi-pm-google",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi · Google",
+    "year": "2026",
+    "issued_date": "18 September 2026 (10 Jam Pelatihan)",
+    "title": "Fundamental Project Management - DEX - Google - Nasional",
+    "issuer": "Digital Talent Academy, Komdigi x Google",
+    "number": "21212820840-222/DTA/BLSDM.Komdigi/2026",
+    "image": "images/certs/komdigi-pm-google.jpg",
+    "image_back": "images/certs/komdigi-pm-google-p2.jpg",
+    "outcomes": [
+      "Perencanaan ruang lingkup proyek, jadwal kerja, dan pemetaan pemangku kepentingan.",
+      "Pengelolaan risiko, komunikasi tim lintas fungsi, dan dokumentasi eksekusi proyek.",
+      "Penyelesaian kurikulum Fundamental Project Management DEX Google (10 JP)."
+    ]
+  },
+  {
+    "id": "komdigi-web-fundamental",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi DTS",
+    "year": "2026",
+    "issued_date": "13 September 2026 (11,5 Jam Pelatihan)",
+    "title": "Fundamental of Assistant Web Developer - Nasional",
+    "issuer": "Digital Talent Academy, Digital Talent Scholarship (Komdigi)",
+    "number": "21211988840-9055/DTA/BLSDM.Komdigi/2026",
+    "image": "images/certs/komdigi-web-fundamental.jpg",
+    "image_back": "images/certs/komdigi-web-fundamental-p2.jpg",
+    "outcomes": [
+      "Mengimplementasikan user interface aplikasi web (8 JP).",
+      "Menerapkan perintah eksekusi bahasa pemrograman berbasis teks, grafik, dan multimedia (2 JP).",
+      "Menyusun fungsi, file, atau sumber daya pemrograman dalam organisasi yang rapi (1,5 JP)."
+    ]
+  },
+  {
+    "id": "komdigi-vsga-network",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi VSGA",
+    "year": "2025",
+    "issued_date": "11 Agustus 2025 (24 Jam Pelatihan)",
+    "title": "Junior Network Administrator (VSGA)",
+    "issuer": "Vocational School Graduate Academy, Komdigi (BPSDMP Surabaya)",
+    "number": "193106971160-34/VSGA/BLSDM.Komdigi/2025",
+    "image": "images/certs/komdigi-vsga-network.jpg",
+    "image_back": "images/certs/komdigi-vsga-network-p2.jpg",
+    "outcomes": [
+      "Merancang topologi jaringan, mengumpulkan kebutuhan teknis pengguna, dan menentukan spesifikasi perangkat.",
+      "Merancang pengalamatan jaringan serta memasang jaringan nirkabel.",
+      "Mengkonfigurasi switch dan routing pada perangkat jaringan dalam satu maupun antar Autonomous System."
+    ]
+  },
+  {
+    "id": "komdigi-ai-dasar",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi Micro Skill",
+    "year": "2026",
+    "issued_date": "12 September 2026 (1 Jam Pelatihan)",
+    "title": "Dasar-Dasar Implementasi Kecerdasan Artifisial",
+    "issuer": "Micro Skill Digital Talent Scholarship, Komdigi",
+    "number": "2299748850-17311/MS/BLSDM.Komdigi/2026",
+    "image": "images/certs/komdigi-ai-dasar.jpg",
+    "image_back": "images/certs/komdigi-ai-dasar-p2.jpg",
+    "outcomes": [
+      "Pengenalan prinsip dasar kecerdasan artifisial serta contoh penerapannya di berbagai domain.",
+      "Alur implementasi solusi kecerdasan artifisial yang terstruktur pada pelatihan Micro Skill Komdigi."
+    ]
+  },
+  {
+    "id": "komdigi-data-science",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi Micro Skill",
+    "year": "2026",
+    "issued_date": "30 September 2026 (1 Jam Pelatihan)",
+    "title": "Pengenalan Data Science dan Pemanfaatannya di Berbagai Sektor",
+    "issuer": "Micro Skill Digital Talent Scholarship, Komdigi",
+    "number": "2299818850-43856/MS/BLSDM.Komdigi/2026",
+    "image": "images/certs/komdigi-data-science.jpg",
+    "image_back": "images/certs/komdigi-data-science-p2.jpg",
+    "outcomes": [
+      "Konsep Data Science, peran Data Scientist, serta perbedaannya dengan Data Analysis.",
+      "Pemanfaatan, peluang, dan tantangan penerapan Data Science di berbagai sektor industri."
+    ]
+  },
+  {
+    "id": "komdigi-mindset-digital",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sky",
+    "badge": "Komdigi Micro Skill",
+    "year": "2025",
+    "issued_date": "30 Juli 2025 (2 Jam Pelatihan)",
+    "title": "Pengantar Mindset Digital 1: Mengubah Masa Depan Dengan Pola Pikir Digital",
+    "issuer": "Micro Skill Digital Talent Scholarship, Komdigi",
+    "number": "2299815850-11355/MS/BLSDM.Komdigi/2025",
+    "image": "images/certs/komdigi-mindset-digital.jpg",
+    "image_back": "images/certs/komdigi-mindset-digital-p2.jpg",
+    "outcomes": [
+      "Definisi, urgensi, dan elemen kunci pola pikir digital di lingkungan kerja berbasis teknologi.",
+      "Strategi membangun adaptabilitas dan literasi digital secara berkelanjutan."
+    ]
+  },
+  {
+    "id": "dicoding-python",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sun",
+    "badge": "Dicoding",
+    "year": "2025",
+    "issued_date": "01 Januari 2025 (Berlaku hingga 01 Januari 2028)",
+    "title": "Belajar Analisis Data dengan Python",
+    "issuer": "Dicoding Indonesia",
+    "number": "JLX190J3JP72",
+    "verify_url": "https://www.dicoding.com/certificates/JLX190J3JP72",
+    "image": "images/certs/dicoding-python.jpg",
+    "image_back": "images/certs/dicoding-python-p2.jpg",
+    "outcomes": [
+      "Pelaksanaan tahapan analisis data dari pembersihan, transformasi, hingga agregasi menggunakan Python.",
+      "Penerapan statistika deskriptif, visualisasi temuan, serta perancangan insight bisnis yang mudah dibaca."
+    ]
+  },
+  {
+    "id": "dicoding-datascience",
+    "category": "kompetensi",
+    "category_label": "Sertifikasi & Kompetensi",
+    "tone": "sun",
+    "badge": "Dicoding",
+    "year": "2024",
+    "issued_date": "26 September 2024 (Berlaku hingga 26 September 2027)",
+    "title": "Belajar Dasar Data Science",
+    "issuer": "Dicoding Indonesia",
+    "number": "JMZV42M0NXN9",
+    "verify_url": "https://www.dicoding.com/certificates/JMZV42M0NXN9",
+    "image": "images/certs/dicoding-datascience.jpg",
+    "image_back": "images/certs/dicoding-datascience-p2.jpg",
+    "outcomes": [
+      "Pengenalan kekuatan data, jenis-jenis data, serta pengambilan keputusan berbasis data.",
+      "Fundamental Data Science, tren industri, dan eksplorasi analisis data selama 11 jam pembelajaran."
+    ]
+  },
+  {
+    "id": "itats-tefl",
+    "category": "kompetensi",
+    "category_label": "Bahasa & Akademik",
+    "tone": "sun",
+    "badge": "ITATS ILC",
+    "year": "2026",
+    "issued_date": "4 Maret 2026 (Berlaku hingga 4 Maret 2027)",
+    "title": "ITATS TEFL (Test of English as a Foreign Language)",
+    "issuer": "ITATS Language Centre (ILC), Institut Teknologi Adhi Tama Surabaya",
+    "number": "074ILC/128",
+    "extra_meta": "Skor Total: 473 (Rentang 310 sampai 680)",
+    "image": "images/certs/itats-tefl.jpg",
+    "outcomes": [
+      "Skor Total: 473 pada pelaksanaan tes 26 Februari 2026 di ITATS Language Centre.",
+      "Rincian skor: Listening Competence 51, Structure of English Sentences 39, Reading Proficiency 52.",
+      "Sertifikasi resmi kecakapan bahasa Inggris sebagai syarat kelulusan sarjana ITATS."
+    ]
+  },
+  {
+    "id": "itats-workshop-sinta",
+    "category": "workshop",
+    "category_label": "Workshop & Seminar",
+    "tone": "sky",
+    "badge": "Workshop ITATS",
+    "year": "2026",
+    "issued_date": "26 Juni 2026",
+    "title": "Workshop Strategi dan Teknik Penulisan Artikel Ilmiah Jurnal SINTA",
+    "issuer": "Program Studi Sistem Informasi, ITATS",
+    "number": "64/PSSI/ITATS/VI/2026",
+    "image": "images/certs/itats-workshop-sinta.jpg",
+    "outcomes": [
+      "Strategi penyusunan dan teknik penulisan artikel ilmiah untuk jurnal nasional terakreditasi SINTA.",
+      "Diselenggarakan oleh Program Studi Sistem Informasi ITATS bersama Dr. Anjar Wanto, S.Kom., M.Kom."
+    ]
+  },
+  {
+    "id": "itats-prof-manner",
+    "category": "workshop",
+    "category_label": "Workshop & Seminar",
+    "tone": "sky",
+    "badge": "Seminar ITATS",
+    "year": "2026",
+    "issued_date": "14 Februari 2026",
+    "title": "Seminar on Professional Manner",
+    "issuer": "ITATS Language Centre (ILC) & Bina Insan Mandiri",
+    "number": "Peserta Seminar · Feb 2026",
+    "image": "images/certs/itats-prof-manner.jpg",
+    "outcomes": [
+      "Etika komunikasi profesional dan kesiapan sikap kerja bagi calon lulusan perguruan tinggi.",
+      "Diselenggarakan oleh ITATS Language Centre bekerja sama dengan Bina Insan Mandiri."
+    ]
+  },
+  {
+    "id": "jdd-2025",
+    "category": "workshop",
+    "category_label": "Komunitas & Konferensi",
+    "tone": "sky",
+    "badge": "JDD 2025",
+    "year": "2025",
+    "issued_date": "25 Oktober 2025",
+    "title": "Jatim Developer Day 2025: Sea of Tech Talent",
+    "issuer": "Jatim Developer Day · Universitas Internasional Semen Indonesia",
+    "number": "Participant · JDD 2025",
+    "image": "images/certs/jdd-2025.jpg",
+    "outcomes": [
+      "Partisipasi dalam konferensi komunitas developer Jawa Timur di Universitas Internasional Semen Indonesia (UISI).",
+      "Berbagi wawasan teknologi lintas disiplin dan jejaring praktisi pengembangan perangkat lunak."
+    ]
+  },
+  {
+    "id": "itats-global-career",
+    "category": "workshop",
+    "category_label": "Workshop & Seminar",
+    "tone": "sky",
+    "badge": "Webinar HMSI",
+    "year": "2025",
+    "issued_date": "22 Maret 2025",
+    "title": "Webinar Build A Global Tech Career",
+    "issuer": "Himpunan Sistem Informasi, ITATS",
+    "number": "Peserta Webinar · Mar 2025",
+    "image": "images/certs/itats-global-career.jpg",
+    "outcomes": [
+      "Pembekalan strategi membangun karier di industri teknologi skala nasional maupun global.",
+      "Diselenggarakan oleh Himpunan Mahasiswa Sistem Informasi ITATS."
+    ]
+  },
+  {
+    "id": "jdd-2024",
+    "category": "workshop",
+    "category_label": "Komunitas & Konferensi",
+    "tone": "sky",
+    "badge": "JDD 2024",
+    "year": "2024",
+    "issued_date": "2 November 2024",
+    "title": "Jatim Developer Day 2024: Sinergi dan Kolaborasi Ekosistem IT",
+    "issuer": "Jatim Developer Day · Universitas Muhammadiyah Malang",
+    "number": "046/SER/JDD/XI/2024",
+    "image": "images/certs/jdd-2024.jpg",
+    "outcomes": [
+      "Peserta Main Event Jatim Developer Day 2024 di Universitas Muhammadiyah Malang.",
+      "Diskusi kolaborasi komunitas IT Jawa Timur dan perkembangan rekayasa perangkat lunak."
+    ]
+  },
+  {
+    "id": "dicoding-swiftui",
+    "category": "workshop",
+    "category_label": "Workshop & Seminar",
+    "tone": "sky",
+    "badge": "Dicoding Event",
+    "year": "2024",
+    "issued_date": "17 Oktober 2024",
+    "title": "DevCoach 173: iOS | Mendalami SwiftUI, UI Framework Masa Depan",
+    "issuer": "Dicoding Event",
+    "number": "Kehadiran · Okt 2024",
+    "image": "images/certs/dicoding-swiftui.jpg",
+    "outcomes": [
+      "Eksplorasi paradigma deklaratif dan arsitektur komponen antarmuka modern menggunakan SwiftUI."
+    ]
+  },
+  {
+    "id": "dicoding-solid",
+    "category": "workshop",
+    "category_label": "Workshop & Seminar",
+    "tone": "sky",
+    "badge": "IDCamp · Dicoding",
+    "year": "2024",
+    "issued_date": "9 Januari 2024",
+    "title": "Mastering SOLID Principles to Boost Engineering Career",
+    "issuer": "Indosat Ooredoo Hutchison Digital Camp (Dicoding Event)",
+    "number": "Kehadiran · Jan 2024",
+    "image": "images/certs/dicoding-solid.jpg",
+    "outcomes": [
+      "Penerapan prinsip desain perangkat lunak berorientasi objek (SOLID) untuk kode yang mudah dirawat."
+    ]
+  },
+  {
+    "id": "gdsc-upnvjt-2023",
+    "category": "workshop",
+    "category_label": "Komunitas & Konferensi",
+    "tone": "sky",
+    "badge": "GDSC UPNVJT",
+    "year": "2023",
+    "issued_date": "28 Oktober 2023",
+    "title": "Info Session: Explore & Elevate Knowledge with GDSC UPNVJT",
+    "issuer": "Google Developer Student Clubs UPN Veteran Jawa Timur",
+    "number": "Kehadiran · Okt 2023",
+    "image": "images/certs/gdsc-upnvjt-2023.jpg",
+    "outcomes": [
+      "Sesi pengenalan komunitas pengembangan teknologi dan program pembelajaran kolaboratif mahasiswa."
+    ]
+  },
+  {
+    "id": "hacktoberfest-2023",
+    "category": "workshop",
+    "category_label": "Komunitas & Konferensi",
+    "tone": "sky",
+    "badge": "HacktoberFest",
+    "year": "2023",
+    "issued_date": "22 Oktober 2023",
+    "title": "HacktoberFest 2023: A Celebration of Code and Collaboration",
+    "issuer": "Surabaya Tech Community",
+    "number": "202311 · Okt 2023",
+    "image": "images/certs/hacktoberfest-2023.jpg",
+    "outcomes": [
+      "Partisipasi aktif dalam kolaborasi open source dan komunitas teknologi Surabaya di Universitas 17 Agustus 1945 Surabaya."
+    ]
+  }
+]

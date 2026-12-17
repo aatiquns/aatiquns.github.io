@@ -5,24 +5,29 @@ weight = 1
 
 [extra]
 featured = true
-category = "Enterprise Architecture"
-filter_category = "enterprise-architecture"
-short_code = "01 · SKRIPSI & MAGANG"
-short_title = "Arsitektur Korporasi TOGAF (PTS)"
+category = "Tugas Akhir & Magang"
+filter_category = "system-analysis"
+short_code = "01 · TUGAS AKHIR & MAGANG"
+short_title = "Arsitektur Korporasi PT. Putera Teknik Solusi"
 year = "2026"
-framework = "TOGAF 10 ADM · Laravel"
-role = "Magang & Peneliti Arsitektur Korporasi (Tugas Akhir)"
-object = "PT. Putera Teknik Solusi (PTS)"
-problem = "Ketergantungan sistem dan proses bisnis antar unit perusahaan memerlukan pemetaan terstruktur agar alur kerja serta hak akses portal operasional tidak terpecah."
-phases = "TOGAF 10 ADM meliputi Arsitektur Bisnis, Data, Aplikasi, dan Teknologi."
-artifacts = "Cetak biru arsitektur sistem perusahaan & aplikasi portal web terintegrasi berbasis Laravel, MySQL, dan Role-Based Access Control (RBAC)."
-summary_approach = "Menganalisis proses bisnis dan ketergantungan sistem informasi perusahaan menggunakan TOGAF 10 ADM pada domain bisnis, data, aplikasi, dan teknologi."
-summary_impact = "Luaran langsung berupa aplikasi portal web terintegrasi berbasis Laravel dan MySQL dengan fitur Role-Based Access Control (RBAC)."
-tags = ["TOGAF 10 ADM", "Enterprise Architecture", "Archi", "Laravel", "MySQL", "RBAC"]
-preview_image = "images/togaf-layers.png"
-diagram = "images/togaf-adm-cycle.svg"
-diagram_alt = "Alur tahapan TOGAF 10 ADM pada perancangan arsitektur korporasi PT. Putera Teknik Solusi"
-diagram_caption = "Gambar 1: Tahapan analisis TOGAF 10 ADM yang mendasari perancangan portal web terintegrasi PT. Putera Teknik Solusi."
+framework = "TOGAF 10 ADM · Laravel · MySQL"
+role = "Enterprise Architect & Web Developer"
+object = "PT. Putera Teknik Solusi"
+problem = "Pemetaan ketergantungan proses bisnis dan sistem informasi lintas divisi di PT. Putera Teknik Solusi untuk mengidentifikasi celah integrasi data operasional."
+phases = "Penyusunan arsitektur bisnis, data, aplikasi, dan teknologi sebagai dasar pengembangan portal terpadu."
+artifacts = "Portal Web Laravel + RBAC"
+summary_approach = "Pemetaan 4 domain TOGAF 10 ADM (Bisnis, Data, Aplikasi, Teknologi) beserta cetak biru integrasi."
+summary_impact = "Portal web terintegrasi berbasis Laravel & MySQL lengkap dengan fitur Role-Based Access Control (RBAC)."
+tags = ["TOGAF 10 ADM", "Laravel", "MySQL", "RBAC"]
+preview_image = "images/projects/pts-admin.jpg"
+diagram = "images/projects/pts-admin.jpg"
+diagram_alt = "Tampilan Panel Admin Portal Digital PT. Putera Teknik Solusi (Overview Proyek, RFQ, Material Inventory, dan 12 Peran RBAC)"
+diagram_caption = "Gambar 1: Tampilan Admin Panel Overview Portal Digital PTS hasil implementasi TOGAF 10 ADM."
+gallery = [
+  { image = "images/projects/pts-admin.jpg", label = "Admin Panel Overview", alt = "Tampilan Admin Panel Overview Portal Digital PTS dengan metrik proyek, RFQ, inventory, dan kontrol peran RBAC", caption = "Panel Admin Overview: ringkasan total proyek, RFQ pending, material inventory, 12 peran RBAC, dan log aktivitas.", full = false },
+  { image = "images/projects/pts-portal-hero.jpg", label = "Landing Page Portal (Hero)", alt = "Halaman depan Portal Digital PTS Sistem Operasional Terintegrasi & Cerdas", caption = "Tampilan atas halaman publik Portal Digital PTS: ringkasan layanan tracking proyek, RFQ, dan verifikasi sertifikat.", full = false },
+  { image = "images/projects/pts-portal-full.jpg", label = "Portal Publik (Halaman Penuh)", alt = "Tangkapan layar penuh halaman publik Portal Digital PTS", caption = "Tangkapan layar penuh Portal Digital PTS mencakup e-catalog, registrasi klien, e-certificate, dan kontrol RBAC.", full = true }
+]
 +++
 
 ## 1. Ringkasan Eksekutif

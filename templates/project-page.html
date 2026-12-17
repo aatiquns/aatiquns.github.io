@@ -6,109 +6,300 @@
 {% block og_description %}{{ page.description | default(value=config.description) }}{% endblock og_description %}
 
 {% block content %}
-<article class="bg-light-surface">
-  <!-- Header Studi Kasus -->
-  <header class="bg-sky-mist border-b border-sky-blue">
-    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
-      <nav aria-label="Jalur halaman" class="font-mono text-mono-sm text-light-on-surface-variant">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li><a href="{{ get_url(path='/') }}" class="text-light-secondary hover:underline">Beranda</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a href="{{ get_url(path='@/projects/_index.md') }}" class="text-light-secondary hover:underline">Studi Kasus</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-light-on-surface">{{ page.extra.short_title | default(value=page.title) }}</li>
-        </ol>
-      </nav>
+{% set projects_section = get_section(path="projects/_index.md") %}
 
+<!-- Contextual Sub-page Header -->
+<section class="bg-sky-mist dark:bg-sky-dusk border-b border-sky-blue dark:border-dark-outline-variant">
+  <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="{{ get_url(path='@/projects/_index.md') }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Arsip Proyek</span>
+      </a>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow dark:bg-sun-surface text-sun-ink dark:text-sun-on-surface border border-sun-yellow dark:border-sun-amber/60 font-label text-label-sm tabular-nums">
+        <span class="material-symbols-outlined text-label-lg text-wood-brown dark:text-wood-amber" aria-hidden="true">folder_open</span>
+        <span>{{ page.extra.year | default(value="2026") }} · Terdokumentasi</span>
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
       <div class="flex flex-wrap items-center gap-gutter-sm">
-        <span class="px-gutter-md py-1 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm">
+        <span class="px-gutter-md py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
           {{ page.extra.category | default(value="Studi Kasus") }}
         </span>
         {% if page.extra.framework %}
-          <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-secondary">
-            {{ page.extra.framework }}
-          </span>
-        {% endif %}
-        {% if page.extra.year %}
-          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ page.extra.year }}</span>
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">{{ page.extra.framework }}</span>
         {% endif %}
       </div>
-
-      <h1 class="font-display text-display-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+      <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
         {{ page.title }}
       </h1>
-
       {% if page.description %}
-      <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+      <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
         {{ page.description }}
       </p>
       {% endif %}
+    </div>
+  </div>
+</section>
 
-      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md pt-gutter-sm">
+<!-- Main Project Case Study Reader -->
+<section class="relative overflow-hidden bg-light-surface dark:bg-dark-surface py-section">
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden opacity-55 dark:opacity-25">
+    <svg class="absolute top-[2%] left-[2%] w-24 h-24 -rotate-12" viewBox="0 0 100 100" fill="none">
+      <path d="M18 82C22 44 48 20 84 16C80 54 56 78 18 82Z" fill="#E3F3FF" stroke="#144226" stroke-width="2.5" stroke-linejoin="round"></path>
+      <path d="M14 86L80 20" stroke="#144226" stroke-width="2.5" stroke-linecap="round"></path>
+    </svg>
+    <svg class="absolute top-[3%] right-[2%] w-24 h-24 rotate-12" viewBox="0 0 100 100" fill="none">
+      <path d="M50 40L47 88H53L50 40Z" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.2" stroke-linejoin="round"></path>
+      <circle cx="50" cy="38" r="4.5" fill="#144226"></circle>
+      <path d="M50 34C48 22 49 12 52 10C54 14 53 24 50 34Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2"></path>
+    </svg>
+    <svg class="absolute bottom-[3%] left-[3%] w-24 h-24 rotate-6" viewBox="0 0 100 100" fill="none">
+      <circle cx="48" cy="50" r="16" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.5"></circle>
+      <path d="M48 22V14M48 86V78M20 50H12M84 50H76" stroke="#F2B705" stroke-width="2.5" stroke-linecap="round"></path>
+    </svg>
+    <svg class="absolute bottom-[3%] right-[3%] w-24 h-24 -rotate-6" viewBox="0 0 100 100" fill="none">
+      <ellipse cx="50" cy="50" rx="32" ry="13" transform="rotate(30 50 50)" stroke="#73B3D7" stroke-width="2.2"></ellipse>
+      <ellipse cx="50" cy="50" rx="32" ry="13" transform="rotate(-35 50 50)" stroke="#F2B705" stroke-width="2.2"></ellipse>
+      <circle cx="50" cy="50" r="6" fill="#144226"></circle>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+    <!-- Left 8 Cols: Screenshot Gallery / Cover Image & Markdown Narrative -->
+    <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+      {% if page.extra.gallery %}
+      {% set first_shot = page.extra.gallery | first %}
+      <figure class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Pilih tangkapan layar proyek">
+            {% for shot in page.extra.gallery %}
+            <button
+              type="button"
+              role="tab"
+              aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
+              data-shot-index="{{ loop.index0 }}"
+              class="shot-tab px-gutter-md py-1.5 rounded-full font-label text-label-sm transition-colors duration-state-change {% if loop.first %}bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary{% else %}bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary{% endif %}"
+            >
+              {{ shot.label }}
+            </button>
+            {% endfor %}
+          </div>
+
+          <button id="open-project-lightbox" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sky-mist dark:bg-sky-dusk text-light-secondary dark:text-dark-secondary border border-sky-blue dark:border-dark-secondary/50 font-label text-label-sm hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+            <span>Perbesar</span>
+          </button>
+        </div>
+
+        <div id="shot-frame" class="rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-sky-mist dark:bg-sky-dusk">
+          <img
+            id="shot-image"
+            src="{{ get_url(path=first_shot.image) }}"
+            alt="{{ first_shot.alt }}"
+            fetchpriority="high"
+            class="w-full h-auto block"
+          >
+        </div>
+
+        <figcaption id="shot-caption" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          {{ first_shot.caption }}
+        </figcaption>
+      </figure>
+      {% elif page.extra.diagram %}
+      <figure class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm">
+        <div class="rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-sky-mist dark:bg-sky-dusk h-72 sm:h-80">
+          <img
+            src="{{ get_url(path=page.extra.diagram) }}"
+            alt="{{ page.extra.diagram_alt | default(value=page.title) }}"
+            width="880"
+            height="460"
+            fetchpriority="high"
+            class="w-full h-full object-cover object-top"
+          >
+        </div>
+        {% if page.extra.diagram_caption %}
+        <figcaption class="mt-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          {{ page.extra.diagram_caption }}
+        </figcaption>
+        {% endif %}
+      </figure>
+      {% endif %}
+
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm prose">
+        {{ page.content | safe }}
+      </div>
+    </div>
+
+    <!-- Right 4 Cols: Project Metadata Card -->
+    <aside class="lg:col-span-4 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Ringkasan Proyek</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Informasi Teknis</h2>
+      </div>
+
+      <dl class="flex flex-col gap-gutter-md border-y border-light-outline-variant dark:border-dark-outline-variant py-gutter-md">
         {% if page.extra.role %}
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
-          <dt class="font-label text-label-sm text-wood-brown mb-1">Peran</dt>
-          <dd class="font-body text-body-md text-light-on-surface font-medium">{{ page.extra.role }}</dd>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Peran / Kategori</dt>
+          <dd class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ page.extra.role }}</dd>
         </div>
         {% endif %}
         {% if page.extra.object %}
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
-          <dt class="font-label text-label-sm text-light-secondary mb-1">Objek / Domain</dt>
-          <dd class="font-body text-body-md text-light-on-surface font-medium">{{ page.extra.object }}</dd>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Institusi / Mitra</dt>
+          <dd class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ page.extra.object }}</dd>
         </div>
         {% endif %}
-        {% if page.extra.phases %}
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
-          <dt class="font-label text-label-sm text-light-primary mb-1">Cakupan Metode</dt>
-          <dd class="font-body text-body-md text-light-on-surface">{{ page.extra.phases }}</dd>
+        {% if page.extra.year %}
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Periode</dt>
+          <dd class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">{{ page.extra.year }}</dd>
         </div>
         {% endif %}
         {% if page.extra.artifacts %}
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
-          <dt class="font-label text-label-sm text-light-secondary mb-1">Artefak Utama</dt>
-          <dd class="font-body text-body-md text-light-on-surface">{{ page.extra.artifacts }}</dd>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Luaran Utama</dt>
+          <dd class="font-body text-body-md text-light-primary dark:text-dark-primary font-medium">{{ page.extra.artifacts }}</dd>
         </div>
         {% endif %}
       </dl>
-    </div>
-  </header>
 
-  <!-- Isi Studi Kasus -->
-  <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-xl py-section flex flex-col gap-gutter-xl">
-    {% if page.extra.diagram %}
-    <figure class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
-      <div class="rounded-md overflow-hidden bg-[#F6F7F2] border border-light-outline-variant p-2">
-        <img
-          src="{{ get_url(path=page.extra.diagram) }}"
-          alt="{{ page.extra.diagram_alt | default(value=page.title) }}"
-          width="880"
-          height="460"
-          fetchpriority="high"
-          class="w-full h-auto"
-        >
+      {% if page.extra.tags %}
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Teknologi &amp; Metode</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          {% for tag in page.extra.tags %}
+            <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">{{ tag }}</span>
+          {% endfor %}
+        </div>
       </div>
-      {% if page.extra.diagram_caption %}
-      <figcaption class="mt-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">
-        {{ page.extra.diagram_caption }}
-      </figcaption>
       {% endif %}
-    </figure>
-    {% endif %}
+    </aside>
 
-    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm prose">
-      {{ page.content | safe }}
+  </div>
+</section>
+
+<!-- Switcher for All Archived Projects -->
+<section class="bg-sky-mist dark:bg-sky-dusk border-t border-sky-blue dark:border-dark-outline-variant py-section">
+  <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Arsip Lainnya</span>
+      <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Baca Rincian Proyek &amp; Pengalaman Lainnya</h2>
     </div>
 
-    <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
-      <a href="{{ get_url(path='/') }}#proyek" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist">
-        <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">arrow_back</span>
-        <span>Kembali ke Beranda</span>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+      {% for other in projects_section.pages %}
+      {% set is_current = other.slug == page.slug %}
+      <a href="{{ other.permalink }}" class="text-left bg-light-surface-container-lowest dark:bg-dark-surface-container {% if is_current %}border-2 border-light-primary dark:border-dark-primary{% else %}border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-secondary dark:hover:border-dark-secondary{% endif %} rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+        <span class="font-mono text-mono-sm {% if loop.index is odd %}text-light-secondary dark:text-dark-secondary{% else %}text-wood-brown dark:text-wood-amber{% endif %}">
+          {{ other.extra.category | default(value="Proyek") }} · {{ other.extra.year | default(value="2026") }}
+        </span>
+        <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+          {{ other.extra.short_title | default(value=other.title) }}
+        </span>
       </a>
-      <a href="{{ get_url(path='@/projects/_index.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
-        <span>Lihat Semua Studi Kasus</span>
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-      </a>
-    </footer>
+      {% endfor %}
+    </div>
   </div>
-</article>
+</section>
+
+{% if page.extra.gallery %}
+<dialog id="project-lightbox" closedby="any" aria-labelledby="project-lightbox-title" class="cert-dialog m-auto bg-transparent p-gutter-md max-w-5xl w-full">
+  <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+    <div class="flex items-center justify-between gap-gutter-md">
+      <h2 id="project-lightbox-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ first_shot.label }}</h2>
+      <form method="dialog">
+        <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-sky-mist dark:hover:bg-sky-dusk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          <span>Tutup</span>
+        </button>
+      </form>
+    </div>
+    <div class="max-h-[82vh] overflow-y-auto rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <img id="project-lightbox-image" src="{{ get_url(path=first_shot.image) }}" alt="{{ first_shot.alt }}" class="w-full h-auto block">
+    </div>
+  </div>
+</dialog>
+{% endif %}
 {% endblock content %}
+
+{% block scripts %}
+{% if page.extra.gallery %}
+<script>
+  (function () {
+    const SHOTS = [
+      {% for shot in page.extra.gallery %}
+      {
+        image: {{ get_url(path=shot.image) | json_encode() | safe }},
+        label: {{ shot.label | json_encode() | safe }},
+        alt: {{ shot.alt | json_encode() | safe }},
+        caption: {{ shot.caption | json_encode() | safe }},
+        full: {{ shot.full | default(value=false) | json_encode() | safe }}
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    const shotFrame = document.getElementById('shot-frame');
+    const shotImage = document.getElementById('shot-image');
+    const shotCaption = document.getElementById('shot-caption');
+    const lbDialog = document.getElementById('project-lightbox');
+    const lbTitle = document.getElementById('project-lightbox-title');
+    const lbImage = document.getElementById('project-lightbox-image');
+    const openBtn = document.getElementById('open-project-lightbox');
+    const tabs = document.querySelectorAll('.shot-tab');
+
+    const activeClasses = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary'];
+    const inactiveClasses = ['bg-light-surface-container-low', 'dark:bg-dark-surface-container-low', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant'];
+
+    function selectShot(idx) {
+      const s = SHOTS[idx] || SHOTS[0];
+      if (!s) return;
+      shotImage.setAttribute('src', s.image);
+      shotImage.setAttribute('alt', s.alt);
+      shotCaption.textContent = s.caption;
+      if (lbTitle) lbTitle.textContent = s.label;
+      if (lbImage) {
+        lbImage.setAttribute('src', s.image);
+        lbImage.setAttribute('alt', s.alt);
+      }
+      if (shotFrame) {
+        if (s.full) {
+          shotFrame.classList.add('max-h-[560px]', 'overflow-y-auto');
+        } else {
+          shotFrame.classList.remove('max-h-[560px]', 'overflow-y-auto');
+        }
+      }
+      tabs.forEach((t, i) => {
+        const isMatch = i === idx;
+        t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        if (isMatch) {
+          t.classList.remove(...inactiveClasses);
+          t.classList.add(...activeClasses);
+        } else {
+          t.classList.remove(...activeClasses);
+          t.classList.add(...inactiveClasses);
+        }
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = parseInt(tab.getAttribute('data-shot-index') || '0', 10);
+        selectShot(idx);
+      });
+    });
+
+    if (openBtn && lbDialog) {
+      openBtn.addEventListener('click', () => {
+        if (typeof lbDialog.showModal === 'function') lbDialog.showModal();
+        else lbDialog.setAttribute('open', '');
+      });
+    }
+  })();
+</script>
+{% endif %}
+{% endblock scripts %}

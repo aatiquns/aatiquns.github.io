@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
   <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
   <meta property="og:type" content="website">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('atiq-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved ? saved === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
 
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
@@ -28,6 +41,11 @@
             'ocean-blue': '#1B6585',
             'sky-blue': '#73B3D7',
             'sky-mist': '#E3F3FF',
+            'sun-amber': '#F2B705',
+            'sun-surface': '#2D240B',
+            'sun-on-surface': '#FFE599',
+            'wood-amber': '#C99A72',
+            'sky-dusk': '#0C2938',
             'light-primary': '#144226',
             'light-on-primary': '#FFFFFF',
             'light-primary-container': '#2D5A3C',
@@ -61,7 +79,41 @@
             'light-outline-variant': '#C1C9BF',
             'light-inverse-surface': '#2E312E',
             'light-inverse-on-surface': '#F0F1EC',
-            'light-inverse-primary': '#A1D2AC'
+            'light-inverse-primary': '#A1D2AC',
+            'dark-primary': '#A1D2AC',
+            'dark-on-primary': '#08381D',
+            'dark-primary-container': '#144226',
+            'dark-on-primary-container': '#7FAF8A',
+            'dark-secondary': '#8FCFF3',
+            'dark-on-secondary': '#003549',
+            'dark-secondary-container': '#015978',
+            'dark-on-secondary-container': '#C3E8FF',
+            'dark-tertiary': '#99CBFF',
+            'dark-on-tertiary': '#003354',
+            'dark-tertiary-container': '#003C63',
+            'dark-on-tertiary-container': '#CFE5FF',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#121412',
+            'dark-on-background': '#E2E3DF',
+            'dark-surface': '#121412',
+            'dark-surface-dim': '#121412',
+            'dark-surface-bright': '#383A37',
+            'dark-surface-container-lowest': '#0D0F0D',
+            'dark-surface-container-low': '#1A1C1A',
+            'dark-surface-container': '#1E201E',
+            'dark-surface-container-high': '#282A28',
+            'dark-surface-container-highest': '#333533',
+            'dark-on-surface': '#E2E3DF',
+            'dark-surface-variant': '#414942',
+            'dark-on-surface-variant': '#C1C9BF',
+            'dark-outline': '#8B938A',
+            'dark-outline-variant': '#414942',
+            'dark-inverse-surface': '#E2E3DF',
+            'dark-inverse-on-surface': '#2F312F',
+            'dark-inverse-primary': '#3B6848'
           },
           borderRadius: {
             'sm': '8px',
@@ -122,43 +174,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
-  <link rel="icon" type="image/png" href="{{ get_url(path='images/logo-a.png') }}">
+  <link id="site-favicon" rel="icon" type="image/png" href="{{ get_url(path='images/light-mode-logo.png') }}">
+  <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="{{ get_url(path='images/light-mode-logo.png') }}">
+  <link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" href="{{ get_url(path='images/dark-mode-logo.png') }}">
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container dark:selection:bg-dark-secondary-container dark:selection:text-dark-on-secondary-container">
   <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
 
   <div class="min-h-screen flex flex-col">
     {% set path_now = current_path | default(value="/") %}
+    {% set is_cases_active = path_now is containing(pat="/projects") or path_now is containing(pat="/certifications") %}
 
-    <!-- Sticky Minimal Top Bar -->
-    <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-sm border-b border-light-outline-variant">
+    <!-- Sticky Minimal Top Bar (Solid Surface per Design System) -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
       <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="{{ get_url(path='/') }}#beranda" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
-          <img src="{{ get_url(path='images/logo-a.png') }}" alt="Logo {{ config.extra.author_name }}" width="40" height="40" class="w-10 h-10 rounded-md object-cover border border-light-outline-variant">
+        <a href="{{ get_url(path='/') }}#beranda" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-md">
+          <img src="{{ get_url(path='images/light-mode-logo.png') }}" alt="Logo {{ config.extra.author_name }}" width="40" height="40" class="block dark:hidden w-10 h-10 rounded-md object-cover border border-light-outline-variant">
+          <img src="{{ get_url(path='images/dark-mode-logo.png') }}" alt="Logo {{ config.extra.author_name }}" width="40" height="40" class="hidden dark:block w-10 h-10 rounded-md object-cover border border-dark-outline-variant">
           <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface leading-none">{{ config.extra.author_name }}</span>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ config.extra.author_role }}</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-none">{{ config.extra.author_name }}</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">{{ config.extra.author_role }}</span>
           </div>
         </a>
 
         <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xl">
-          <a href="{{ get_url(path='/') }}" {% if path_now == "/" %}aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"{% endif %}>Ringkasan</a>
-          <a href="{{ get_url(path='@/projects/_index.md') }}" {% if path_now is containing(pat="/projects") %}aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"{% endif %}>Studi Kasus</a>
-          <a href="{{ get_url(path='@/profile.md') }}" {% if path_now is containing(pat="/profile") %}aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change"{% endif %}>Profil &amp; Kontak</a>
+          <a href="{{ get_url(path='/') }}" {% if path_now == "/" %}aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change"{% endif %}>Ringkasan</a>
+          <a href="{{ get_url(path='@/projects/_index.md') }}" {% if is_cases_active %}aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change"{% endif %}>Studi Kasus</a>
+          <a href="{{ get_url(path='@/profile.md') }}" {% if path_now is containing(pat="/profile") %}aria-current="page" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-0.5"{% else %}class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change"{% endif %}>Profil &amp; Kontak</a>
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <a href="{{ get_url(path='@/profile.md') }}#kirim-pesan" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Ubah ke mode gelap"
+            aria-pressed="false"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-sky-mist dark:hover:bg-sky-dusk transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary"
+          >
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <a href="{{ get_url(path='@/profile.md') }}#kirim-pesan" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface">
             <span>Hubungi Saya</span>
           </a>
         </div>
       </div>
 
       <!-- Compact Mobile Sub-Nav -->
-      <nav aria-label="Navigasi seluler" class="md:hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-2 flex items-center justify-around gap-gutter-sm">
-        <a href="{{ get_url(path='/') }}" class="font-label text-label-sm {% if path_now == '/' %}text-light-primary font-bold{% else %}text-light-on-surface-variant{% endif %}">Ringkasan</a>
-        <a href="{{ get_url(path='@/projects/_index.md') }}" class="font-label text-label-sm {% if path_now is containing(pat='/projects') %}text-light-primary font-bold{% else %}text-light-on-surface-variant{% endif %}">Studi Kasus</a>
-        <a href="{{ get_url(path='@/profile.md') }}" class="font-label text-label-sm {% if path_now is containing(pat='/profile') %}text-light-primary font-bold{% else %}text-light-on-surface-variant{% endif %}">Profil &amp; Kontak</a>
+      <nav aria-label="Navigasi seluler" class="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-2 flex items-center justify-around gap-gutter-sm">
+        <a href="{{ get_url(path='/') }}" class="font-label text-label-sm {% if path_now == '/' %}text-light-primary dark:text-dark-primary font-bold{% else %}text-light-on-surface-variant dark:text-dark-on-surface-variant{% endif %}">Ringkasan</a>
+        <a href="{{ get_url(path='@/projects/_index.md') }}" class="font-label text-label-sm {% if is_cases_active %}text-light-primary dark:text-dark-primary font-bold{% else %}text-light-on-surface-variant dark:text-dark-on-surface-variant{% endif %}">Studi Kasus</a>
+        <a href="{{ get_url(path='@/profile.md') }}" class="font-label text-label-sm {% if path_now is containing(pat='/profile') %}text-light-primary dark:text-dark-primary font-bold{% else %}text-light-on-surface-variant dark:text-dark-on-surface-variant{% endif %}">Profil &amp; Kontak</a>
       </nav>
     </header>
 
@@ -167,24 +233,71 @@
     </main>
 
     <!-- Minimal Footer -->
-    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
       <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-sm">
-          <img src="{{ get_url(path='images/logo-a.png') }}" alt="" width="28" height="28" class="w-7 h-7 rounded-sm object-cover border border-light-outline-variant">
-          <span class="font-body text-body-md text-light-on-surface-variant">
+          <img src="{{ get_url(path='images/light-mode-logo.png') }}" alt="" width="28" height="28" class="block dark:hidden w-7 h-7 rounded-sm object-cover border border-light-outline-variant">
+          <img src="{{ get_url(path='images/dark-mode-logo.png') }}" alt="" width="28" height="28" class="hidden dark:block w-7 h-7 rounded-sm object-cover border border-dark-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             &copy; {{ config.extra.copyright_year }} {{ config.extra.author_name }} · Sistem Informasi
           </span>
         </div>
-        <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant">
-          <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary">GitHub</a>
-          <a href="{{ config.extra.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary">LinkedIn</a>
-          <a href="mailto:{{ config.extra.email }}" class="hover:text-light-primary">Email</a>
-          <span>Solarpunk Portfolio · Zola</span>
+        <div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">GitHub</a>
+          <a href="{{ config.extra.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">LinkedIn</a>
+          <a href="mailto:{{ config.extra.email }}" class="hover:text-light-primary dark:hover:text-dark-primary">Email</a>
+          <span>Konsep Solarpunk Minimalis · Font Ubuntu</span>
         </div>
       </div>
     </footer>
   </div>
 
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-toggle-icon');
+      const faviconEl = document.getElementById('site-favicon');
+      const lightFavicon = "{{ get_url(path='images/light-mode-logo.png') }}";
+      const darkFavicon = "{{ get_url(path='images/dark-mode-logo.png') }}";
+      const root = document.documentElement;
+      if (!btn || !icon) return;
+
+      function syncThemeUI(isDark) {
+        icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        btn.setAttribute('aria-label', isDark ? 'Ubah ke mode terang' : 'Ubah ke mode gelap');
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+        if (faviconEl) {
+          faviconEl.setAttribute('href', isDark ? darkFavicon : lightFavicon);
+        }
+      }
+
+      syncThemeUI(root.classList.contains('dark'));
+
+      btn.addEventListener('click', function () {
+        const nextDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem('atiq-theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeUI(nextDark);
+      });
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        mq.addEventListener('change', function (e) {
+          let hasManual = false;
+          try {
+            hasManual = Boolean(localStorage.getItem('atiq-theme'));
+          } catch (err) {}
+          if (!hasManual) {
+            root.classList.toggle('dark', e.matches);
+            syncThemeUI(e.matches);
+          }
+        });
+      }
+    })();
+  </script>
   {% block scripts %}{% endblock scripts %}
 </body>
 </html>

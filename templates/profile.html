@@ -4,50 +4,57 @@
 {% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
 
 {% block content %}
-<!-- Bio & Profile Hero -->
-<section class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
-  <img src="{{ get_url(path='images/solarpunk-hero-bg.jpg') }}" alt="" aria-hidden="true" width="1344" height="768" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
-  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/85 to-light-surface/65 pointer-events-none"></div>
+<!-- Bio & Profile Hero with Solarpunk Tech Background -->
+<section class="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+  <img src="{{ get_url(path='images/hero-campus-bg.png') }}" alt="" aria-hidden="true" width="1344" height="768" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none dark:opacity-25">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/85 to-light-surface/65 dark:from-dark-surface/95 dark:via-dark-surface/85 dark:to-dark-surface/75 pointer-events-none"></div>
 
   <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
-    <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <div class="bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
 
-      <div class="lg:col-span-4 flex flex-col items-center lg:items-start gap-gutter-md">
-        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border-2 border-wood-brown bg-sky-mist">
-          <img src="{{ get_url(path='images/profile-atiq.png') }}" alt="Potret {{ config.extra.author_name }}" width="432" height="432" fetchpriority="high" class="w-full h-full object-cover object-top">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-4 flex flex-col items-center lg:items-start">
+          <div class="w-full max-w-[280px] flex flex-col gap-gutter-md">
+            <div class="w-full rounded-lg overflow-hidden border-2 border-wood-brown dark:border-wood-amber bg-sky-mist dark:bg-sky-dusk">
+              <img src="{{ get_url(path='images/profile-atiq.jpg') }}" alt="Foto profil {{ config.extra.author_name }}" width="640" height="853" fetchpriority="high" class="w-full h-auto block">
+            </div>
+            <span class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-sun-glow dark:bg-sun-surface text-sun-ink dark:text-sun-on-surface border border-sun-yellow dark:border-sun-amber/60 font-label text-label-sm text-center">
+              <span class="material-symbols-outlined text-label-lg text-wood-brown dark:text-wood-amber shrink-0" aria-hidden="true">wb_sunny</span>
+              <span>{{ config.extra.hero_status }}</span>
+            </span>
+          </div>
         </div>
-        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm">
-          <span class="material-symbols-outlined text-label-lg text-wood-brown" aria-hidden="true">wb_sunny</span>
-          <span>{{ config.extra.hero_status }}</span>
-        </span>
+
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Biografi &amp; Ringkasan Profesional</span>
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">{{ config.extra.author_name }}, S.Kom.</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Lulusan S1 Sistem Informasi {{ config.extra.university }} dengan IPK <span class="tabular-nums">{{ config.extra.gpa }}/{{ config.extra.gpa_scale }}</span> yang berfokus pada perancangan arsitektur korporasi (TOGAF 10 ADM), analisis sistem, pengujian kualitas perangkat lunak (STLC), serta pengembangan aplikasi web menggunakan Laravel, Vue.js, MySQL, dan Python.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Pengalaman profesional saya ditempa melalui program magang di PT. Putera Teknik Solusi untuk penyusunan arsitektur korporasi dan portal Laravel, serta di PT. Inosoft Trans Sistem sebagai pengembang frontend Vue.js. Bekal tersebut diperkuat oleh sertifikasi Network Administrator Muda dari BNSP dan pelatihan Digital Talent Scholarship Komdigi di bidang Web Developer, QA/STLC, serta Project Management.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Selain berkarya di bidang teknologi, selama empat tahun terakhir saya juga bekerja paruh waktu sebagai barista di kafe de.vijas. Terbiasa menjalankan standar operasional mesin kopi, menyetel grinder, dan menjaga konsistensi tiap seduhan ikut membentuk ketelitian serta ritme kerja yang sama saat saya menganalisis sistem maupun menguji kualitas perangkat lunak.
+          </p>
+        </div>
       </div>
 
-      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-        <span class="font-mono text-mono-sm text-light-secondary uppercase">Ringkasan Profesional</span>
-        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">{{ config.extra.author_name }}</h1>
-        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-          Lulusan S1 Sistem Informasi <strong class="font-medium text-light-on-surface">{{ config.extra.university }}</strong> dengan IPK <strong class="font-medium text-light-on-surface">{{ config.extra.gpa }}/{{ config.extra.gpa_scale }}</strong> yang memiliki kompetensi pada perancangan arsitektur korporasi (<strong class="font-medium text-light-on-surface">TOGAF 10 ADM</strong>), analisis sistem, pengujian kualitas perangkat lunak (<strong class="font-medium text-light-on-surface">STLC</strong>), serta pengembangan aplikasi web berbasis Laravel, Vue.js, MySQL, dan Python.
-        </p>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-          Berpengalaman melaksanakan magang industri di bidang pengembangan perangkat lunak maupun perancangan arsitektur sistem perusahaan pada PT. Putera Teknik Solusi dan PT. Inosoft Trans Sistem, serta tersertifikasi kompetensi <strong class="font-medium text-light-on-surface">Network Administrator Muda oleh BNSP</strong> dan pelatihan <strong class="font-medium text-light-on-surface">Digital Talent Scholarship Komdigi</strong>.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
-          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-wood-brown">Pendidikan (2026)</span>
-            <span class="font-title text-title-md text-light-on-surface">S.Kom. Sistem Informasi</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">ITATS · IPK {{ config.extra.gpa }} / {{ config.extra.gpa_scale }}</span>
-          </div>
-          <div class="bg-sky-mist rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-secondary">Fokus Utama</span>
-            <span class="font-title text-title-md text-light-on-surface">TOGAF 10, QA &amp; Web</span>
-            <span class="font-label text-label-sm text-light-on-secondary-container">Laravel · Vue.js · MySQL</span>
-          </div>
-          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-primary">Sertifikasi Utama</span>
-            <span class="font-title text-title-md text-light-on-surface">BNSP &amp; Komdigi DTS</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">{{ config.extra.hero_location }}</span>
-          </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-md p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Pendidikan</span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">S1 Sistem Informasi ITATS</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">IPK {{ config.extra.gpa }} / {{ config.extra.gpa_scale }} · Lulus 2026</span>
+        </div>
+        <div class="bg-sky-mist dark:bg-sky-dusk rounded-md p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Sertifikasi Utama</span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">BNSP &amp; DTS Komdigi</span>
+          <span class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Network · Web Dev · STLC</span>
+        </div>
+        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-md p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Fokus &amp; Ketersediaan</span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SA · EA · QA · Web Dev</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Surabaya · Siap Penempatan</span>
         </div>
       </div>
 
@@ -55,166 +62,107 @@
   </div>
 </section>
 
-<!-- Riwayat Pendidikan, Pengalaman Industri & Organisasi -->
-<section id="riwayat" class="bg-sky-mist border-b border-sky-blue py-section">
+<!-- Riwayat Pengalaman & Sertifikasi -->
+<section id="riwayat" class="bg-sky-mist dark:bg-sky-dusk border-b border-sky-blue dark:border-dark-outline-variant py-section">
   <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl flex flex-col gap-gutter-xl">
-    <div class="flex flex-col gap-gutter-xs max-w-prose">
-      <span class="font-mono text-mono-sm text-light-secondary uppercase">Rekam Jejak CV</span>
-      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Pengalaman Industri, Proyek, &amp; Organisasi</h2>
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs max-w-prose">
+        <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Rekam Jejak CV</span>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Pengalaman Industri, Organisasi, &amp; Sertifikasi</h2>
+      </div>
+      {% set certs = load_data(path="data/certificates.json") %}
+      <a href="{{ get_url(path='@/certifications.md') }}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-secondary dark:text-dark-secondary hover:border-light-secondary dark:hover:border-dark-secondary">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">workspace_premium</span>
+        <span>Lihat Bukti Sertifikat ({{ certs | length }})</span>
+      </a>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
-      <!-- Pengalaman Magang & Proyek -->
-      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-        <h3 class="font-title text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Magang Industri &amp; Proyek Akademik</h3>
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">Magang Industri &amp; Proyek</h3>
 
         <div class="flex flex-col gap-gutter-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-title text-title-md text-light-on-surface">PT. Putera Teknik Solusi (PTS)</span>
-            <span class="font-mono text-mono-sm text-light-secondary">2026</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PT. Putera Teknik Solusi (PTS)</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">2026</span>
           </div>
-          <span class="font-label text-label-sm text-wood-brown">Magang &amp; Peneliti Arsitektur Korporasi (Tugas Akhir)</span>
-          <p class="font-body text-body-md text-light-on-surface-variant">
+          <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Magang &amp; Peneliti Arsitektur Korporasi (Tugas Akhir)</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Menganalisis proses bisnis dan ketergantungan sistem menggunakan TOGAF 10 ADM (bisnis, data, aplikasi, teknologi) dengan luaran portal web Laravel + MySQL berfitur RBAC.
           </p>
         </div>
 
-        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-title text-title-md text-light-on-surface">PT. Inosoft Trans Sistem</span>
-            <span class="font-mono text-mono-sm text-light-secondary">2025</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PT. Inosoft Trans Sistem</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">2025</span>
           </div>
-          <span class="font-label text-label-sm text-wood-brown">Kerja Praktik, Frontend Web Developer</span>
-          <p class="font-body text-body-md text-light-on-surface-variant">
+          <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Kerja Praktik, Frontend Web Developer</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Merancang dan mengimplementasikan antarmuka custom menu interaktif pada platform website bootcamp perusahaan menggunakan Vue.js dan GitHub.
           </p>
         </div>
 
-        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-title text-title-md text-light-on-surface">Pengembangan Sistem Informasi RT Berbasis Web</span>
-            <span class="font-mono text-mono-sm text-light-secondary">2026</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Pengembangan Sistem Informasi RT Berbasis Web</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">2026</span>
           </div>
-          <span class="font-label text-label-sm text-wood-brown">Fullstack Web Developer (Proyek Mandiri)</span>
-          <p class="font-body text-body-md text-light-on-surface-variant">
+          <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Fullstack Web Developer (Proyek Mandiri)</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Membangun aplikasi manajemen administrasi warga, laporan kas, pengumuman, dan RBAC menggunakan Laravel, Laravel Breeze, Vite, dan MySQL.
           </p>
         </div>
 
-        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-title text-title-md text-light-on-surface">Program Studi Sistem Informasi, ITATS</span>
-            <span class="font-mono text-mono-sm text-light-secondary">2026</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Program Studi Sistem Informasi, ITATS</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">2026</span>
           </div>
-          <span class="font-label text-label-sm text-wood-brown">Asisten Jaminan Mutu (Audit Mutu Internal / LED)</span>
-          <p class="font-body text-body-md text-light-on-surface-variant">
+          <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Asisten Jaminan Mutu (Audit Mutu Internal / LED)</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Membantu penyusunan, verifikasi kelengkapan, dan pengelolaan dokumentasi Audit Mutu Internal (AMI) serta Laporan Evaluasi Diri (LED) program studi dan fakultas.
           </p>
         </div>
       </div>
 
-      <!-- Pendidikan & Organisasi -->
       <div class="flex flex-col gap-gutter-lg">
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
-          <h3 class="font-title text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Pendidikan</h3>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">Pendidikan</h3>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-title text-title-md text-light-on-surface">Institut Teknologi Adhi Tama Surabaya (ITATS)</span>
-            <span class="font-mono text-mono-sm text-light-secondary">Lulus 2026</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ config.extra.university }}</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Lulus 2026</span>
           </div>
-          <span class="font-label text-label-sm text-light-primary">Sarjana Komputer (S.Kom.), Program Studi Sistem Informasi | IPK: 3.52 / 4.00</span>
-          <p class="font-body text-body-md text-light-on-surface-variant">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Sarjana Komputer (S.Kom.), Program Studi Sistem Informasi | IPK: {{ config.extra.gpa }} / {{ config.extra.gpa_scale }}</span>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <strong>Skripsi:</strong> Penerapan TOGAF dalam Perancangan Arsitektur Korporasi Perusahaan pada PT. Putera Teknik Solusi.
           </p>
         </div>
 
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md flex-1">
-          <h3 class="font-title text-title-lg text-light-on-surface border-b border-light-outline-variant pb-gutter-sm">Pengalaman Organisasi &amp; Kepanitiaan</h3>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md flex-1">
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">Organisasi, Kepanitiaan, &amp; Non-Teknis</h3>
 
           <div class="flex flex-col gap-gutter-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-title text-title-md text-light-on-surface">KKN &amp; Pengabdian kepada Masyarakat (PkM), ITATS</span>
-              <span class="font-mono text-mono-sm text-light-secondary">2025 sampai 2026</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">KKN &amp; Pengabdian kepada Masyarakat (PkM), ITATS</span>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">2025 sampai 2026</span>
             </div>
-            <span class="font-label text-label-sm text-wood-brown">Sekretaris Utama</span>
-            <p class="font-body text-body-md text-light-on-surface-variant">
-              Mengelola seluruh administrasi kegiatan, persuratan, notulensi, koordinasi dokumentasi antara tim mahasiswa, dosen pembimbing, dan mitra masyarakat, serta penyusunan laporan akhir sesuai standar institusi.
+            <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Sekretaris Utama</span>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Mengelola seluruh administrasi kegiatan, persuratan, notulensi, koordinasi dokumentasi tim, serta penyusunan laporan akhir sesuai standar institusi.
             </p>
           </div>
 
-          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-title text-title-md text-light-on-surface">Ma-tech ITATS</span>
-              <span class="font-mono text-mono-sm text-light-secondary">2022 sampai 2023</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Ma-tech ITATS</span>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">2022 sampai 2023</span>
             </div>
-            <span class="font-label text-label-sm text-wood-brown">Co-Leader</span>
-            <p class="font-body text-body-md text-light-on-surface-variant">
-              Mengoordinasikan program kerja komunitas, pelatihan teknis mahasiswa, serta kegiatan kolaborasi pengembangan minat dan bakat di bidang teknologi informasi.
+            <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Co-Leader</span>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Mengoordinasikan program kerja komunitas, pelatihan teknis mahasiswa, serta kegiatan kolaborasi pengembangan minat dan bakat teknologi informasi.
             </p>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sertifikasi Kompetensi & Pelatihan -->
-    <div id="sertifikasi" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-gutter-sm">
-        <h3 class="font-title text-title-lg text-light-on-surface">Sertifikasi Kompetensi &amp; Pelatihan</h3>
-        <span class="font-mono text-mono-sm text-light-secondary">9 Sertifikat &amp; Pelatihan</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
-        <div class="bg-sun-glow/60 border border-sun-yellow rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-wood-bark">2025 · BNSP</span>
-          <span class="font-title text-title-md text-light-on-surface">Network Administrator Muda</span>
-          <span class="font-mono text-mono-sm text-sun-ink">No. 61200 3513 3 0151345 2025</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
-          <span class="font-title text-title-md text-light-on-surface">Intermediate Assistant Web Developer</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21211989840-2441/DTA/BLSDM.Komdigi/2026</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
-          <span class="font-title text-title-md text-light-on-surface">Fundamental of Assistant Web Developer</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21211988840-9055/DTA/BLSDM.Komdigi/2026</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
-          <span class="font-title text-title-md text-light-on-surface">Quality Assurance &amp; Pengujian STLC</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21212121840-658/DTA/BLSDM.Komdigi/2026</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2026 · DTS Komdigi</span>
-          <span class="font-title text-title-md text-light-on-surface">Fundamental Project Management (DEX Google)</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 21212820840-222/DTA/BLSDM.Komdigi/2026</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2025 · DTS Komdigi (VSGA)</span>
-          <span class="font-title text-title-md text-light-on-surface">Junior Network Administrator</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 193106971160-34/VSGA/BLSDM.Komdigi/2025</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2026 · Micro Skill DTS Komdigi</span>
-          <span class="font-title text-title-md text-light-on-surface">Implementasi Kecerdasan Artifisial &amp; Data Science</span>
-          <span class="font-label text-label-sm text-light-on-surface-variant">Digital Talent Scholarship Komdigi</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2024 sampai 2025 · Dicoding Indonesia</span>
-          <span class="font-title text-title-md text-light-on-surface">Analisis Data dengan Python &amp; Dasar Data Science</span>
-          <span class="font-label text-label-sm text-light-on-surface-variant">Sertifikat Kelulusan Kelas</span>
-        </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">2026 · ITATS</span>
-          <span class="font-title text-title-md text-light-on-surface">ITATS TEFL (Test of English as a Foreign Language)</span>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant">No. 074ILC/128</span>
         </div>
       </div>
     </div>
@@ -228,61 +176,51 @@
     <!-- Left Column: Direct Contact Information -->
     <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
-        <span class="font-mono text-mono-sm text-light-secondary uppercase">Informasi Kontak</span>
-        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Saluran Komunikasi Langsung</h2>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          Untuk undangan wawancara, permintaan dokumen studi kasus TOGAF, atau kolaborasi proyek, silakan hubungi melalui saluran berikut.
+        <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Informasi Kontak</span>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Saluran Komunikasi Langsung</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Untuk undangan wawancara, diskusi posisi, atau permintaan dokumen pendukung, silakan hubungi melalui saluran resmi berikut.
         </p>
       </div>
 
       <div class="flex flex-col gap-gutter-md">
-        <a href="mailto:{{ config.extra.email }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
-          <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+        <a href="mailto:{{ config.extra.email }}" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk hover:border-sky-blue dark:hover:border-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+          <div class="w-11 h-11 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Email Resmi</span>
-            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.email }}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">{{ config.extra.email }}</span>
           </div>
         </a>
 
-        <a href="tel:{{ config.extra.phone_href }}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
-          <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+        <a href="tel:{{ config.extra.phone_href }}" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk hover:border-sky-blue dark:hover:border-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+          <div class="w-11 h-11 rounded-md bg-sun-glow dark:bg-sun-surface text-wood-brown dark:text-sun-on-surface flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Telepon / WhatsApp</span>
-            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.phone }}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Telepon / WhatsApp</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums truncate">{{ config.extra.phone }}</span>
           </div>
         </a>
 
-        <a href="{{ config.extra.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
-          <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+        <a href="{{ config.extra.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk hover:border-sky-blue dark:hover:border-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+          <div class="w-11 h-11 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <span class="font-label text-label-sm text-light-on-surface-variant">LinkedIn</span>
-            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.linkedin_handle }}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">LinkedIn</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">{{ config.extra.linkedin_handle }}</span>
           </div>
         </a>
 
-        <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-sky-mist hover:border-sky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
-          <div class="w-11 h-11 rounded-md bg-sun-glow text-wood-brown flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
-          </div>
-          <div class="flex flex-col min-w-0">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Repositori &amp; Dokumentasi</span>
-            <span class="font-title text-title-md text-light-on-surface truncate">{{ config.extra.github_handle }}</span>
-          </div>
-        </a>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary flex items-center justify-center shrink-0">
+        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
           </div>
           <div class="flex flex-col">
-            <span class="font-label text-label-sm text-light-on-surface-variant">Domisili</span>
-            <span class="font-title text-title-md text-light-on-surface">{{ config.extra.hero_location }}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Domisili</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ config.extra.hero_location }}</span>
           </div>
         </div>
       </div>
@@ -290,44 +228,47 @@
 
     <!-- Right Column: Recruiter Message Form -->
     <div class="lg:col-span-7">
-      <div class="bg-sky-mist border border-sky-blue rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg h-full">
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-mono text-mono-sm text-light-secondary uppercase">Formulir Perekruter</span>
-          <h2 class="font-headline text-headline-md text-light-on-surface">Kirim Pesan atau Jadwalkan Wawancara</h2>
-          <p class="font-body text-body-md text-light-on-secondary-container">
-            Isi detail posisi atau pertanyaan Anda, tombol kirim akan membuka draf email siap kirim langsung ke {{ config.extra.email }}.
+      <div class="relative overflow-hidden bg-sky-mist dark:bg-sky-dusk border border-sky-blue dark:border-dark-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg h-full">
+        <img src="{{ get_url(path='images/contact-circuit-bg.png') }}" alt="" aria-hidden="true" width="1200" height="900" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center opacity-50 dark:opacity-15 pointer-events-none">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-br from-sky-mist/85 via-sky-mist/65 to-sky-mist/50 dark:from-sky-dusk/90 dark:via-sky-dusk/80 dark:to-sky-dusk/70 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Formulir Perekruter</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Kirim Pesan atau Jadwalkan Wawancara</h2>
+          <p class="font-body text-body-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            Tinggalkan detail posisi atau pertanyaan Anda, saya akan merespons dalam 1x24 jam.
           </p>
         </div>
 
-        <form id="contact-form" data-email="{{ config.extra.email }}" class="flex flex-col gap-gutter-md">
+        <form id="contact-form" data-email="{{ config.extra.email }}" class="relative z-10 flex flex-col gap-gutter-md">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             <label for="sender-name" class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface">Nama &amp; Perusahaan</span>
-              <input id="sender-name" type="text" required autocomplete="name" placeholder="Mis. Rina, PT Solusi Nusantara" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Nama &amp; Perusahaan</span>
+              <input id="sender-name" type="text" required autocomplete="name" placeholder="Mis. Rina, PT Solusi Nusantara" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-secondary dark:focus:border-dark-secondary focus:ring-light-secondary dark:focus:ring-dark-secondary">
             </label>
             <label for="sender-email" class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-on-surface">Email Perekruter</span>
-              <input id="sender-email" type="email" required autocomplete="email" placeholder="nama@perusahaan.co.id" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Email Perekruter</span>
+              <input id="sender-email" type="email" required autocomplete="email" placeholder="nama@perusahaan.co.id" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-secondary dark:focus:border-dark-secondary focus:ring-light-secondary dark:focus:ring-dark-secondary">
             </label>
           </div>
 
           <label for="sender-topic" class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">Topik / Posisi yang Ditawarkan</span>
-            <input id="sender-topic" type="text" required placeholder="Enterprise Architecture / System Analyst / Web Developer" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary">
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Topik / Posisi yang Ditawarkan</span>
+            <input id="sender-topic" type="text" required placeholder="IT Governance Analyst / System Analyst" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-secondary dark:focus:border-dark-secondary focus:ring-light-secondary dark:focus:ring-dark-secondary">
           </label>
 
           <label for="sender-message" class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface">Pesan Singkat</span>
-            <textarea id="sender-message" rows="4" required placeholder="Tuliskan jadwal wawancara atau detail studi kasus yang ingin dibahas..." class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-light-secondary"></textarea>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Pesan Singkat</span>
+            <textarea id="sender-message" rows="4" required placeholder="Tuliskan jadwal wawancara atau detail studi kasus yang ingin dibahas..." class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-secondary dark:focus:border-dark-secondary focus:ring-light-secondary dark:focus:ring-dark-secondary"></textarea>
           </label>
 
           <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
-            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-sky-dusk">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-              <span>Buka Draf Email</span>
+              <span>Kirim Pesan</span>
             </button>
 
-            <span id="form-status" hidden role="status" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary">
+            <span id="form-status" hidden role="status" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary">
               <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
               <span>Aplikasi email dibuka dengan isi pesan Anda.</span>
             </span>

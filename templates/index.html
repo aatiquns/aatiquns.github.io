@@ -2,63 +2,110 @@
 
 {% block content %}
 {% set projects_section = get_section(path="projects/_index.md") %}
-{% set cv_href = config.extra.cv_url %}
 
 <!-- Hero Section -->
-<section id="beranda" class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
-  <img src="{{ get_url(path='images/solarpunk-hero-bg.jpg') }}" alt="" aria-hidden="true" width="1344" height="768" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
-  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/80 to-light-surface/50 pointer-events-none"></div>
+<section id="beranda" class="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+  <img src="{{ get_url(path='images/hero-campus-bg.png') }}" alt="" aria-hidden="true" width="1344" height="768" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none dark:opacity-25">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/80 to-light-surface/50 dark:from-dark-surface/95 dark:via-dark-surface/85 dark:to-dark-surface/70 pointer-events-none"></div>
 
   <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl pt-section pb-section">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
       <!-- Left Column: Value Proposition -->
       <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
-        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm">
-          <span class="material-symbols-outlined text-label-lg text-wood-brown" aria-hidden="true">wb_sunny</span>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow dark:bg-sun-surface text-sun-ink dark:text-sun-on-surface border border-sun-yellow dark:border-sun-amber/60 font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-wood-brown dark:text-wood-amber shrink-0" aria-hidden="true">wb_sunny</span>
           <span>{{ config.extra.hero_chip }}</span>
         </span>
 
-        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">
-          Merancang Arsitektur Sistem yang Tertata, Terukur, dan Siap Diimplementasikan.
+        <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          Merancang Arsitektur Sistem, Kualitas Layanan, &amp; Aplikasi Web yang Terukur.
         </h1>
 
-        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-          Saya {{ config.extra.author_name }}, lulusan S1 Sistem Informasi <strong class="font-medium text-light-on-surface">ITATS</strong> dengan kompetensi pada perancangan arsitektur korporasi (<strong class="font-medium text-light-on-surface">TOGAF 10 ADM</strong>), analisis sistem, pengujian kualitas perangkat lunak (<strong class="font-medium text-light-on-surface">STLC</strong>), serta pengembangan aplikasi web berbasis Laravel, Vue.js, MySQL, dan Python.
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+          Saya {{ config.extra.author_name }}, lulusan S1 Sistem Informasi ITATS (IPK <span class="tabular-nums">{{ config.extra.gpa }}</span>) dengan kompetensi pada <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">Arsitektur Korporasi (TOGAF 10 ADM)</strong>, <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">Analisis Sistem &amp; QA (STLC)</strong>, serta pengembangan web berbasis <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">Laravel, Vue.js, MySQL, dan Python</strong>.
         </p>
 
         <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-          <a href="{{ get_url(path='@/projects/togaf-thesis.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
-            <span>Baca Studi Kasus TOGAF</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <a href="#proyek" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface">
+            <span>Lihat Studi Kasus</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
           </a>
 
-          <a href="{{ get_url(path='@/profile.md') }}#sertifikasi" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
-            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">description</span>
-            <span>Ringkasan CV &amp; Sertifikasi</span>
+          <a href="{{ get_url(path='@/profile.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface">
+            <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">description</span>
+            <span>Profil &amp; Sertifikasi</span>
           </a>
         </div>
       </div>
 
-      <!-- Right Column: Floating Bento Visual & Quick Recruiter Metrics -->
+      <!-- Right Column: Productivity Auto-Slider Bento & Metrics -->
       <div class="lg:col-span-5">
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
-          <div class="w-full h-64 rounded-md overflow-hidden bg-sky-mist">
-            <img src="{{ get_url(path='images/solarpunk-workspace.jpg') }}" alt="Ruang kerja minimalis bernuansa solarpunk dengan cahaya matahari pagi dan tanaman hijau" width="1344" height="768" fetchpriority="high" class="w-full h-full object-cover">
+        <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div id="hero-productivity-slider" class="relative w-full h-64 rounded-md overflow-hidden bg-sky-mist dark:bg-sky-dusk group" aria-roledescription="carousel" aria-label="Galeri dokumentasi produktivitas {{ config.extra.author_name }}">
+            <!-- Slide 1 -->
+            <figure class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-500 ease-state-change">
+              <img src="{{ get_url(path='images/slide-togaf-desk.png') }}" alt="Aktivitas perancangan arsitektur korporasi dan sistem informasi" width="1344" height="768" fetchpriority="high" class="w-full h-full object-cover">
+              <figcaption class="absolute inset-x-0 bottom-0 bg-light-on-surface/85 dark:bg-dark-surface-container-lowest/90 px-gutter-md py-gutter-sm flex items-end justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-sun-glow dark:text-sun-on-surface uppercase">Produktivitas · 01</span>
+                  <span class="font-label text-label-sm text-light-on-primary dark:text-dark-on-surface">Perancangan Arsitektur TOGAF 10 ADM</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Slide 2 -->
+            <figure class="hero-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 ease-state-change">
+              <img src="{{ get_url(path='images/slide-green-office.png') }}" alt="Kolaborasi pengembangan web dan portal terintegrasi" width="1344" height="768" loading="lazy" class="w-full h-full object-cover">
+              <figcaption class="absolute inset-x-0 bottom-0 bg-light-on-surface/85 dark:bg-dark-surface-container-lowest/90 px-gutter-md py-gutter-sm flex items-end justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-sun-glow dark:text-sun-on-surface uppercase">Produktivitas · 02</span>
+                  <span class="font-label text-label-sm text-light-on-primary dark:text-dark-on-surface">Pengembangan Portal Web Laravel &amp; Vue.js</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Slide 3 -->
+            <figure class="hero-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-500 ease-state-change">
+              <img src="{{ get_url(path='images/slide-tablet-flow.png') }}" alt="Dokumentasi Audit Mutu Internal dan pengujian STLC" width="1344" height="768" loading="lazy" class="w-full h-full object-cover">
+              <figcaption class="absolute inset-x-0 bottom-0 bg-light-on-surface/85 dark:bg-dark-surface-container-lowest/90 px-gutter-md py-gutter-sm flex items-end justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-sun-glow dark:text-sun-on-surface uppercase">Produktivitas · 03</span>
+                  <span class="font-label text-label-sm text-light-on-primary dark:text-dark-on-surface">Audit Mutu Internal (AMI) &amp; Pengujian STLC</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Top-right Prev/Next Controls -->
+            <div class="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+              <button type="button" id="hero-slide-prev" aria-label="Foto sebelumnya" class="w-8 h-8 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" id="hero-slide-next" aria-label="Foto berikutnya" class="w-8 h-8 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- Bottom-right Indicator Dots -->
+            <div class="absolute bottom-3.5 right-3 z-10 flex items-center gap-1.5" role="tablist" aria-label="Pilih foto produktivitas">
+              <button type="button" data-slide-to="0" aria-label="Slide 1" aria-selected="true" class="hero-dot w-5 h-1.5 rounded-full bg-sun-yellow transition-colors duration-state-change"></button>
+              <button type="button" data-slide-to="1" aria-label="Slide 2" aria-selected="false" class="hero-dot w-2 h-1.5 rounded-full bg-light-surface/60 transition-colors duration-state-change"></button>
+              <button type="button" data-slide-to="2" aria-label="Slide 3" aria-selected="false" class="hero-dot w-2 h-1.5 rounded-full bg-light-surface/60 transition-colors duration-state-change"></button>
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
-            <div class="bg-light-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="font-headline text-headline-md text-light-primary tabular-nums">{{ config.extra.gpa }}</span>
-              <span class="font-label text-label-sm text-light-on-surface-variant">IPK / {{ config.extra.gpa_scale }}</span>
+            <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">{{ config.extra.gpa }}</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IPK · ITATS 2026</span>
             </div>
-            <div class="bg-sky-mist rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="font-headline text-headline-md text-light-secondary tabular-nums">{{ projects_section.pages | length }}</span>
-              <span class="font-label text-label-sm text-light-on-secondary-container">Proyek &amp; Audit</span>
+            <div class="bg-sky-mist dark:bg-sky-dusk rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">{{ config.extra.focus_short }}</span>
+              <span class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">{{ config.extra.focus_sub }}</span>
             </div>
-            <div class="bg-sun-glow rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="font-headline text-headline-md text-wood-brown">BNSP</span>
-              <span class="font-label text-label-sm text-wood-bark">&amp; TOGAF 10</span>
+            <div class="bg-sun-glow dark:bg-sun-surface rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-md text-wood-brown dark:text-sun-on-surface">BNSP</span>
+              <span class="font-label text-label-sm text-wood-bark dark:text-sun-on-surface">&amp; DTS Komdigi</span>
             </div>
           </div>
         </article>
@@ -68,20 +115,20 @@
   </div>
 </section>
 
-<!-- Most Relevant Case Studies (Interactive Explorer) -->
+<!-- Most Relevant Case Studies (Interactive Explorer: Top 3 Projects) -->
 <section id="proyek" class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
     <div class="flex flex-col gap-gutter-sm max-w-prose">
-      <span class="font-mono text-mono-sm text-light-secondary uppercase">Pengalaman Industri &amp; Proyek</span>
-      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Studi Kasus &amp; Proyek Pilihan</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-        Pilih pengalaman magang, audit mutu, atau proyek sistem di sisi kiri untuk meninjau ringkasan pendekatan dan luarannya secara cepat.
+      <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Most Relevant Study Cases</span>
+      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Studi Kasus Paling Relevan</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+        Pilih studi kasus di sisi kiri untuk meninjau pendekatan analisis dan dampaknya secara interaktif, atau buka arsip lengkap untuk melihat seluruh proyek.
       </p>
     </div>
 
-    <a href="{{ get_url(path='@/projects/_index.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary shrink-0">
+    <a href="{{ get_url(path='@/projects/_index.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary shrink-0">
       <span>Lihat Semua Proyek ({{ projects_section.pages | length }})</span>
-      <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">arrow_forward</span>
+      <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">arrow_forward</span>
     </a>
   </div>
 
@@ -89,8 +136,9 @@
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
 
     <!-- Left Selector List -->
-    <div class="lg:col-span-4 flex flex-col gap-gutter-sm" role="tablist" aria-label="Pilih studi kasus">
+    <div class="lg:col-span-4 flex flex-col gap-gutter-sm" role="tablist" aria-label="Pilih studi kasus paling relevan">
       {% for page in projects_section.pages %}
+      {% if loop.index0 < 4 %}
       {% set is_first = loop.first %}
       <button
         type="button"
@@ -99,290 +147,250 @@
         aria-controls="case-panel-{{ page.slug }}"
         aria-selected="{% if is_first %}true{% else %}false{% endif %}"
         data-case-id="{{ page.slug }}"
-        class="case-tab text-left rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary {% if is_first %}bg-sky-mist border-2 border-light-secondary{% else %}bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low{% endif %}"
+        class="case-tab text-left rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary {% if is_first %}bg-sky-mist dark:bg-sky-dusk border-2 border-light-secondary dark:border-dark-secondary{% else %}bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high{% endif %}"
       >
         <div class="flex items-center justify-between gap-gutter-sm">
-          <span class="font-mono text-mono-sm {% if is_first %}text-light-secondary{% else %}text-light-on-surface-variant{% endif %}" data-role="eyebrow">
+          <span class="font-mono text-mono-sm {% if is_first %}text-light-secondary dark:text-dark-secondary{% else %}text-light-on-surface-variant dark:text-dark-on-surface-variant{% endif %}" data-role="eyebrow">
             {{ page.extra.short_code | default(value="0" ~ loop.index ~ " · PROYEK") }}
           </span>
-          <span class="material-symbols-outlined text-title-md {% if is_first %}text-light-secondary{% else %}text-light-on-surface-variant{% endif %}" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md {% if is_first %}text-light-secondary dark:text-dark-secondary{% else %}text-light-on-surface-variant dark:text-dark-on-surface-variant{% endif %}" aria-hidden="true">
             {% if is_first %}arrow_right_alt{% else %}chevron_right{% endif %}
           </span>
         </div>
-        <h3 class="font-title text-title-md text-light-on-surface">{{ page.extra.short_title | default(value=page.title) }}</h3>
-        <p class="font-label text-label-sm {% if is_first %}text-light-on-secondary-container{% else %}text-light-on-surface-variant{% endif %}" data-role="sub">
-          {{ page.extra.category | default(value="Sistem Informasi") }} · {{ page.extra.framework | default(value="Studi Kasus") }}
+        <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ page.extra.short_title | default(value=page.title) }}</h3>
+        <p class="font-label text-label-sm {% if is_first %}text-light-on-secondary-container dark:text-dark-on-secondary-container{% else %}text-light-on-surface-variant dark:text-dark-on-surface-variant{% endif %}" data-role="sub">
+          {{ page.extra.framework | default(value=page.extra.category) }}
         </p>
       </button>
+      {% endif %}
       {% endfor %}
 
       <!-- Compact Archive Link Card -->
-      <a href="{{ get_url(path='@/projects/_index.md') }}" class="mt-auto bg-light-surface-container-low border border-dashed border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-sun-glow hover:border-sun-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+      <a href="{{ get_url(path='@/projects/_index.md') }}" class="mt-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-sun-glow dark:hover:bg-sun-surface hover:border-sun-yellow dark:hover:border-sun-amber/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-title text-title-md text-light-on-surface">Jelajahi Arsip Proyek</span>
-          <span class="font-label text-label-sm text-light-on-surface-variant">Filter &amp; cari seluruh dokumentasi proyek</span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Jelajahi Arsip Proyek</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lihat seluruh pengalaman &amp; sertifikasi</span>
         </div>
-        <span class="material-symbols-outlined text-light-primary" aria-hidden="true">open_in_new</span>
+        <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">open_in_new</span>
       </a>
     </div>
 
     <!-- Right Active Spotlight Panel -->
     <div class="lg:col-span-8">
       {% for page in projects_section.pages %}
+      {% if loop.index0 < 4 %}
       {% set is_first = loop.first %}
       <article
         id="case-panel-{{ page.slug }}"
         role="tabpanel"
         aria-labelledby="tab-{{ page.slug }}"
         {% if not is_first %}hidden{% endif %}
-        class="case-panel bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full"
+        class="case-panel bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md h-full"
       >
         {% set visual_path = page.extra.preview_image | default(value=page.extra.diagram | default(value="")) %}
         {% if visual_path != "" %}
-        <div class="w-full h-64 rounded-md overflow-hidden bg-[#F6F7F2] border border-light-outline-variant p-2 flex items-center justify-center">
-          <img src="{{ get_url(path=visual_path) }}" alt="{{ page.extra.diagram_alt | default(value=page.title) }}" class="w-full h-full object-contain">
+        <div class="w-full h-72 rounded-md overflow-hidden bg-sky-mist dark:bg-sky-dusk border border-light-outline-variant dark:border-dark-outline-variant">
+          <img src="{{ get_url(path=visual_path) }}" alt="{{ page.extra.diagram_alt | default(value=page.title) }}" class="w-full h-full object-cover object-top">
         </div>
         {% endif %}
 
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
           <div class="flex flex-wrap items-center gap-gutter-sm">
-            <span class="inline-flex items-center px-gutter-md py-1 rounded-full {% if page.extra.featured %}bg-light-secondary-container text-light-on-secondary-container{% else %}bg-sun-glow text-sun-ink{% endif %} font-label text-label-sm">
+            <span class="inline-flex items-center px-gutter-md py-1 rounded-full {% if page.extra.featured %}bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container{% else %}bg-sun-glow dark:bg-sun-surface text-sun-ink dark:text-sun-on-surface{% endif %} font-label text-label-sm">
               {{ page.extra.category | default(value="Studi Kasus") }}
             </span>
-            <span class="font-mono text-mono-sm text-light-secondary">{{ page.extra.framework | default(value="TOGAF 10 ADM") }}</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">{{ page.extra.framework | default(value="TOGAF 10 ADM") }}</span>
           </div>
-          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">{{ page.extra.year | default(value="2026") }}</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">{{ page.extra.year | default(value="2026") }}</span>
         </div>
 
-        <h3 class="font-headline text-headline-md text-light-on-surface">{{ page.title }}</h3>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{{ page.description }}</p>
+        <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">{{ page.title }}</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">{{ page.description }}</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-          <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-wood-brown">Pendekatan &amp; Cakupan</span>
-            <p class="font-body text-body-md text-light-on-surface-variant">{{ page.extra.summary_approach | default(value=page.extra.phases) }}</p>
+          <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Pendekatan &amp; Cakupan</span>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{{ page.extra.summary_approach | default(value=page.extra.phases) }}</p>
           </div>
-          <div class="bg-sky-mist rounded-md p-gutter-md flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-secondary">Luaran Utama</span>
-            <p class="font-body text-body-md text-light-on-secondary-container">{{ page.extra.summary_impact | default(value=page.extra.artifacts) }}</p>
+          <div class="bg-sky-mist dark:bg-sky-dusk rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Luaran &amp; Kualitas</span>
+            <p class="font-body text-body-md text-light-on-secondary-container dark:text-dark-on-secondary-container">{{ page.extra.summary_impact | default(value=page.extra.artifacts) }}</p>
           </div>
         </div>
 
-        <footer class="pt-gutter-sm mt-auto border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
-          <span class="font-label text-label-sm text-light-on-surface-variant">Peran: {{ page.extra.role | default(value="Sistem Informasi") }}</span>
-          <a href="{{ page.permalink }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline shrink-0">
+        <footer class="pt-gutter-sm mt-auto border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Artefak: {{ page.extra.artifacts }}</span>
+          <a href="{{ page.permalink }}" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline shrink-0">
             <span>Buka Detail Studi Kasus</span>
             <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_outward</span>
           </a>
         </footer>
       </article>
+      {% endif %}
       {% endfor %}
     </div>
 
   </div>
 </section>
 
-<!-- Methodology & Technical Competencies -->
-<section id="tata-kelola" class="bg-sky-mist border-y border-sky-blue py-section">
+<!-- Methodology & Governance Competencies -->
+<section id="tata-kelola" class="bg-sky-mist dark:bg-sky-dusk border-y border-sky-blue dark:border-dark-outline-variant py-section">
   <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl">
     <div class="flex flex-col gap-gutter-sm max-w-prose mb-gutter-xl">
-      <span class="font-mono text-mono-sm text-light-secondary uppercase">Keahlian Teknis &amp; Kompetensi</span>
-      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">Kompetensi Arsitektur, QA, dan Pengembangan Web</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-        Menggabungkan perancangan arsitektur sistem TOGAF 10 ADM dan pengujian kualitas (STLC) dengan implementasi aplikasi web yang rapi dan terkelola.
+      <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Kerangka Kerja &amp; Kompetensi</span>
+      <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Cara Saya Membangun Kejelasan Sistem</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+        Menggabungkan ketelitian tata kelola dan arsitektur enterprise dengan desain proses yang ringan, agar teknologi tumbuh selaras bersama tim yang menggunakannya.
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
-        <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">account_tree</span>
-        <h3 class="font-title text-title-lg text-light-on-surface">Arsitektur Sistem, Data &amp; QA</h3>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          Perancangan Enterprise Architecture menggunakan TOGAF 10 ADM, pemodelan data dan proses bisnis, serta pengujian dalam Software Testing Life Cycle (STLC).
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <span class="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">account_tree</span>
+        <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Arsitektur &amp; Analisis Sistem</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Merancang arsitektur korporasi lintas domain bisnis, data, aplikasi, dan teknologi menggunakan TOGAF 10 ADM, Archi, serta pemodelan basis data relasional.
         </p>
         <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">TOGAF 10 ADM</span>
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Archi</span>
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">STLC / QA</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">TOGAF 10 ADM</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">Archi</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">Data Modeler</span>
         </div>
       </div>
 
-      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
-        <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">code_blocks</span>
-        <h3 class="font-title text-title-lg text-light-on-surface">Pengembangan Web &amp; Basis Data</h3>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          Membangun portal web berfitur RBAC, komponen frontend interaktif, pengelolaan basis data relasional, serta pengujian REST API.
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <span class="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">verified_user</span>
+        <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Penjaminan Mutu &amp; QA</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Pengujian kualitas perangkat lunak berbasis Software Testing Life Cycle (STLC), REST API testing, serta verifikasi dokumentasi Audit Mutu Internal (AMI / LED).
         </p>
         <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Laravel</span>
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Vue.js</span>
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">MySQL</span>
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Python</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">STLC / QA</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">Audit Mutu</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">Insomnia API</span>
         </div>
       </div>
 
-      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
-        <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">verified_user</span>
-        <h3 class="font-title text-title-lg text-light-on-surface">Jaringan, Tata Kelola &amp; Infrastruktur</h3>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          Administrasi jaringan dasar tersertifikasi BNSP, dukungan Audit Mutu Internal (AMI/LED), manajemen proyek TI, dan alur kerja Docker Compose serta Git.
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+        <span class="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">hub</span>
+        <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Pengembangan Web &amp; Data</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Membangun aplikasi web fullstack dengan kontrol akses RBAC, antarmuka reaktif, dan analisis data menggunakan ekosistem PHP, JavaScript, serta Python.
         </p>
         <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs mt-auto">
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">BNSP Network</span>
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Docker</span>
-          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Git &amp; GitHub</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">Laravel &amp; Vue</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">MySQL &amp; Python</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">Docker &amp; Git</span>
         </div>
       </div>
     </div>
 
-    <!-- Software & Tools Stack from CV -->
-    <div class="mt-gutter-xl pt-gutter-xl border-t border-sky-blue flex flex-col gap-gutter-lg">
+    <!-- Software & Tools Stack (Compact 9-Icon Row) -->
+    <div class="mt-gutter-xl pt-gutter-xl border-t border-sky-blue dark:border-dark-outline-variant flex flex-col gap-gutter-lg">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-mono text-mono-sm text-light-secondary uppercase">Stack &amp; Perangkat Lunak</span>
-          <h3 class="font-headline text-headline-md text-light-on-surface">Teknologi dan Alat Bantu Utama</h3>
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Alat Bantu &amp; Perangkat Lunak</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Perangkat yang Sering Saya Gunakan</h3>
         </div>
-        <span class="font-label text-label-sm text-light-on-secondary-container tabular-nums">9 Perangkat dari CV</span>
+        <span class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">9 Perangkat Utama</span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
-        <!-- 1. Archi / ArchiMate -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 3L4 8l8 5 8-5-8-5Z" fill="#F2B705"></path>
-              <path d="M4 12l8 5 8-5" stroke="#1B6585" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-              <path d="M4 16l8 5 8-5" stroke="#2D5A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Archi (TOGAF 10 ADM)</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Enterprise Architecture</span>
-          </div>
+      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-gutter-md items-center">
+        <!-- 1. Figma -->
+        <div title="Figma" aria-label="Figma" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8.5 2H12v6.667H8.5A3.333 3.333 0 0 1 8.5 2Z" fill="#F24E1E"></path>
+            <path d="M12 2h3.5a3.333 3.333 0 0 1 0 6.667H12V2Z" fill="#FF7262"></path>
+            <path d="M18.833 12a3.333 3.333 0 1 1-6.666 0 3.333 3.333 0 0 1 6.666 0Z" fill="#1ABCFE"></path>
+            <path d="M8.5 8.667H12v6.666H8.5a3.333 3.333 0 0 1 0-6.666Z" fill="#A259FF"></path>
+            <path d="M8.5 15.333H12v3.334a3.333 3.333 0 1 1-3.5-3.334Z" fill="#0ACF83"></path>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Figma</span>
         </div>
 
-        <!-- 2. Draw.io & Mermaid -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="4" fill="#F08705"></rect>
-              <path d="M12 8.5L7.5 15.5M12 8.5L16.5 15.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
-              <rect x="9.5" y="5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
-              <rect x="4.5" y="14.5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
-              <rect x="14.5" y="14.5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Draw.io &amp; Mermaid</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Diagram Proses &amp; Arsitektur</span>
-          </div>
+        <!-- 2. Draw.io -->
+        <div title="Draw.io" aria-label="Draw.io" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#F08705"></rect>
+            <path d="M12 8.5L7.5 15.5M12 8.5L16.5 15.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+            <rect x="9.5" y="5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
+            <rect x="4.5" y="14.5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
+            <rect x="14.5" y="14.5" width="5" height="4" rx="1" fill="#FFFFFF"></rect>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Draw.io</span>
         </div>
 
-        <!-- 3. Oracle SQL Developer Data Modeler -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2" y="7" width="20" height="10" rx="5" stroke="#C74634" stroke-width="2.6"></rect>
-              <circle cx="8" cy="12" r="1.5" fill="#C74634"></circle>
-              <circle cx="16" cy="12" r="1.5" fill="#C74634"></circle>
-              <path d="M9.5 12h5" stroke="#C74634" stroke-width="1.6"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Oracle Data Modeler</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Pemodelan Basis Data</span>
-          </div>
+        <!-- 3. Oracle Data Modeler -->
+        <div title="Oracle Data Modeler" aria-label="Oracle Data Modeler" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="10" rx="5" stroke="#C74634" stroke-width="2.6"></rect>
+            <circle cx="8" cy="12" r="1.5" fill="#C74634"></circle>
+            <circle cx="16" cy="12" r="1.5" fill="#C74634"></circle>
+            <path d="M9.5 12h5" stroke="#C74634" stroke-width="1.6"></path>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Oracle DM</span>
         </div>
 
-        <!-- 4. Laravel & Laravel Breeze -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 5l4 2v8l5-2.5v4.5L4 21V5Z" fill="#FF2D20"></path>
-              <path d="M13 8l7-3v8l-7 3.5V8Z" fill="#FF2D20" fill-opacity="0.75"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Laravel &amp; Breeze</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Backend PHP &amp; RBAC</span>
-          </div>
+        <!-- 4. PowerDesigner -->
+        <div title="PowerDesigner" aria-label="PowerDesigner" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 5h18l-6 14H3V5Z" fill="#0FAAFF"></path>
+            <path d="M7 9h5.5a2 2 0 0 1 0 4H7V9Z" fill="#FFFFFF"></path>
+            <rect x="7" y="9" width="2" height="7" fill="#FFFFFF"></rect>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">PowerDes</span>
         </div>
 
-        <!-- 5. Vue.js & Vite -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M2 4h4.5L12 13.5 17.5 4H22L12 21 2 4Z" fill="#41B883"></path>
-              <path d="M6.5 4H10l2 3.6L14 4h3.5L12 13.5 6.5 4Z" fill="#35495E"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Vue.js &amp; Vite</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Frontend Interaktif</span>
-          </div>
+        <!-- 5. ArchiMate -->
+        <div title="ArchiMate / Archi" aria-label="ArchiMate" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L4 8l8 5 8-5-8-5Z" fill="#F2B705"></path>
+            <path d="M4 12l8 5 8-5" stroke="#1B6585" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M4 16l8 5 8-5" stroke="#2D5A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">ArchiMate</span>
         </div>
 
-        <!-- 6. MySQL & Python -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <ellipse cx="12" cy="6" rx="7" ry="3" fill="#00758F"></ellipse>
-              <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" stroke="#00758F" stroke-width="2"></path>
-              <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" stroke="#F29111" stroke-width="2"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">MySQL &amp; Python</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Basis Data &amp; Analisis Data</span>
-          </div>
+        <!-- 6. Visual Studio Code -->
+        <div title="Visual Studio Code" aria-label="Visual Studio Code" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M17.5 2.5L21 4.2v15.6l-3.5 1.7-9.2-8.4L4.4 16l-1.9-1V9l1.9-1 3.9 2.9 9.2-8.4Z" fill="#007ACC"></path>
+            <path d="M17.5 6.8L11.6 12l5.9 5.2V6.8Z" fill="#FFFFFF"></path>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">VS Code</span>
         </div>
 
-        <!-- 7. Insomnia (REST API Testing) & QA -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" fill="#4000BF"></circle>
-              <path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Insomnia &amp; STLC</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">REST API &amp; Quality Assurance</span>
-          </div>
+        <!-- 7. Antigravity -->
+        <div title="Antigravity" aria-label="Antigravity" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L4.5 20h3.6l1.7-4h4.4l1.7 4h3.6L12 3Z" fill="#4285F4"></path>
+            <path d="M10.8 13L12 9.8 13.2 13h-2.4Z" fill="#FFFFFF"></path>
+            <circle cx="18.5" cy="6" r="2.2" fill="#34A853"></circle>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Antigravity</span>
         </div>
 
-        <!-- 8. Docker Compose -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="4" y="9" width="3.5" height="3.5" fill="#2496ED"></rect>
-              <rect x="8.5" y="9" width="3.5" height="3.5" fill="#2496ED"></rect>
-              <rect x="13" y="9" width="3.5" height="3.5" fill="#2496ED"></rect>
-              <rect x="8.5" y="4.5" width="3.5" height="3.5" fill="#2496ED"></rect>
-              <path d="M2 14h18c-.8 3.6-3.8 6-8.5 6C6.5 20 3 17.5 2 14Z" fill="#1B6585"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Docker Compose</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Kontainerisasi &amp; Lingkungan</span>
-          </div>
+        <!-- 8. Cyberduck -->
+        <div title="Cyberduck" aria-label="Cyberduck" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#E3F3FF"></circle>
+            <path d="M13.5 6.5a3 3 0 0 0-3 3c0 .6.2 1.2.5 1.7-.9.4-3.5 1.3-3.5 4.1 0 2.1 1.9 3.2 4.8 3.2 3.1 0 5.2-1.5 5.2-3.8 0-1.5-.9-2.5-1.8-3.2.5-.5.8-1.2.8-2a3 3 0 0 0-3-3Z" fill="#F2B705"></path>
+            <path d="M16.4 9.5l2.1.6-1.8 1.2" fill="#F08705"></path>
+            <circle cx="14.2" cy="8.8" r="0.8" fill="#1A1C1A"></circle>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Cyberduck</span>
         </div>
 
-        <!-- 9. Git & GitHub -->
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
-          <div class="w-11 h-11 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5" fill="#1A1C1A"></circle>
-              <circle cx="9" cy="8.5" r="1.7" fill="#FFFFFF"></circle>
-              <circle cx="9" cy="15.5" r="1.7" fill="#FFFFFF"></circle>
-              <circle cx="15.5" cy="12" r="1.7" fill="#6C9B78"></circle>
-              <path d="M9 10.2v3.6M10.5 9.2l3.5 2" stroke="#FFFFFF" stroke-width="1.6"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-title text-title-md text-light-on-surface">Git &amp; GitHub</span>
-            <span class="font-label text-label-sm text-light-on-surface-variant">Version Control &amp; Kolaborasi</span>
-          </div>
+        <!-- 9. Tableau Public -->
+        <div title="Tableau Public" aria-label="Tableau Public" class="h-20 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg flex flex-col items-center justify-center gap-1 shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v5M9.5 5.5h5" stroke="#E97627" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M12 16v5M9.5 18.5h5" stroke="#1F77B4" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M5.5 9.5v5M3 12h5" stroke="#5B8FA8" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M18.5 9.5v5M16 12h5" stroke="#C74634" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M12 9v6M9 12h6" stroke="#1B6585" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Tableau</span>
         </div>
       </div>
     </div>
@@ -390,37 +398,37 @@
 </section>
 
 <!-- About & Recruiter Contact -->
-<section id="kontak" class="relative overflow-hidden bg-light-surface">
-  <img src="{{ get_url(path='images/solarpunk-hero-bg.jpg') }}" alt="" aria-hidden="true" width="1344" height="768" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
-  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-light-surface/80 via-light-surface/55 to-light-surface/85 pointer-events-none"></div>
+<section id="kontak" class="relative overflow-hidden bg-light-surface dark:bg-dark-surface">
+  <img src="{{ get_url(path='images/contact-solar-city.png') }}" alt="" aria-hidden="true" width="1344" height="768" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none dark:opacity-25">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-light-surface/75 via-light-surface/50 to-light-surface/80 dark:from-dark-surface/90 dark:via-dark-surface/80 dark:to-dark-surface/95 pointer-events-none"></div>
 
   <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
-    <div class="bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <div class="bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
       <div class="lg:col-span-4 flex justify-center lg:justify-start">
-        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border-2 border-wood-brown bg-sky-mist">
-          <img src="{{ get_url(path='images/profile-atiq.png') }}" alt="Potret {{ config.extra.author_name }}" width="432" height="432" loading="lazy" class="w-full h-full object-cover object-top">
+        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-lg overflow-hidden border-2 border-wood-brown dark:border-wood-amber bg-sky-mist dark:bg-sky-dusk">
+          <img src="{{ get_url(path='images/profile-atiq.jpg') }}" alt="Foto profil {{ config.extra.author_name }}" width="640" height="853" loading="lazy" class="w-full h-full object-cover object-top">
         </div>
       </div>
 
       <div class="lg:col-span-8 flex flex-col gap-gutter-md">
-        <span class="font-mono text-mono-sm text-light-secondary uppercase">Untuk Perekruter &amp; Tim Rekrutmen</span>
-        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
-          Mari Diskusikan Bagaimana Saya Dapat Berkontribusi di Tim Anda.
+        <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Untuk Perekruter &amp; Tim Rekrutmen</span>
+        <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+          Mari Diskusikan Bagaimana Saya Dapat Membantu Tim Anda.
         </h2>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-          Berdomisili di <strong class="font-medium text-light-on-surface">{{ config.extra.hero_location }}</strong> dan siap berkarya pada posisi <strong class="font-medium text-light-on-surface">Enterprise Architecture / IT Governance</strong>, <strong class="font-medium text-light-on-surface">System Analyst</strong>, <strong class="font-medium text-light-on-surface">QA / STLC</strong>, maupun <strong class="font-medium text-light-on-surface">Web Developer (Laravel / Vue.js)</strong>.
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+          Berbasis di Jawa Timur (<strong class="font-medium text-light-on-surface dark:text-dark-on-surface">{{ config.extra.hero_location }}</strong>) dan siap penempatan untuk posisi <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">System Analyst</strong>, <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">Enterprise Architecture (TOGAF)</strong>, <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">QA / STLC</strong>, maupun <strong class="font-medium text-light-on-surface dark:text-dark-on-surface">Web Developer (Laravel &amp; Vue.js)</strong>.
         </p>
 
         <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-          <a href="mailto:{{ config.extra.email }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <a href="mailto:{{ config.extra.email }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
             <span>{{ config.extra.email }}</span>
           </a>
 
-          <a href="{{ get_url(path='@/profile.md') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2">
-            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">person</span>
-            <span>Profil, Riwayat &amp; Sertifikasi</span>
+          <a href="{{ config.extra.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-sky-mist dark:hover:bg-sky-dusk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface">
+            <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">work</span>
+            <span>LinkedIn · {{ config.extra.author_name }}</span>
           </a>
         </div>
       </div>
@@ -435,11 +443,12 @@
   (function () {
     const tabs = document.querySelectorAll('.case-tab');
     const panels = document.querySelectorAll('.case-panel');
-    if (!tabs.length || !panels.length) return;
+
+    const activeTabClasses = ['bg-sky-mist', 'dark:bg-sky-dusk', 'border-2', 'border-light-secondary', 'dark:border-dark-secondary'];
+    const inactiveTabClasses = ['bg-light-surface-container-lowest', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'hover:bg-light-surface-container-low', 'dark:hover:bg-dark-surface-container-high'];
 
     function activateTab(tab) {
       const targetId = tab.getAttribute('data-case-id');
-
       tabs.forEach((t) => {
         const active = t === tab;
         t.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -448,36 +457,36 @@
         const sub = t.querySelector('[data-role="sub"]');
 
         if (active) {
-          t.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
-          t.classList.add('bg-sky-mist', 'border-2', 'border-light-secondary');
+          t.classList.remove(...inactiveTabClasses);
+          t.classList.add(...activeTabClasses);
           if (icon) {
             icon.textContent = 'arrow_right_alt';
-            icon.classList.remove('text-light-on-surface-variant');
-            icon.classList.add('text-light-secondary');
+            icon.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            icon.classList.add('text-light-secondary', 'dark:text-dark-secondary');
           }
           if (eyebrow) {
-            eyebrow.classList.remove('text-light-on-surface-variant');
-            eyebrow.classList.add('text-light-secondary');
+            eyebrow.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            eyebrow.classList.add('text-light-secondary', 'dark:text-dark-secondary');
           }
           if (sub) {
-            sub.classList.remove('text-light-on-surface-variant');
-            sub.classList.add('text-light-on-secondary-container');
+            sub.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            sub.classList.add('text-light-on-secondary-container', 'dark:text-dark-on-secondary-container');
           }
         } else {
-          t.classList.remove('bg-sky-mist', 'border-2', 'border-light-secondary');
-          t.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'hover:bg-light-surface-container-low');
+          t.classList.remove(...activeTabClasses);
+          t.classList.add(...inactiveTabClasses);
           if (icon) {
             icon.textContent = 'chevron_right';
-            icon.classList.remove('text-light-secondary');
-            icon.classList.add('text-light-on-surface-variant');
+            icon.classList.remove('text-light-secondary', 'dark:text-dark-secondary');
+            icon.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
           }
           if (eyebrow) {
-            eyebrow.classList.remove('text-light-secondary');
-            eyebrow.classList.add('text-light-on-surface-variant');
+            eyebrow.classList.remove('text-light-secondary', 'dark:text-dark-secondary');
+            eyebrow.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
           }
           if (sub) {
-            sub.classList.remove('text-light-on-secondary-container');
-            sub.classList.add('text-light-on-surface-variant');
+            sub.classList.remove('text-light-on-secondary-container', 'dark:text-dark-on-secondary-container');
+            sub.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
           }
         }
       });
@@ -507,6 +516,67 @@
         }
       });
     });
+
+    // Hero Productivity Photo Auto-Slider
+    const slider = document.getElementById('hero-productivity-slider');
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    const prevBtn = document.getElementById('hero-slide-prev');
+    const nextBtn = document.getElementById('hero-slide-next');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function goToSlide(index) {
+      if (!slides.length) return;
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === currentSlide;
+        slide.classList.toggle('opacity-100', active);
+        slide.classList.toggle('opacity-0', !active);
+        slide.classList.toggle('pointer-events-none', !active);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === currentSlide;
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        dot.classList.toggle('w-5', active);
+        dot.classList.toggle('bg-sun-yellow', active);
+        dot.classList.toggle('w-2', !active);
+        dot.classList.toggle('bg-light-surface/60', !active);
+      });
+    }
+
+    function startAutoSlide() {
+      if (prefersReducedMotion) return;
+      stopAutoSlide();
+      slideTimer = window.setInterval(() => goToSlide(currentSlide + 1), 4000);
+    }
+
+    function stopAutoSlide() {
+      if (slideTimer) {
+        window.clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    }
+
+    if (slider && slides.length > 1) {
+      if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentSlide - 1); startAutoSlide(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentSlide + 1); startAutoSlide(); });
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = parseInt(dot.getAttribute('data-slide-to'), 10);
+          if (!Number.isNaN(idx)) {
+            goToSlide(idx);
+            startAutoSlide();
+          }
+        });
+      });
+      slider.addEventListener('mouseenter', stopAutoSlide);
+      slider.addEventListener('mouseleave', startAutoSlide);
+      slider.addEventListener('focusin', stopAutoSlide);
+      slider.addEventListener('focusout', startAutoSlide);
+      startAutoSlide();
+    }
   })();
 </script>
 {% endblock scripts %}
