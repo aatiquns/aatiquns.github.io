@@ -1,16 +1,16 @@
 +++
 title = "Pengembangan Sistem Informasi RT Berbasis Web (Laravel & RBAC)"
 description = "Proyek mandiri membangun aplikasi web manajemen administrasi warga, pencatatan laporan kas, publikasi pengumuman, serta pengelolaan hak akses pengguna menggunakan Laravel, Laravel Breeze, Vite, dan MySQL."
-weight = 3
+weight = 6
 
 [extra]
 featured = false
-category = "System Analysis & Web"
+category = "Proyek Mandiri"
 filter_category = "system-analysis"
-short_code = "03 · FULLSTACK WEB"
-short_title = "Sistem Informasi RT Berbasis Web"
+short_code = "06 · PROYEK MANDIRI"
+short_title = "Sistem Informasi Manajemen RT Berbasis Web"
 year = "2026"
-framework = "Laravel · Breeze · MySQL"
+framework = "Laravel Breeze · Vite · MySQL"
 role = "Fullstack Web Developer (Proyek Mandiri)"
 object = "Manajemen Administrasi & Kas Lingkungan RT"
 problem = "Pencatatan data warga, laporan kas, dan penyampaian pengumuman di tingkat RT masih rawan tersebar sehingga perlu sistem terpusat dengan pembatasan hak akses."

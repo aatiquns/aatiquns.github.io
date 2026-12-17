@@ -1,28 +1,28 @@
 +++
 title = "Pengembangan Antarmuka Platform Bootcamp pada PT. Inosoft Trans Sistem"
 description = "Kerja praktik sebagai Frontend Web Developer: merancang dan mengimplementasikan antarmuka custom menu interaktif pada platform website bootcamp perusahaan menggunakan Vue.js dan GitHub."
-weight = 4
+weight = 5
 
 [extra]
 featured = false
-category = "Frontend & UI"
-filter_category = "system-analysis"
-short_code = "04 · KERJA PRAKTIK"
-short_title = "Frontend Vue.js (Inosoft)"
+category = "Kerja Praktik"
+filter_category = "business-process"
+short_code = "05 · KERJA PRAKTIK"
+short_title = "Custom Menu Platform Bootcamp (Inosoft)"
 year = "2025"
-framework = "Vue.js · GitHub"
-role = "Kerja Praktik, Frontend Web Developer"
+framework = "Vue.js · Frontend Dev · GitHub"
+role = "Frontend Web Developer Intern"
 object = "PT. Inosoft Trans Sistem"
-problem = "Platform website bootcamp perusahaan membutuhkan komponen custom menu interaktif yang responsif, stabil, dan mudah dirawat dalam kolaborasi tim."
-phases = "Perancangan Komponen UI, Implementasi Vue.js, Kolaborasi Git & Pengujian"
-artifacts = "Komponen Custom Menu Interaktif Vue.js & Repositori Kolaboratif GitHub"
-summary_approach = "Merancang dan mengimplementasikan antarmuka custom menu interaktif pada platform website bootcamp menggunakan Vue.js."
-summary_impact = "Menghasilkan tampilan frontend yang stabil dengan minim bug serta alur pengelolaan kode sumber kolaboratif di GitHub."
-tags = ["Vue.js", "Frontend", "UI Interaktif", "GitHub", "Kerja Praktik"]
-preview_image = "images/solarpunk-workspace.jpg"
-diagram = "images/solarpunk-workspace.jpg"
-diagram_alt = "Ilustrasi ruang kerja pengembangan perangkat lunak dan wireframe antarmuka"
-diagram_caption = "Gambar 1: Konteks kerja praktik pengembangan antarmuka frontend berbasis Vue.js."
+problem = "Menyesuaikan struktur navigasi dan menu dinamis pada platform website bootcamp agar pengguna dapat mengakses materi dan modul dengan lebih intuitif."
+phases = "Membangun komponen antarmuka custom menu yang modular dan responsif menggunakan Vue.js serta menjaga konsistensi state navigasi."
+artifacts = "Antarmuka Custom Menu Vue.js"
+summary_approach = "Frontend Web Developer dengan alur kerja kolaboratif dan version control melalui GitHub."
+summary_impact = "Tampilan frontend interaktif yang stabil, responsif, dan minim bug pada platform produksi."
+tags = ["Vue.js", "JavaScript", "GitHub", "UI Components"]
+preview_image = "images/slide-tablet-flow.png"
+diagram = "images/slide-tablet-flow.png"
+diagram_alt = "Pengembangan antarmuka custom menu interaktif platform bootcamp PT. Inosoft Trans Sistem"
+diagram_caption = "Gambar 1: Pengembangan komponen antarmuka custom menu interaktif menggunakan Vue.js."
 repo_url = "https://github.com/aatiquns"
 +++
 

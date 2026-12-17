@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Sertifikat &amp; Bukti Kompetensi — Abdullah Atiq</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'solar-amber': '#D98A2B',
+        'sun-yellow': '#F2B705',
+        'sun-glow': '#FFEFD4',
+        'sun-ink': '#5B4300',
+        'wood-brown': '#7A4E2D',
+        'wood-bark': '#4B2709',
+        'leaf-sprout': '#6C9B78',
+        'ocean-blue': '#1B6585',
+        'sky-blue': '#73B3D7',
+        'sky-mist': '#E3F3FF',
+        'light-primary': '#144226',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A3C',
+        'light-on-primary-container': '#9ED0AA',
+        'light-secondary': '#1B6585',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3E8FF',
+        'light-on-secondary-container': '#003549',
+        'light-tertiary': '#004A78',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CFE5FF',
+        'light-on-tertiary-container': '#001D34',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF5',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF5',
+        'light-surface-dim': '#D9DAD6',
+        'light-surface-bright': '#F9FAF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4EF',
+        'light-surface-container': '#EDEEE9',
+        'light-surface-container-high': '#E7E9E4',
+        'light-surface-container-highest': '#E2E3DE',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#F0F1EC',
+        'light-inverse-primary': '#A1D2AC',
+        'dark-primary': '#A1D2AC',
+        'dark-on-primary': '#08381D',
+        'dark-primary-container': '#144226',
+        'dark-on-primary-container': '#7FAF8A',
+        'dark-secondary': '#8FCEF3',
+        'dark-on-secondary': '#003549',
+        'dark-secondary-container': '#015979',
+        'dark-on-secondary-container': '#C3E8FF',
+        'dark-tertiary': '#99CBFF',
+        'dark-on-tertiary': '#003355',
+        'dark-tertiary-container': '#003C63',
+        'dark-on-tertiary-container': '#CFE5FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E2E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333532',
+        'dark-on-surface': '#E2E3DE',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#3B6848',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Ubuntu"', 'sans-serif'],
+        'headline': ['"Ubuntu"', 'sans-serif'],
+        'title': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Minimal Top Bar (Shell Parity — detail page is NOT added to menubar) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../portfolio/AbdullahAtiqPortfolio.html#beranda" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <img src="images/image_1.png" alt="Logo huruf a bernuansa solarpunk milik Abdullah Atiq" class="w-10 h-10 rounded-md object-cover border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface leading-none" data-design-text-token="title-md">Abdullah Atiq</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Information Systems</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../portfolio/AbdullahAtiqPortfolio.html#beranda" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Ringkasan</a>
+          <a href="../projects-archive/AllCaseStudies.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5" data-design-text-token="label-lg">Studi Kasus</a>
+          <a href="../profile-contact/ProfileContact.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Profil &amp; Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../profile-contact/ProfileContact.html#kirim-pesan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Hubungi Saya</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Contextual Sub-section Header -->
+      <section class="bg-sky-mist border-b border-sky-blue">
+        <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <a href="../projects-archive/AllCaseStudies.html#sertifikasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span>Kembali ke Daftar Kompetensi</span>
+            </a>
+
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-lg text-wood-brown" aria-hidden="true">verified</span>
+              <span>Selesai &amp; Tersertifikasi</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="cert-badge" class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">BNSP</span>
+              <span id="cert-year" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2025</span>
+            </div>
+            <h1 id="cert-title" class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Kompetensi Network Administrator Muda</h1>
+            <p id="cert-issuer" class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Badan Nasional Sertifikasi Profesi (BNSP)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificate Image Viewer & Competency Metadata -->
+      <section class="relative overflow-hidden bg-light-surface py-section">
+        <img src="images/image_2.png" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-light-surface/45 via-light-surface/20 to-light-surface/50 pointer-events-none"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 8 Cols: Certificate Image Frame -->
+          <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">workspace_premium</span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dokumen Sertifikat / Bukti Kompetensi</span>
+              </div>
+              <button id="open-lightbox" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sky-mist text-light-secondary border border-sky-blue font-label text-label-sm hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-sm">Perbesar Gambar</span>
+              </button>
+            </div>
+
+            <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low p-gutter-sm">
+              <img id="cert-image" src="images/image_3.png" alt="Pratinjau dokumen sertifikat Kompetensi Network Administrator Muda" class="w-full h-auto block rounded-sm">
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span id="cert-number-caption" class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">No. 61200 3513 3 0151345 2025</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tampilan pratinjau dokumen sertifikat resmi</span>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Competency Details -->
+          <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Rincian Kompetensi</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Informasi Sertifikat</h2>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-md border-y border-light-outline-variant py-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Lembaga Penerbit</dt>
+                <dd id="cert-meta-issuer" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Badan Nasional Sertifikasi Profesi (BNSP)</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nomor Sertifikat / ID</dt>
+                <dd id="cert-meta-number" class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">No. 61200 3513 3 0151345 2025</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tahun Penyelesaian</dt>
+                <dd id="cert-meta-year" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">2025</dd>
+              </div>
+            </dl>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-wood-brown" data-design-text-token="label-sm">Materi &amp; Capaian Kompetensi</span>
+              <ul id="cert-outcomes" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc pl-5">
+                <li>Konfigurasi pengalamatan IP, routing dasar, dan manajemen perangkat jaringan.</li>
+                <li>Pemeliharaan keamanan jaringan serta dokumentasi topologi infrastruktur.</li>
+                <li>Uji kompetensi nasional berbasis standar SKKNI bidang jaringan komputer.</li>
+              </ul>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- Switcher for All 9 Completed Certifications -->
+      <section class="bg-sky-mist border-t border-sky-blue py-section">
+        <div class="max-w-6xl mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Daftar Bukti Kompetensi</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pilih Sertifikat Lainnya</h2>
+          </div>
+
+          <div id="cert-switcher" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <button type="button" data-cert="bnsp-network" class="cert-switch text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-wood-brown" data-design-text-token="mono-sm">BNSP · 2025</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kompetensi Network Administrator Muda</span>
+            </button>
+            <button type="button" data-cert="komdigi-web-intermediate" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Komdigi DTS · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Intermediate Assistant Web Developer</span>
+            </button>
+            <button type="button" data-cert="komdigi-qa-stlc" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Komdigi DTS · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quality Assurance &amp; STLC</span>
+            </button>
+            <button type="button" data-cert="komdigi-pm-google" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Komdigi · Google · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fundamental Project Management</span>
+            </button>
+            <button type="button" data-cert="komdigi-web-fundamental" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Komdigi DTS · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Fundamental of Assistant Web Developer</span>
+            </button>
+            <button type="button" data-cert="komdigi-vsga-network" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Komdigi VSGA · 2025</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Junior Network Administrator (VSGA)</span>
+            </button>
+            <button type="button" data-cert="komdigi-ai-datascience" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Komdigi DTS · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Implementasi AI &amp; Data Science</span>
+            </button>
+            <button type="button" data-cert="dicoding-python" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-wood-brown" data-design-text-token="mono-sm">Dicoding · 2024 – 2025</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Analisis Data dengan Python</span>
+            </button>
+            <button type="button" data-cert="itats-tefl" class="cert-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-wood-brown" data-design-text-token="mono-sm">ITATS · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ITATS TEFL</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer (Shell Parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="images/image_1.png" alt="Logo a" class="w-7 h-7 rounded-sm object-cover border border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            © 2026 Abdullah Atiq · Sistem Informasi
+          </span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          Konsep Solarpunk Minimalis · Font Ubuntu
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Lightbox Modal for Full-Size Certificate Inspection -->
+  <div id="cert-lightbox" hidden class="fixed inset-0 z-50 bg-light-on-surface/80 flex items-center justify-center p-gutter-xl">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg max-w-4xl w-full flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span id="lightbox-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kompetensi Network Administrator Muda</span>
+        <button id="close-lightbox" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-sky-mist">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          <span>Tutup</span>
+        </button>
+      </div>
+      <img id="lightbox-image" src="images/image_3.png" alt="Tampilan penuh sertifikat" class="w-full h-auto rounded-md border border-light-outline-variant">
+    </div>
+  </div>
+
+  <script data-stitch-original-script="eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg|||eef518153bff14d9===../../images/cert_preview_specimen.jpg">
+    (function () {
+      const CERTS = {
+        'bnsp-network': {
+          badge: 'BNSP',
+          year: '2025',
+          title: 'Kompetensi Network Administrator Muda',
+          issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
+          number: 'No. 61200 3513 3 0151345 2025',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Konfigurasi pengalamatan IP, routing dasar, dan manajemen perangkat jaringan.',
+            'Pemeliharaan keamanan jaringan serta dokumentasi topologi infrastruktur.',
+            'Uji kompetensi nasional berbasis standar SKKNI bidang jaringan komputer.'
+          ]
+        },
+        'komdigi-web-intermediate': {
+          badge: 'Komdigi DTS',
+          year: '2026',
+          title: 'Intermediate Assistant Web Developer',
+          issuer: 'Digital Talent Scholarship, Komdigi',
+          number: '21211989840-2441/DTA/BLSDM',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Pengembangan aplikasi web terstruktur dengan pemisahan logika dan antarmuka.',
+            'Integrasi basis data relasional serta pengelolaan autentikasi dan hak akses.',
+            'Pengujian fungsional dan penerapan praktik kode bersih.'
+          ]
+        },
+        'komdigi-qa-stlc': {
+          badge: 'Komdigi DTS',
+          year: '2026',
+          title: 'Quality Assurance & Software Testing Life Cycle (STLC)',
+          issuer: 'Digital Talent Scholarship, Komdigi',
+          number: '21212121840-658/DTA/BLSDM',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Penyusunan rencana uji (Test Plan), skenario uji, dan Test Case berbasis kebutuhan.',
+            'Pelaksanaan siklus pengujian STLC dan pelacakan cacat perangkat lunak (bug tracking).',
+            'Verifikasi kesesuaian fungsionalitas aplikasi terhadap spesifikasi sistem.'
+          ]
+        },
+        'komdigi-pm-google': {
+          badge: 'Komdigi · Google',
+          year: '2026',
+          title: 'Fundamental Project Management (DEX - Google)',
+          issuer: 'Digital Talent Scholarship, Komdigi',
+          number: '21212820840-222/DTA/BLSDM',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Perencanaan ruang lingkup proyek, jadwal kerja, dan pemetaan pemangku kepentingan.',
+            'Pengelolaan risiko serta komunikasi tim lintas fungsi pada proyek teknologi.',
+            'Penerapan kerangka kerja manajemen proyek adaptif dan dokumentasi eksekusi.'
+          ]
+        },
+        'komdigi-web-fundamental': {
+          badge: 'Komdigi DTS',
+          year: '2026',
+          title: 'Fundamental of Assistant Web Developer',
+          issuer: 'Digital Talent Scholarship, Komdigi',
+          number: '21211988840-9055/DTA/BLSDM',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Fondasi HTML semantik, tata letak CSS responsif, dan interaksi JavaScript.',
+            'Strukturisasi komponen halaman web yang aksesibel dan ramah pengguna.',
+            'Pengelolaan berkas proyek web dengan kontrol versi terstruktur.'
+          ]
+        },
+        'komdigi-vsga-network': {
+          badge: 'Komdigi VSGA',
+          year: '2025',
+          title: 'Junior Network Administrator (VSGA)',
+          issuer: 'Vocational School Graduate Academy, Komdigi',
+          number: '193106971160-34/VSGA/BLSDM',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Perancangan topologi jaringan lokal (LAN) dan pembagian subnet IPv4.',
+            'Konfigurasi switch, router, serta pemecahan masalah konektivitas jaringan.',
+            'Persiapan uji sertifikasi profesi Junior Network Administrator.'
+          ]
+        },
+        'komdigi-ai-datascience': {
+          badge: 'Komdigi DTS',
+          year: '2026',
+          title: 'Implementasi Kecerdasan Artifisial & Data Science',
+          issuer: 'Micro Skill Digital Talent Scholarship, Komdigi',
+          number: 'AI & Data Science Track',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Pemahaman alur kerja pemrosesan data dan pemodelan kecerdasan artifisial.',
+            'Eksplorasi studi kasus penerapan analitik data untuk pengambilan keputusan.',
+            'Evaluasi dasar kinerja model dan etika pemanfaatan data.'
+          ]
+        },
+        'dicoding-python': {
+          badge: 'Dicoding',
+          year: '2024 – 2025',
+          title: 'Analisis Data dengan Python & Dasar Data Science',
+          issuer: 'Dicoding Indonesia',
+          number: 'Python · Data Analysis',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Pembersihan, transformasi, dan agregasi data menggunakan Python.',
+            'Visualisasi temuan data untuk menyusun ringkasan insight yang mudah dibaca.',
+            'Penerapan konsep dasar statistik dan data science pada dataset nyata.'
+          ]
+        },
+        'itats-tefl': {
+          badge: 'ITATS',
+          year: '2026',
+          title: 'ITATS TEFL (Test of English as a Foreign Language)',
+          issuer: 'Institut Teknologi Adhi Tama Surabaya',
+          number: 'No. 074ILC/128',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBZw-enM4Ajd3mL1G5Sgvh2gAHEH1swBQbN7HU7Y1yczKo6Cb99M8qT0jaFULn_Ltcsk8Itn2DhoyDZk0lOO61e8bT-AF7EWDDJ7kOWlNTOI7ObTE0ihOoZUjpTOVJNnE_khQLYBjZ7yHl7yPfhLDOfV644aaLc1funau5mWJ510Aq2Dt5IIjoBXgk7Ai8ka0mWF5ZarVtwuiLScUY4Pur3mCsczRMiivemSaMtBc1Wt4wWFcaL1cYuoKQdhO7HLkE',
+          outcomes: [
+            'Kemampuan pemahaman bacaan teknis dan dokumentasi sistem berbahasa Inggris.',
+            'Komunikasi tertulis dan penyimak profesional untuk lingkungan kerja teknologi.',
+            'Sertifikasi kelulusan standar kecakapan bahasa Inggris institusi ITATS.'
+          ]
+        }
+      };
+
+      function selectCert(key) {
+        const data = CERTS[key] || CERTS['bnsp-network'];
+        const activeKey = CERTS[key] ? key : 'bnsp-network';
+
+        document.getElementById('cert-badge').textContent = data.badge;
+        document.getElementById('cert-year').textContent = data.year;
+        document.getElementById('cert-title').textContent = data.title;
+        document.getElementById('cert-issuer').textContent = data.issuer;
+        document.getElementById('cert-number-caption').textContent = data.number;
+        document.getElementById('cert-meta-issuer').textContent = data.issuer;
+        document.getElementById('cert-meta-number').textContent = data.number;
+        document.getElementById('cert-meta-year').textContent = data.year;
+        document.getElementById('cert-image').setAttribute('alt', 'Pratinjau dokumen sertifikat ' + data.title);
+        document.getElementById('lightbox-title').textContent = data.title;
+
+        const outcomesEl = document.getElementById('cert-outcomes');
+        outcomesEl.innerHTML = data.outcomes.map((item) => '<li>' + item + '</li>').join('');
+
+        document.querySelectorAll('.cert-switch').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-cert') === activeKey;
+          btn.classList.toggle('border-2', isMatch);
+          btn.classList.toggle('border-light-primary', isMatch);
+          btn.classList.toggle('border', !isMatch);
+          btn.classList.toggle('border-light-outline-variant', !isMatch);
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialCert = params.get('cert') || 'bnsp-network';
+      selectCert(initialCert);
+
+      document.querySelectorAll('.cert-switch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-cert');
+          selectCert(key);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const lightbox = document.getElementById('cert-lightbox');
+      const openBtn = document.getElementById('open-lightbox');
+      const closeBtn = document.getElementById('close-lightbox');
+
+      if (openBtn && lightbox) {
+        openBtn.addEventListener('click', () => lightbox.removeAttribute('hidden'));
+      }
+      if (closeBtn && lightbox) {
+        closeBtn.addEventListener('click', () => lightbox.setAttribute('hidden', ''));
+      }
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) lightbox.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

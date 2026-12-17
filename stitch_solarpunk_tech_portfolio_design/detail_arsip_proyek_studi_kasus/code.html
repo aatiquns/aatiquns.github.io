@@ -1,0 +1,636 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Arsip Proyek &amp; Studi Kasus — Abdullah Atiq</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'solar-amber': '#D98A2B',
+        'sun-yellow': '#F2B705',
+        'sun-glow': '#FFEFD4',
+        'sun-ink': '#5B4300',
+        'wood-brown': '#7A4E2D',
+        'wood-bark': '#4B2709',
+        'leaf-sprout': '#6C9B78',
+        'ocean-blue': '#1B6585',
+        'sky-blue': '#73B3D7',
+        'sky-mist': '#E3F3FF',
+        'light-primary': '#144226',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A3C',
+        'light-on-primary-container': '#9ED0AA',
+        'light-secondary': '#1B6585',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3E8FF',
+        'light-on-secondary-container': '#003549',
+        'light-tertiary': '#004A78',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CFE5FF',
+        'light-on-tertiary-container': '#001D34',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF5',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF5',
+        'light-surface-dim': '#D9DAD6',
+        'light-surface-bright': '#F9FAF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4EF',
+        'light-surface-container': '#EDEEE9',
+        'light-surface-container-high': '#E7E9E4',
+        'light-surface-container-highest': '#E2E3DE',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#F0F1EC',
+        'light-inverse-primary': '#A1D2AC',
+        'dark-primary': '#A1D2AC',
+        'dark-on-primary': '#08381D',
+        'dark-primary-container': '#144226',
+        'dark-on-primary-container': '#7FAF8A',
+        'dark-secondary': '#8FCEF3',
+        'dark-on-secondary': '#003549',
+        'dark-secondary-container': '#015979',
+        'dark-on-secondary-container': '#C3E8FF',
+        'dark-tertiary': '#99CBFF',
+        'dark-on-tertiary': '#003355',
+        'dark-tertiary-container': '#003C63',
+        'dark-on-tertiary-container': '#CFE5FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E2E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0C',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333532',
+        'dark-on-surface': '#E2E3DE',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E2E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#3B6848',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Ubuntu"', 'sans-serif'],
+        'headline': ['"Ubuntu"', 'sans-serif'],
+        'title': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Minimal Top Bar (Shell Parity — sub-page is NOT added to menubar) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../portfolio/AbdullahAtiqPortfolio.html#beranda" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <img src="images/image_1.png" alt="Logo huruf a bernuansa solarpunk milik Abdullah Atiq" class="w-10 h-10 rounded-md object-cover border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface leading-none" data-design-text-token="title-md">Abdullah Atiq</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Information Systems</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../portfolio/AbdullahAtiqPortfolio.html#beranda" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Ringkasan</a>
+          <a href="../projects-archive/AllCaseStudies.html" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-0.5" data-design-text-token="label-lg">Studi Kasus</a>
+          <a href="../profile-contact/ProfileContact.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Profil &amp; Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../profile-contact/ProfileContact.html#kirim-pesan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Hubungi Saya</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Contextual Sub-page Header -->
+      <section class="bg-sky-mist border-b border-sky-blue">
+        <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <a href="../projects-archive/AllCaseStudies.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary hover:underline" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span>Kembali ke Arsip Proyek</span>
+            </a>
+
+            <span id="proj-year-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow text-sun-ink border border-sun-yellow font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-lg text-wood-brown" aria-hidden="true">folder_open</span>
+              <span id="proj-year-text">2026 · Terdokumentasi</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="proj-category" class="px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Tugas Akhir &amp; Magang</span>
+              <span id="proj-stack-line" class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">TOGAF 10 ADM · Laravel · MySQL</span>
+            </div>
+            <h1 id="proj-title" class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Arsitektur Korporasi &amp; Portal Web — PT. Putera Teknik Solusi</h1>
+            <p id="proj-summary" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Menganalisis proses bisnis dan ketergantungan sistem informasi perusahaan menggunakan kerangka kerja TOGAF 10 ADM serta mengimplementasikan cetak biru menjadi portal web terintegrasi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Project Case Study Reader -->
+      <section class="relative overflow-hidden bg-light-surface py-section">
+        <div aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden opacity-65">
+          <!-- Top Edge (3 doodles) -->
+          <svg class="absolute top-[2%] left-[2%] w-24 h-24 -rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 82C22 44 48 20 84 16C80 54 56 78 18 82Z" fill="#E3F3FF" stroke="#144226" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M14 86L80 20" stroke="#144226" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M36 64L30 48M52 48L44 32M68 32L60 22M36 64L56 68M52 48L70 52" stroke="#1B6585" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <svg class="hidden md:block absolute top-[1.5%] left-[28%] w-20 h-20 rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="18" fill="#FFEFD4" stroke="#F2B705" stroke-width="2.5"></circle>
+            <path d="M50 18V10M50 90V82M18 50H10M90 50H82M27 27L21 21M79 79L73 73M73 27L79 21M21 79L27 73" stroke="#F2B705" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <svg class="hidden md:block absolute top-[1.5%] right-[24%] w-20 h-20 -rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="28" width="48" height="44" rx="8" fill="#E3F3FF" stroke="#1B6585" stroke-width="2.2"></rect>
+            <path d="M34 38H66M34 50H66M34 62H66M44 28V72M56 28V72" stroke="#1B6585" stroke-width="1.8"></path>
+          </svg>
+          <svg class="absolute top-[3%] right-[2%] w-24 h-24 rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 40L47 88H53L50 40Z" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.2" stroke-linejoin="round"></path>
+            <circle cx="50" cy="38" r="4.5" fill="#144226"></circle>
+            <path d="M50 34C48 22 49 12 52 10C54 14 53 24 50 34Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2"></path>
+            <path d="M46 40C36 46 28 52 24 50C26 46 36 41 46 40Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2"></path>
+            <path d="M54 40C64 46 72 52 76 50C74 46 64 41 54 40Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2"></path>
+          </svg>
+
+          <!-- Left Margin Column -->
+          <svg class="absolute top-[20%] left-[1.5%] w-20 h-20 rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="32" width="40" height="40" rx="8" fill="#E3F3FF" stroke="#144226" stroke-width="2.5"></rect>
+            <rect x="40" y="42" width="20" height="20" rx="4" fill="#1B6585" fill-opacity="0.25" stroke="#1B6585" stroke-width="2"></rect>
+            <path d="M38 32V22M50 32V18M62 32V22M38 72V82M50 72V86M62 72V82M30 42H20M30 52H16M30 62H20M70 42H80M70 52H84M70 62H80" stroke="#144226" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <svg class="absolute top-[38%] left-[2%] w-24 h-24 -rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 18C38 36 28 48 28 62C28 74 38 84 50 84C62 84 72 74 72 62C72 48 62 36 50 18Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2.2"></path>
+            <path d="M44 62C44 54 50 48 56 52C54 60 48 64 44 62Z" fill="#144226" fill-opacity="0.3" stroke="#144226" stroke-width="1.8"></path>
+          </svg>
+          <svg class="absolute top-[56%] left-[1.5%] w-24 h-24 rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="28" width="40" height="56" rx="8" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.5"></rect>
+            <rect x="42" y="20" width="16" height="8" rx="2" fill="#7A4E2D"></rect>
+            <path d="M36 68H64V76C64 78 62 79 60 79H40C38 79 36 78 36 76V68Z" fill="#1B6585" fill-opacity="0.5"></path>
+            <path d="M50 62V44M50 48C44 46 40 41 42 37C46 37 49 41 50 48ZM50 52C56 50 60 45 58 41C54 41 51 45 50 52Z" stroke="#144226" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <svg class="absolute top-[74%] left-[2%] w-20 h-20 -rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="50" rx="34" ry="14" transform="rotate(30 50 50)" stroke="#73B3D7" stroke-width="2.2"></ellipse>
+            <ellipse cx="50" cy="50" rx="34" ry="14" transform="rotate(-35 50 50)" stroke="#F2B705" stroke-width="2.2"></ellipse>
+            <circle cx="50" cy="50" r="6" fill="#144226"></circle>
+          </svg>
+
+          <!-- Right Margin & Open Space Below Metadata Card -->
+          <svg class="absolute top-[22%] right-[1.5%] w-20 h-20 -rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="50" r="16" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.5"></circle>
+            <path d="M48 22V14M48 86V78M20 50H12M84 50H76M28 30L22 24M74 76L68 70M68 30L74 24M22 76L28 70" stroke="#F2B705" stroke-width="2.8" stroke-linecap="round"></path>
+            <circle cx="48" cy="50" r="8" fill="#F2B705" fill-opacity="0.5" stroke="#144226" stroke-width="2"></circle>
+          </svg>
+          <svg class="hidden lg:block absolute top-[48%] right-[18%] w-24 h-24 rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 82C22 44 48 20 84 16C80 54 56 78 18 82Z" fill="#E3F3FF" stroke="#144226" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M14 86L80 20" stroke="#144226" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M36 64L30 48M52 48L44 32M36 64L56 68M52 48L70 52" stroke="#1B6585" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <svg class="hidden lg:block absolute top-[52%] right-[4%] w-24 h-24 -rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="28" r="9" fill="#E3F3FF" stroke="#1B6585" stroke-width="2.2"></circle>
+            <circle cx="74" cy="34" r="9" fill="#FFEFD4" stroke="#F2B705" stroke-width="2.2"></circle>
+            <circle cx="48" cy="74" r="10" fill="#144226" fill-opacity="0.15" stroke="#144226" stroke-width="2.2"></circle>
+            <path d="M33 30L64 33M70 42L54 64M28 37L42 64" stroke="#144226" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"></path>
+          </svg>
+          <svg class="hidden lg:block absolute top-[65%] right-[25%] w-24 h-24 rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 40L47 88H53L50 40Z" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.2" stroke-linejoin="round"></path>
+            <circle cx="50" cy="38" r="4.5" fill="#144226"></circle>
+            <path d="M50 34C48 22 49 12 52 10C54 14 53 24 50 34Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2"></path>
+            <path d="M46 40C36 46 28 52 24 50C26 46 36 41 46 40Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2"></path>
+            <path d="M54 40C64 46 72 52 76 50C74 46 64 41 54 40Z" fill="#E3F3FF" stroke="#1B6585" stroke-width="2"></path>
+          </svg>
+          <svg class="hidden lg:block absolute top-[68%] right-[8%] w-24 h-24 -rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="28" width="48" height="44" rx="8" fill="#E3F3FF" stroke="#1B6585" stroke-width="2.2"></rect>
+            <path d="M34 38H66M34 50H66M34 62H66M44 28V72M56 28V72" stroke="#1B6585" stroke-width="1.8"></path>
+            <path d="M50 28C50 18 58 14 64 18C62 24 56 28 50 28Z" fill="#144226" fill-opacity="0.3" stroke="#144226" stroke-width="1.8"></path>
+          </svg>
+          <svg class="hidden lg:block absolute top-[82%] right-[20%] w-20 h-20 rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="32" width="40" height="40" rx="8" fill="#E3F3FF" stroke="#144226" stroke-width="2.5"></rect>
+            <path d="M50 18C50 10 58 6 64 10C62 16 56 20 50 18Z" fill="#F2B705" fill-opacity="0.45" stroke="#144226" stroke-width="2"></path>
+            <path d="M38 32V22M50 32V18M62 32V22M38 72V82M50 72V86M62 72V82" stroke="#144226" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+
+          <!-- Bottom Edge (4 doodles) -->
+          <svg class="absolute bottom-[3%] left-[3%] w-24 h-24 rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 72C28 46 48 28 76 24C72 52 54 70 24 72Z" fill="#E3F3FF" stroke="#144226" stroke-width="2.2"></path>
+            <path d="M20 76L72 28" stroke="#144226" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+          <svg class="hidden md:block absolute bottom-[2%] left-[28%] w-20 h-20 -rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="50" r="16" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.5"></circle>
+            <path d="M48 22V14M48 86V78M20 50H12M84 50H76" stroke="#F2B705" stroke-width="2.5" stroke-linecap="round"></path>
+          </svg>
+          <svg class="hidden md:block absolute bottom-[2.5%] right-[32%] w-20 h-20 rotate-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="32" y="30" width="36" height="48" rx="7" fill="#FFEFD4" stroke="#7A4E2D" stroke-width="2.2"></rect>
+            <path d="M50 60V44M50 48C44 46 40 41 42 37C46 37 49 41 50 48Z" stroke="#144226" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <svg class="absolute bottom-[3%] right-[3%] w-24 h-24 -rotate-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="50" rx="32" ry="13" transform="rotate(30 50 50)" stroke="#73B3D7" stroke-width="2.2"></ellipse>
+            <ellipse cx="50" cy="50" rx="32" ry="13" transform="rotate(-35 50 50)" stroke="#F2B705" stroke-width="2.2"></ellipse>
+            <circle cx="50" cy="50" r="6" fill="#144226"></circle>
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 8 Cols: Cover Image & Structured Narrative -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm">
+              <div class="rounded-md overflow-hidden border border-light-outline-variant bg-sky-mist h-72 sm:h-80">
+                <img id="proj-image" src="images/image_2.png" alt="Ilustrasi proyek Arsitektur Korporasi dan Portal Web PT. Putera Teknik Solusi" class="w-full h-full object-cover object-center">
+              </div>
+            </div>
+
+            <!-- 3-Stage Case Study Breakdown -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Pembahasan Lengkap</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Rincian Analisis, Implementasi &amp; Luaran</h2>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <article class="bg-light-surface-container-low rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span id="proj-step1-title" class="font-label text-label-sm text-wood-brown" data-design-text-token="label-sm">1. Ruang Lingkup &amp; Latar Belakang</span>
+                  <p id="proj-step1-body" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Pemetaan ketergantungan proses bisnis dan sistem informasi lintas divisi di PT. Putera Teknik Solusi untuk mengidentifikasi celah integrasi data operasional dan pelaporan.
+                  </p>
+                </article>
+
+                <article class="bg-light-surface-container-low rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span id="proj-step2-title" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">2. Pendekatan &amp; Metodologi</span>
+                  <p id="proj-step2-body" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Penyusunan cetak biru arsitektur korporasi menggunakan TOGAF 10 ADM yang mencakup domain arsitektur bisnis, data, aplikasi, dan teknologi sebagai panduan pengembangan sistem.
+                  </p>
+                </article>
+
+                <article class="bg-sky-mist border border-sky-blue rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                  <span id="proj-step3-title" class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">3. Implementasi &amp; Luaran</span>
+                  <p id="proj-step3-body" class="font-body text-body-md text-light-on-secondary-container text-pretty" data-design-text-token="body-md">
+                    Aplikasi portal web terintegrasi berbasis Laravel dan MySQL dengan fitur Role-Based Access Control (RBAC) untuk menjaga keamanan hak akses antar peran pengguna.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Project Metadata Card -->
+          <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Ringkasan Proyek</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Informasi Teknis</h2>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-md border-y border-light-outline-variant py-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Peran / Kategori</dt>
+                <dd id="proj-meta-role" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Enterprise Architect &amp; Web Developer</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Institusi / Mitra</dt>
+                <dd id="proj-meta-org" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">PT. Putera Teknik Solusi</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode</dt>
+                <dd id="proj-meta-period" class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">2026</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Luaran Utama</dt>
+                <dd id="proj-meta-output" class="font-body text-body-md text-light-primary font-medium" data-design-text-token="body-md">Portal Web Laravel + RBAC</dd>
+              </div>
+            </dl>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-wood-brown" data-design-text-token="label-sm">Teknologi &amp; Metode</span>
+              <div id="proj-tags" class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">TOGAF 10 ADM</span>
+                <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">Laravel</span>
+                <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">MySQL</span>
+                <span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">RBAC</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- Switcher for All 6 Archived Projects -->
+      <section class="bg-sky-mist border-t border-sky-blue py-section">
+        <div class="max-w-6xl mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">Arsip Lainnya</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Baca Rincian Proyek &amp; Pengalaman Lainnya</h2>
+          </div>
+
+          <div id="proj-switcher" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <button type="button" data-project="putera-teknik" class="proj-switch text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Tugas Akhir &amp; Magang · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Arsitektur Korporasi — PT. Putera Teknik Solusi</span>
+            </button>
+            <button type="button" data-project="inosoft" class="proj-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-wood-brown" data-design-text-token="mono-sm">Kerja Praktik · 2025</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Custom Menu Bootcamp — PT. Inosoft Trans Sistem</span>
+            </button>
+            <button type="button" data-project="sistem-rt" class="proj-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Proyek Mandiri · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sistem Informasi RT Berbasis Web</span>
+            </button>
+            <button type="button" data-project="ami-led" class="proj-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-wood-brown" data-design-text-token="mono-sm">Jaminan Mutu · 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Asisten Jaminan Mutu (AMI / LED)</span>
+            </button>
+            <button type="button" data-project="kkn-pkm" class="proj-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Kepanitiaan · 2025 – 2026</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sekretaris Utama KKN &amp; PkM</span>
+            </button>
+            <button type="button" data-project="ma-tech" class="proj-switch text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Organisasi · 2022 – 2023</span>
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Co-Leader Komunitas Ma-tech ITATS</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer (Shell Parity) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="images/image_1.png" alt="Logo a" class="w-7 h-7 rounded-sm object-cover border border-light-outline-variant">
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            © 2026 Abdullah Atiq · Sistem Informasi
+          </span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          Konsep Solarpunk Minimalis · Font Ubuntu
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="96efb88c898e3279===../../images/project_integrated_ops.jpg|||b78d1a98a6787b3a===../../images/hero_solarpunk_workspace.jpg|||96efb88c898e3279===../../images/project_integrated_ops.jpg|||3d7e41fa5557e03a===../../images/project_governance_audit.jpg|||3d7e41fa5557e03a===../../images/project_governance_audit.jpg|||b78d1a98a6787b3a===../../images/hero_solarpunk_workspace.jpg">
+    (function () {
+      const PROJECTS = {
+        'putera-teknik': {
+          category: 'Tugas Akhir & Magang',
+          year: '2026',
+          stackLine: 'TOGAF 10 ADM · Laravel · MySQL',
+          title: 'Arsitektur Korporasi & Portal Web — PT. Putera Teknik Solusi',
+          summary: 'Menganalisis proses bisnis dan ketergantungan sistem informasi perusahaan menggunakan kerangka kerja TOGAF 10 ADM serta mengimplementasikan cetak biru menjadi portal web terintegrasi.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCqzNw1klvag4Eb3VdkUVlv62VDiWgmTHVASayKCmBacxLv6rCKXxl0KsDTafrUDXeFwAVlkVKoUiYHMUbRsbUAJKV43AfkzJJp_JlsezCHZy-bK-l8I_J1JrbiNCiuoOlyPBOM3T3IDhWxT9LVXMBGpzhEDaXHLhB8qpwk-sh6y1DG-nOfsWVBeGI1DqQt4w2DjS8-enuk5ZBJKIAMwBsa9gfJcWB-g8kZpOU36dMRLb-q4tbmBWiFjvcachD12Puj',
+          role: 'Enterprise Architect & Web Developer',
+          org: 'PT. Putera Teknik Solusi',
+          output: 'Portal Web Laravel + RBAC',
+          tags: ['TOGAF 10 ADM', 'Laravel', 'MySQL', 'RBAC'],
+          step1Title: '1. Ruang Lingkup Analisis',
+          step1Body: 'Pemetaan ketergantungan proses bisnis dan sistem informasi lintas divisi di PT. Putera Teknik Solusi untuk mengidentifikasi celah integrasi data operasional.',
+          step2Title: '2. Cetak Biru TOGAF 10 ADM',
+          step2Body: 'Penyusunan arsitektur bisnis, data, aplikasi, dan teknologi sebagai dasar pengembangan portal web perusahaan yang terstandarisasi.',
+          step3Title: '3. Implementasi Aplikasi',
+          step3Body: 'Aplikasi portal web berbasis Laravel dan MySQL dengan fitur Role-Based Access Control (RBAC) untuk pengelolaan akses antar peran pengguna.'
+        },
+        'inosoft': {
+          category: 'Kerja Praktik',
+          year: '2025',
+          stackLine: 'Vue.js · Frontend Dev · GitHub',
+          title: 'Custom Menu Interaktif Bootcamp — PT. Inosoft Trans Sistem',
+          summary: 'Merancang dan mengimplementasikan antarmuka custom menu interaktif pada platform website bootcamp perusahaan menggunakan kerangka kerja Vue.js.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDd8hhlVvotFf7UsMa4fxAgn5qXjo6WRnjCHLXw8cgvRvggEsqG1xhn_9IraJji2kw04sqrU8YFD9ej_Ky2wHbN9lLj4ODMb3H7onRONxuSZnBUqvmOVZqI8Hda6okbgM-UOhP3sEpqBmvfB4bvFlE9YFOg8QJbqfn-YZHrPlSQmfi2dA80GVRSlhpp7VbKaAe-icFvwbxob8QEsFZy1s7ln7VxsHynuAnEPQTyi-ELqI6oUylkQNFcYX5rj9p7Y18j3Pk',
+          role: 'Frontend Web Developer Intern',
+          org: 'PT. Inosoft Trans Sistem',
+          output: 'Antarmuka Custom Menu Vue.js',
+          tags: ['Vue.js', 'JavaScript', 'GitHub', 'UI Components'],
+          step1Title: '1. Kebutuhan Antarmuka Platform',
+          step1Body: 'Menyesuaikan struktur navigasi dan menu dinamis pada platform website bootcamp agar pengguna dapat mengakses materi dan modul dengan lebih intuitif.',
+          step2Title: '2. Pengembangan Komponen Vue.js',
+          step2Body: 'Membangun komponen antarmuka custom menu yang modular dan responsif menggunakan Vue.js serta menjaga konsistensi state navigasi.',
+          step3Title: '3. Luaran & Kolaborasi',
+          step3Body: 'Menghasilkan tampilan frontend yang stabil dengan minim bug serta mengelola kode sumber secara kolaboratif menggunakan GitHub.'
+        },
+        'sistem-rt': {
+          category: 'Proyek Mandiri',
+          year: '2026',
+          stackLine: 'Laravel · Breeze · Vite · MySQL',
+          title: 'Pengembangan Sistem Informasi RT Berbasis Web',
+          summary: 'Membangun aplikasi web manajemen administrasi warga, pencatatan laporan kas, publikasi pengumuman, dan pengelolaan hak akses pengguna (RBAC).',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCqzNw1klvag4Eb3VdkUVlv62VDiWgmTHVASayKCmBacxLv6rCKXxl0KsDTafrUDXeFwAVlkVKoUiYHMUbRsbUAJKV43AfkzJJp_JlsezCHZy-bK-l8I_J1JrbiNCiuoOlyPBOM3T3IDhWxT9LVXMBGpzhEDaXHLhB8qpwk-sh6y1DG-nOfsWVBeGI1DqQt4w2DjS8-enuk5ZBJKIAMwBsa9gfJcWB-g8kZpOU36dMRLb-q4tbmBWiFjvcachD12Puj',
+          role: 'Fullstack Web Developer',
+          org: 'Lingkungan RT (Proyek Mandiri)',
+          output: 'Aplikasi Web Manajemen RT',
+          tags: ['Laravel', 'Laravel Breeze', 'Vite', 'MySQL', 'RBAC'],
+          step1Title: '1. Kebutuhan Administrasi Warga',
+          step1Body: 'Digitalisasi pencatatan data warga, transparansi laporan kas lingkungan, dan penyampaian pengumuman resmi pengurus RT.',
+          step2Title: '2. Arsitektur & Keamanan Akses',
+          step2Body: 'Menggunakan Laravel Breeze dan Vite dengan pemisahan peran antara pengurus RT dan warga melalui skema Role-Based Access Control (RBAC).',
+          step3Title: '3. Teknologi & Fitur Utama',
+          step3Body: 'Aplikasi web responsif dengan pengelolaan kas, data kependudukan, dan papan pengumuman terpusat berbasis MySQL.'
+        },
+        'ami-led': {
+          category: 'Jaminan Mutu',
+          year: '2026',
+          stackLine: 'AMI · LED · Prodi SI ITATS',
+          title: 'Asisten Jaminan Mutu (Audit Mutu Internal / LED)',
+          summary: 'Membantu penyusunan, verifikasi kelengkapan, dan pengelolaan dokumentasi Audit Mutu Internal (AMI) serta Laporan Evaluasi Diri (LED) di Program Studi Sistem Informasi ITATS.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBiks5e8HYW8hKE2VWORGNf6yPOmJDo8jk_vLBlE3sOzfQTDtzAHFQ2PW0oIxacljSAPnm89WSnhQhAccxoF1mMPLOLRL_K-vt-doGJrat1Fs8he6fwf-2fl-P9zqc12QPM_pxSn_8Uq7QLiAaiqBPtlmSQljFTQ5BXg0EImQCRs8pNlKLhBZxBzRXk33k_OX_V_yoEbYPuQxDBKu3lQ8FcuFskVNj7x_8f58AfPGFo6A11_vzOtsLP2dzRCWddnVVYsiw',
+          role: 'Asisten Jaminan Mutu Akademik',
+          org: 'Program Studi Sistem Informasi ITATS',
+          output: 'Dokumentasi AMI & LED Terverifikasi',
+          tags: ['Audit Mutu Internal', 'LED', 'Tata Kelola', 'Akreditasi'],
+          step1Title: '1. Verifikasi Kelengkapan Berkas',
+          step1Body: 'Memeriksa kelengkapan dokumen pendukung standar mutu akademik program studi sebelum proses audit internal berlangsung.',
+          step2Title: '2. Pengelolaan Dokumentasi AMI & LED',
+          step2Body: 'Mengorganisasi arsip bukti kinerja, temuan audit, dan draf Laporan Evaluasi Diri (LED) secara sistematis.',
+          step3Title: '3. Kontribusi Tata Kelola',
+          step3Body: 'Mendukung kesiapan penjaminan mutu akademik program studi dan fakultas melalui dokumentasi audit yang terstruktur.'
+        },
+        'kkn-pkm': {
+          category: 'Kepanitiaan',
+          year: '2025 – 2026',
+          stackLine: 'KKN & PkM · ITATS',
+          title: 'Sekretaris Utama KKN & Pengabdian Masyarakat',
+          summary: 'Bertanggung jawab penuh atas pengelolaan administrasi kegiatan, persuratan, notulensi, dan koordinasi dokumentasi antara tim mahasiswa, dosen pembimbing, serta mitra masyarakat.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBiks5e8HYW8hKE2VWORGNf6yPOmJDo8jk_vLBlE3sOzfQTDtzAHFQ2PW0oIxacljSAPnm89WSnhQhAccxoF1mMPLOLRL_K-vt-doGJrat1Fs8he6fwf-2fl-P9zqc12QPM_pxSn_8Uq7QLiAaiqBPtlmSQljFTQ5BXg0EImQCRs8pNlKLhBZxBzRXk33k_OX_V_yoEbYPuQxDBKu3lQ8FcuFskVNj7x_8f58AfPGFo6A11_vzOtsLP2dzRCWddnVVYsiw',
+          role: 'Sekretaris Utama',
+          org: 'Tim KKN & PkM ITATS',
+          output: 'Laporan Akhir & Arsip Administrasi',
+          tags: ['Administrasi', 'Persuratan', 'Koordinasi', 'Laporan Akhir'],
+          step1Title: '1. Tata Kelola Administrasi & Persuratan',
+          step1Body: 'Mengelola surat-menyurat resmi, daftar hadir, dan notulensi rapat koordinasi antara panitia, dosen pembimbing, dan mitra desa/masyarakat.',
+          step2Title: '2. Koordinasi Dokumentasi Tim',
+          step2Body: 'Menghimpun laporan progres setiap divisi pelaksana agar seluruh capaian program kerja terdokumentasi secara seragam.',
+          step3Title: '3. Luaran Dokumentasi',
+          step3Body: 'Penyusunan dokumen laporan akhir kegiatan KKN dan Pengabdian kepada Masyarakat yang terstruktur dan lengkap sesuai standar institusi.'
+        },
+        'ma-tech': {
+          category: 'Organisasi & Kepemimpinan',
+          year: '2022 – 2023',
+          stackLine: 'Co-Leader · Ma-tech ITATS',
+          title: 'Co-Leader Komunitas Ma-tech ITATS',
+          summary: 'Mengoordinasikan program kerja komunitas, pelatihan teknis mahasiswa, serta kegiatan kolaborasi pengembangan minat dan bakat di bidang teknologi informasi.',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDd8hhlVvotFf7UsMa4fxAgn5qXjo6WRnjCHLXw8cgvRvggEsqG1xhn_9IraJji2kw04sqrU8YFD9ej_Ky2wHbN9lLj4ODMb3H7onRONxuSZnBUqvmOVZqI8Hda6okbgM-UOhP3sEpqBmvfB4bvFlE9YFOg8QJbqfn-YZHrPlSQmfi2dA80GVRSlhpp7VbKaAe-icFvwbxob8QEsFZy1s7ln7VxsHynuAnEPQTyi-ELqI6oUylkQNFcYX5rj9p7Y18j3Pk',
+          role: 'Co-Leader Komunitas',
+          org: 'Komunitas Ma-tech ITATS',
+          output: 'Program Pelatihan & Kolaborasi Teknis',
+          tags: ['Kepemimpinan', 'Pelatihan Teknis', 'Komunitas TI'],
+          step1Title: '1. Perencanaan Program Kerja',
+          step1Body: 'Menyusun agenda kegiatan komunitas dan menentukan topik pelatihan teknis yang relevan bagi mahasiswa baru dan anggota aktif.',
+          step2Title: '2. Penyelenggaraan Sesi Berbagi Teknis',
+          step2Body: 'Memfasilitasi lokakarya, diskusi pemrograman, dan pendampingan proyek kolaboratif mahasiswa Sistem Informasi dan Teknik Informatika.',
+          step3Title: '3. Fokus Program',
+          step3Body: 'Membangun ekosistem belajar lintas angkatan yang aktif dalam pengembangan minat dan bakat di bidang teknologi informasi.'
+        }
+      };
+
+      function selectProject(key) {
+        const data = PROJECTS[key] || PROJECTS['putera-teknik'];
+        const activeKey = PROJECTS[key] ? key : 'putera-teknik';
+
+        document.getElementById('proj-category').textContent = data.category;
+        document.getElementById('proj-year-text').textContent = data.year + ' · Terdokumentasi';
+        document.getElementById('proj-stack-line').textContent = data.stackLine;
+        document.getElementById('proj-title').textContent = data.title;
+        document.getElementById('proj-summary').textContent = data.summary;
+
+        const img = document.getElementById('proj-image');
+        img.setAttribute('src', data.image);
+        img.setAttribute('alt', 'Ilustrasi proyek ' + data.title);
+
+        document.getElementById('proj-meta-role').textContent = data.role;
+        document.getElementById('proj-meta-org').textContent = data.org;
+        document.getElementById('proj-meta-period').textContent = data.year;
+        document.getElementById('proj-meta-output').textContent = data.output;
+
+        document.getElementById('proj-step1-title').textContent = data.step1Title;
+        document.getElementById('proj-step1-body').textContent = data.step1Body;
+        document.getElementById('proj-step2-title').textContent = data.step2Title;
+        document.getElementById('proj-step2-body').textContent = data.step2Body;
+        document.getElementById('proj-step3-title').textContent = data.step3Title;
+        document.getElementById('proj-step3-body').textContent = data.step3Body;
+
+        const tagsEl = document.getElementById('proj-tags');
+        tagsEl.innerHTML = data.tags
+          .map((t) => '<span class="px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">' + t + '</span>')
+          .join('');
+
+        document.querySelectorAll('.proj-switch').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-project') === activeKey;
+          btn.classList.toggle('border-2', isMatch);
+          btn.classList.toggle('border-light-primary', isMatch);
+          btn.classList.toggle('border', !isMatch);
+          btn.classList.toggle('border-light-outline-variant', !isMatch);
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialProject = params.get('project') || 'putera-teknik';
+      selectProject(initialProject);
+
+      document.querySelectorAll('.proj-switch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-project');
+          selectProject(key);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

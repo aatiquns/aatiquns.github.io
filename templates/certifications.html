@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.extra.author_name }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+{% set certs = load_data(path="data/certificates.json") %}
+{% set first_cert = certs | first %}
+
+<!-- Contextual Sub-section Header -->
+<section class="bg-sky-mist dark:bg-sky-dusk border-b border-sky-blue dark:border-dark-outline-variant">
+  <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="{{ get_url(path='@/projects/_index.md') }}#sertifikasi" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Daftar Kompetensi</span>
+      </a>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sun-glow dark:bg-sun-surface text-sun-ink dark:text-sun-on-surface border border-sun-yellow dark:border-sun-amber/60 font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-lg text-wood-brown dark:text-wood-amber" aria-hidden="true">verified</span>
+        <span id="cert-category-pill">{{ first_cert.category_label }}</span>
+      </span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span id="cert-badge" class="px-gutter-md py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">{{ first_cert.badge }}</span>
+        <span id="cert-year" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">{{ first_cert.year }}</span>
+      </div>
+      <h1 id="cert-title" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">{{ first_cert.title }}</h1>
+      <p id="cert-issuer" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">{{ first_cert.issuer }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Certificate Image Viewer & Competency Metadata -->
+<section class="relative overflow-hidden bg-light-surface dark:bg-dark-surface py-section">
+  <img src="{{ get_url(path='images/cert-valley-bg.png') }}" alt="" aria-hidden="true" width="1344" height="768" class="absolute inset-0 w-full h-full object-cover object-center opacity-80 dark:opacity-20 pointer-events-none">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-light-surface/50 via-light-surface/25 to-light-surface/55 dark:from-dark-surface/90 dark:via-dark-surface/80 dark:to-dark-surface/95 pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+    <!-- Left 8 Cols: Certificate Image Frame -->
+    <div class="lg:col-span-8 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">workspace_premium</span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Dokumen Sertifikat Asli</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <div id="page-toggle-group" class="inline-flex items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant p-0.5 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <button id="btn-page-1" type="button" class="px-gutter-md py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">
+              Halaman 1
+            </button>
+            <button id="btn-page-2" type="button" class="px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+              Halaman 2 (Unit / Silabus)
+            </button>
+          </div>
+          <button id="open-lightbox" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-sky-mist dark:bg-sky-dusk text-light-secondary dark:text-dark-secondary border border-sky-blue dark:border-dark-secondary/50 font-label text-label-sm hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary dark:focus-visible:ring-dark-secondary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+            <span>Perbesar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm">
+        <img id="cert-image" src="{{ get_url(path=first_cert.image) }}" alt="Dokumen sertifikat {{ first_cert.title }}" fetchpriority="high" class="w-full max-h-[680px] object-contain mx-auto block rounded-sm">
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <span id="cert-number-caption" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">{{ first_cert.number }}</span>
+        <span id="cert-date-caption" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">{{ first_cert.issued_date }}</span>
+      </div>
+    </div>
+
+    <!-- Right 4 Cols: Competency Details -->
+    <aside class="lg:col-span-4 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Rincian Kompetensi</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Informasi Sertifikat</h2>
+      </div>
+
+      <dl class="flex flex-col gap-gutter-md border-y border-light-outline-variant dark:border-dark-outline-variant py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lembaga Penerbit</dt>
+          <dd id="cert-meta-issuer" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ first_cert.issuer }}</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nomor Sertifikat / ID</dt>
+          <dd id="cert-meta-number" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums break-all">{{ first_cert.number }}</dd>
+        </div>
+        <div id="cert-meta-extra-row" class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Keterangan Kredensial</dt>
+          <dd id="cert-meta-extra" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">{{ first_cert.extra_meta | default(value="") }}</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tanggal Terbit / Masa Berlaku</dt>
+          <dd id="cert-meta-date" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">{{ first_cert.issued_date }}</dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-wood-brown dark:text-wood-amber">Materi &amp; Capaian Kompetensi</span>
+        <ul id="cert-outcomes" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+          {% for item in first_cert.outcomes %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <a id="cert-verify-link" hidden href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-on-primary-container transition-colors duration-state-change">
+        <span>Verifikasi Kredensial Resmi</span>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">open_in_new</span>
+      </a>
+    </aside>
+
+  </div>
+</section>
+
+<!-- Switcher for All Synced Certifications -->
+<section class="bg-sky-mist dark:bg-sky-dusk border-t border-sky-blue dark:border-dark-outline-variant py-section">
+  <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase">Daftar Bukti Tersinkron ({{ certs | length }} Dokumen)</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Pilih Sertifikat Lainnya</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter kategori sertifikat">
+        <button type="button" data-cert-filter="all" aria-pressed="true" class="cert-filter-btn px-gutter-md py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">
+          Semua ({{ certs | length }})
+        </button>
+        <button type="button" data-cert-filter="kompetensi" aria-pressed="false" class="cert-filter-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm transition-colors duration-state-change">
+          Kompetensi &amp; Magang
+        </button>
+        <button type="button" data-cert-filter="workshop" aria-pressed="false" class="cert-filter-btn px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm transition-colors duration-state-change">
+          Workshop &amp; Komunitas
+        </button>
+      </div>
+    </div>
+
+    <div id="cert-switcher" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+      {% for cert in certs %}
+      <button
+        type="button"
+        data-cert="{{ cert.id }}"
+        data-cert-cat="{{ cert.category }}"
+        class="cert-switch text-left bg-light-surface-container-lowest dark:bg-dark-surface-container {% if loop.first %}border-2 border-light-primary dark:border-dark-primary{% else %}border border-light-outline-variant dark:border-dark-outline-variant{% endif %} rounded-lg p-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-light-secondary dark:hover:border-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+      >
+        <img
+          src="{{ get_url(path=cert.image) }}"
+          alt="Pratinjau {{ cert.title }}"
+          loading="lazy"
+          class="w-20 h-14 object-cover rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low shrink-0"
+        >
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-mono text-mono-sm {% if cert.tone == 'sun' %}text-wood-brown dark:text-wood-amber{% else %}text-light-secondary dark:text-dark-secondary{% endif %} truncate">{{ cert.badge }} · {{ cert.year }}</span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface line-clamp-2">{{ cert.title }}</span>
+          <span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate tabular-nums">{{ cert.number }}</span>
+        </div>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Native Accessible Lightbox Dialog -->
+<dialog id="cert-lightbox" closedby="any" aria-labelledby="lightbox-title" class="cert-dialog m-auto bg-transparent p-gutter-md max-w-5xl w-full">
+  <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+    <div class="flex items-center justify-between gap-gutter-md">
+      <h2 id="lightbox-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{{ first_cert.title }}</h2>
+      <form method="dialog">
+        <button id="close-lightbox" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-sky-mist dark:hover:bg-sky-dusk focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          <span>Tutup</span>
+        </button>
+      </form>
+    </div>
+    <img id="lightbox-image" src="{{ get_url(path=first_cert.image) }}" alt="Tampilan penuh sertifikat {{ first_cert.title }}" class="w-full max-h-[80vh] object-contain rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+  </div>
+</dialog>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const CERTS = {
+      {% for cert in certs %}
+      {{ cert.id | json_encode() | safe }}: {
+        categoryLabel: {{ cert.category_label | json_encode() | safe }},
+        badge: {{ cert.badge | json_encode() | safe }},
+        year: {{ cert.year | json_encode() | safe }},
+        issuedDate: {{ cert.issued_date | json_encode() | safe }},
+        title: {{ cert.title | json_encode() | safe }},
+        issuer: {{ cert.issuer | json_encode() | safe }},
+        number: {{ cert.number | json_encode() | safe }},
+        extraMeta: {{ cert.extra_meta | default(value="") | json_encode() | safe }},
+        verifyUrl: {{ cert.verify_url | default(value="") | json_encode() | safe }},
+        image: {{ get_url(path=cert.image) | json_encode() | safe }},
+        imageBack: {% if cert.image_back %}{{ get_url(path=cert.image_back) | json_encode() | safe }}{% else %}""{% endif %},
+        outcomes: {{ cert.outcomes | json_encode() | safe }}
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    };
+
+    const ALIASES = {
+      'komdigi-ai-datascience': 'komdigi-ai-dasar'
+    };
+
+    const activeClasses = ['border-2', 'border-light-primary', 'dark:border-dark-primary'];
+    const inactiveClasses = ['border', 'border-light-outline-variant', 'dark:border-dark-outline-variant'];
+    const pageActiveClasses = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary'];
+    const pageInactiveClasses = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant'];
+    const filterActiveClasses = ['bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary'];
+    const filterInactiveClasses = ['bg-light-surface-container-lowest', 'dark:bg-dark-surface-container', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant'];
+
+    const pageToggleGroup = document.getElementById('page-toggle-group');
+    const btnPage1 = document.getElementById('btn-page-1');
+    const btnPage2 = document.getElementById('btn-page-2');
+    const certImg = document.getElementById('cert-image');
+    const lightboxImg = document.getElementById('lightbox-image');
+
+    let currentCertKey = 'bnsp-network';
+    let currentPage = 1;
+
+    function updateDisplayedImage() {
+      const data = CERTS[currentCertKey];
+      if (!data) return;
+      const src = (currentPage === 2 && data.imageBack) ? data.imageBack : data.image;
+      const pageLabel = currentPage === 2 ? ' (Halaman 2)' : '';
+      certImg.setAttribute('src', src);
+      certImg.setAttribute('alt', 'Dokumen sertifikat ' + data.title + pageLabel);
+      lightboxImg.setAttribute('src', src);
+      lightboxImg.setAttribute('alt', 'Tampilan penuh sertifikat ' + data.title + pageLabel);
+
+      if (btnPage1 && btnPage2) {
+        if (currentPage === 1) {
+          btnPage1.classList.add(...pageActiveClasses);
+          btnPage1.classList.remove(...pageInactiveClasses);
+          btnPage2.classList.remove(...pageActiveClasses);
+          btnPage2.classList.add(...pageInactiveClasses);
+        } else {
+          btnPage2.classList.add(...pageActiveClasses);
+          btnPage2.classList.remove(...pageInactiveClasses);
+          btnPage1.classList.remove(...pageActiveClasses);
+          btnPage1.classList.add(...pageInactiveClasses);
+        }
+      }
+    }
+
+    function selectCert(rawKey) {
+      const resolvedKey = ALIASES[rawKey] || rawKey;
+      const activeKey = CERTS[resolvedKey] ? resolvedKey : 'bnsp-network';
+      const data = CERTS[activeKey];
+      currentCertKey = activeKey;
+      currentPage = 1;
+
+      document.getElementById('cert-category-pill').textContent = data.categoryLabel;
+      document.getElementById('cert-badge').textContent = data.badge;
+      document.getElementById('cert-year').textContent = data.year;
+      document.getElementById('cert-title').textContent = data.title;
+      document.getElementById('cert-issuer').textContent = data.issuer;
+      document.getElementById('cert-number-caption').textContent = data.number;
+      document.getElementById('cert-date-caption').textContent = data.issuedDate;
+      document.getElementById('cert-meta-issuer').textContent = data.issuer;
+      document.getElementById('cert-meta-number').textContent = data.number;
+      document.getElementById('cert-meta-date').textContent = data.issuedDate;
+      document.getElementById('lightbox-title').textContent = data.title;
+
+      const extraRow = document.getElementById('cert-meta-extra-row');
+      const extraVal = document.getElementById('cert-meta-extra');
+      if (data.extraMeta) {
+        extraVal.textContent = data.extraMeta;
+        extraRow.removeAttribute('hidden');
+      } else {
+        extraRow.setAttribute('hidden', '');
+      }
+
+      const verifyLink = document.getElementById('cert-verify-link');
+      if (data.verifyUrl) {
+        verifyLink.setAttribute('href', data.verifyUrl);
+        verifyLink.removeAttribute('hidden');
+      } else {
+        verifyLink.setAttribute('hidden', '');
+      }
+
+      if (pageToggleGroup) {
+        if (data.imageBack) pageToggleGroup.removeAttribute('hidden');
+        else pageToggleGroup.setAttribute('hidden', '');
+      }
+
+      const outcomesEl = document.getElementById('cert-outcomes');
+      outcomesEl.replaceChildren();
+      data.outcomes.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        outcomesEl.appendChild(li);
+      });
+
+      updateDisplayedImage();
+
+      document.querySelectorAll('.cert-switch').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-cert') === activeKey;
+        if (isMatch) {
+          btn.classList.remove(...inactiveClasses);
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.remove(...activeClasses);
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+    }
+
+    if (btnPage1) {
+      btnPage1.addEventListener('click', () => {
+        currentPage = 1;
+        updateDisplayedImage();
+      });
+    }
+    if (btnPage2) {
+      btnPage2.addEventListener('click', () => {
+        currentPage = 2;
+        updateDisplayedImage();
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCert = params.get('cert') || 'bnsp-network';
+    selectCert(initialCert);
+
+    document.querySelectorAll('.cert-switch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-cert');
+        selectCert(key);
+        const url = new URL(window.location.href);
+        url.searchParams.set('cert', key);
+        window.history.replaceState({}, '', url);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    const filterBtns = document.querySelectorAll('.cert-filter-btn');
+    const switchCards = document.querySelectorAll('.cert-switch');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-cert-filter');
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            b.classList.remove(...filterInactiveClasses);
+            b.classList.add(...filterActiveClasses);
+          } else {
+            b.classList.remove(...filterActiveClasses);
+            b.classList.add(...filterInactiveClasses);
+          }
+        });
+        switchCards.forEach((card) => {
+          if (cat === 'all' || card.getAttribute('data-cert-cat') === cat) {
+            card.removeAttribute('hidden');
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('cert-lightbox');
+    const openBtn = document.getElementById('open-lightbox');
+
+    if (openBtn && lightbox) {
+      openBtn.addEventListener('click', () => {
+        if (typeof lightbox.showModal === 'function') {
+          lightbox.showModal();
+        } else {
+          lightbox.setAttribute('open', '');
+        }
+      });
+    }
+  })();
+</script>
+{% endblock scripts %}

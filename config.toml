@@ -1,8 +1,8 @@
 # Konfigurasi utama situs Zola untuk GitHub Pages
 
 base_url = "https://aatiquns.github.io"
-title = "Abdullah Atiq | Portofolio Sistem Informasi, TOGAF & Web Development"
-description = "Portofolio Abdullah Atiq, S.Kom. (Sistem Informasi ITATS): Perancangan Enterprise Architecture TOGAF 10 ADM, analisis sistem, QA/STLC, serta pengembangan web Laravel dan Vue.js."
+title = "Abdullah Atiq | Portofolio Sistem Informasi & Tata Kelola TI"
+description = "Portofolio Abdullah Atiq, S.Kom. (Sistem Informasi ITATS): Arsitektur Korporasi TOGAF 10 ADM, Analisis Sistem & QA (STLC), serta pengembangan aplikasi web Laravel & Vue.js."
 default_language = "id"
 compile_sass = false
 build_search_index = false
@@ -13,26 +13,26 @@ external_links_target_blank = true
 external_links_no_referrer = true
 
 [extra]
-# Identitas utama dari CV
+# Identitas utama dari CV & Design System
 author_name = "Abdullah Atiq"
 author_initials = "AA"
-author_role = "S.Kom. · Sistem Informasi ITATS"
-hero_chip = "Lulusan Sistem Informasi ITATS · Tersertifikasi BNSP"
-hero_location = "Surabaya, Jawa Timur"
-hero_status = "Tersedia · Lulusan 2026 (S.Kom.)"
+author_role = "Information Systems"
+hero_chip = "Lulusan S1 Sistem Informasi ITATS 2026 · Tersertifikasi BNSP & Komdigi"
+hero_location = "Sidoarjo, Jawa Timur"
+hero_status = "Lulusan ITATS 2026 · Siap Bekerja"
 university = "Institut Teknologi Adhi Tama Surabaya (ITATS)"
 gpa = "3.52"
 gpa_scale = "4.00"
-focus_short = "TOGAF 10"
-focus_sub = "& Laravel / QA"
+focus_short = "TOGAF"
+focus_sub = "10 ADM & STLC"
 
 # Tautan kontak & CV
 # Untuk unduhan CV PDF langsung, salin file PDF ke static/files/CV-Abdullah-Atiq.pdf lalu ubah cv_url menjadi "/files/CV-Abdullah-Atiq.pdf"
-cv_url = "/profile/#riwayat"
+cv_url = "/profile/"
 email = "atiqabdullah140@gmail.com"
 phone = "+62 821-3141-0995"
 phone_href = "+6282131410995"
-linkedin_url = "https://www.linkedin.com/in/abdullah-atiq-a13841269/"
+linkedin_url = "https://www.linkedin.com/in/abdullah-atiq-a13841269"
 linkedin_handle = "linkedin.com/in/abdullah-atiq-a13841269"
 github_url = "https://github.com/aatiquns"
 github_handle = "github.com/aatiquns"

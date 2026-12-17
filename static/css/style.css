@@ -1,3 +1,16 @@
+/* Dukungan skema warna Light & Dark untuk UI bawaan browser */
+:root {
+  color-scheme: light dark;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 /* Utilitas ikon Material Symbols & aksesibilitas */
 .material-symbols-outlined,
 .material-symbols-rounded,
@@ -45,11 +58,25 @@
   box-shadow: 0 4px 12px rgba(20, 66, 38, 0.25);
 }
 
-/* Gaya Markdown (Prose) untuk halaman detail studi kasus */
+html.dark .skip-link:focus {
+  background-color: #A1D2AC;
+  color: #08381D;
+}
+
+/* Native dialog backdrop untuk Lightbox Sertifikat */
+dialog.cert-dialog::backdrop {
+  background-color: rgba(18, 20, 18, 0.8);
+}
+
+/* Gaya Markdown (Prose) untuk halaman detail studi kasus (Light + Dark) */
 .prose {
   color: #414942;
   font-size: 1rem;
   line-height: 1.75;
+}
+
+html.dark .prose {
+  color: #C1C9BF;
 }
 
 .prose > * {
@@ -66,6 +93,11 @@
   border-block-end: 1px solid #C1C9BF;
 }
 
+html.dark .prose h2 {
+  color: #E2E3DF;
+  border-block-end-color: #414942;
+}
+
 .prose h2:first-child {
   margin-block-start: 0;
 }
@@ -76,6 +108,10 @@
   font-weight: 600;
   color: #1B6585;
   margin-block: 1.5rem 0.5rem;
+}
+
+html.dark .prose h3 {
+  color: #8FCFF3;
 }
 
 .prose p + p,
@@ -90,6 +126,10 @@
 .prose strong {
   color: #1A1C1A;
   font-weight: 600;
+}
+
+html.dark .prose strong {
+  color: #E2E3DF;
 }
 
 .prose ul,
@@ -117,6 +157,12 @@
   color: #5B4300;
 }
 
+html.dark .prose blockquote {
+  background-color: #2D240B;
+  border-inline-start-color: #F2B705;
+  color: #FFE599;
+}
+
 .prose code {
   font-family: "Red Hat Mono", monospace;
   font-size: 0.875em;
@@ -126,6 +172,11 @@
   border-radius: 4px;
 }
 
+html.dark .prose code {
+  background-color: #1E201E;
+  color: #E2E3DF;
+}
+
 .prose pre {
   max-inline-size: 100%;
   overflow-x: auto;
@@ -133,6 +184,11 @@
   border-radius: 12px;
   background-color: #1A1C1A;
   color: #F0F1EC;
+}
+
+html.dark .prose pre {
+  background-color: #0D0F0D;
+  border: 1px solid #414942;
 }
 
 .prose pre code {
@@ -157,6 +213,11 @@
   text-align: start;
 }
 
+html.dark .prose th,
+html.dark .prose td {
+  border-color: #414942;
+}
+
 .prose th {
   background-color: #E3F3FF;
   color: #003549;
@@ -165,8 +226,17 @@
   font-weight: 500;
 }
 
+html.dark .prose th {
+  background-color: #0C2938;
+  color: #C3E8FF;
+}
+
 .prose tr:nth-child(even) td {
   background-color: #F9FAF5;
+}
+
+html.dark .prose tr:nth-child(even) td {
+  background-color: #1A1C1A;
 }
 
 .prose img {
@@ -176,6 +246,10 @@
   background-color: #F6F7F2;
   max-inline-size: 100%;
   block-size: auto;
+}
+
+html.dark .prose img {
+  border-color: #414942;
 }
 
 @media (prefers-reduced-motion: reduce) {
